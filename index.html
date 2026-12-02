@@ -700,26 +700,18 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- navigation: fixed top bar: wordmark, section links, Start a project button; phone menu overlay -->
 <header id="navigation" class="nav" data-8b-section="navigation">
   <a class="nav__brand" href="#hero" aria-label="The Broguys, back to the top">The Broguys<span class="m-dot" aria-hidden="true"></span></a>
-  <nav class="nav__links" aria-label="Main">
-    <ul data-8b-items=":scope > li">
-      <li><a class="m-link-2" href="#work">Work</a></li>
-      <li><a class="m-link-2" href="#capabilities">Services</a></li>
-      <li><a class="m-link-2" href="#method">Approach</a></li>
-      <li><a class="m-link-2" href="#studio">Studio</a></li>
-      <li><a class="m-link-2" href="#journal">Journal</a></li>
-    </ul>
-  </nav>
-  <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label">Start a project</span></a>
+  <nav class="nav__links" aria-label="Main"><ul><li><a class="m-link-2" href="/">Home</a></li><li><a class="m-link-2" href="/about.html">About</a></li><li><a class="m-link-2" href="/services/">Services</a></li><li><a class="m-link-2" href="/work.html">Our Work</a></li><li><a class="m-link-2" href="/contact.html">Contact</a></li></ul></nav>
+  <a class="m-btn nav__cta" href="/contact.html"><span class="m-btn__label">Start a project</span></a>
   <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn__label">Menu</span></button>
   <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="menu__top"><button class="m-icon menu__close" type="button" aria-label="Close the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
     <ul class="menu__list" data-8b-items=":scope > li">
-      <li><a href="#work">Work<span class="m-dot" aria-hidden="true"></span></a></li>
-      <li><a href="#capabilities">Services<span class="m-dot" aria-hidden="true"></span></a></li>
-      <li><a href="#method">Approach<span class="m-dot" aria-hidden="true"></span></a></li>
-      <li><a href="#studio">Studio<span class="m-dot" aria-hidden="true"></span></a></li>
-      <li><a href="#journal">Journal<span class="m-dot" aria-hidden="true"></span></a></li>
-      <li><a href="#contact">Contact<span class="m-dot" aria-hidden="true"></span></a></li>
+      <li><a href="/work.html">Work<span class="m-dot" aria-hidden="true"></span></a></li>
+      <li><a href="/services/">Services<span class="m-dot" aria-hidden="true"></span></a></li>
+      <li><a href="/about.html">Approach<span class="m-dot" aria-hidden="true"></span></a></li>
+      <li><a href="/about.html">Studio<span class="m-dot" aria-hidden="true"></span></a></li>
+      <li><a href="/work.html">Journal<span class="m-dot" aria-hidden="true"></span></a></li>
+      <li><a href="/contact.html">Contact<span class="m-dot" aria-hidden="true"></span></a></li>
     </ul>
     <p class="m-text menu__foot">Start a conversation · Content & production and Strategy & growth</p>
   </div>
@@ -729,7 +721,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="hero" data-8b-section="hero" aria-labelledby="hero-title">
   <div class="hero__intro">
     <p class="m-text-5 hero__lead">We're The Broguys. We create content, shape ideas and help brands grow through thoughtful creative and digital work.</p>
-    <a class="m-link hero__link" href="#work"><span class="m-link__label">See the work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <a class="m-link hero__link" href="/work.html"><span class="m-link__label">See the work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
   </div>
   <h1 class="m-text-2 hero__title" id="hero-title" style="--len:5"><span class="hero__word"><span class="hero__mask"><span class="hero__glyphs">Hello</span></span></span><span class="hero__period" aria-hidden="true"><span class="hero__stage"><span class="hero__orbit"><span class="hero__moon"></span></span><span class="hero__aperture"><img class="hero__img" src="https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;h=470&amp;q=60" width="1200" height="1200" alt="" fetchpriority="high"><span class="hero__tint"></span></span></span></span></h1>
 </section>
@@ -741,12 +733,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-5 statement__lead" data-8b-motion="ink" data-8b-split="words">Launching is easy. Being chosen again on an ordinary Tuesday is the hard part, whether you run a bank, a bakery or a museum. It takes strategy, craft, engineering and a lot of listening, and it is the only kind of work we do.</p>
     <nav class="statement__index" aria-label="On this page" data-8b-motion="arrive" data-8b-enter="85%">
       <ul data-8b-items=":scope > li">
-        <li><a class="m-link" href="#work"><span class="m-link__label">See the work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-        <li><a class="m-link" href="#capabilities"><span class="m-link__label">What we do</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-        <li><a class="m-link" href="#method"><span class="m-link__label">How we work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-        <li><a class="m-link" href="#studio"><span class="m-link__label">Inside the studio</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-        <li><a class="m-link" href="#journal"><span class="m-link__label">Ideas and news</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-        <li><a class="m-link" href="#contact"><span class="m-link__label">Start a project</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+        <li><a class="m-link" href="/work.html"><span class="m-link__label">See the work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+        <li><a class="m-link" href="/services/"><span class="m-link__label">What we do</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+        <li><a class="m-link" href="/about.html"><span class="m-link__label">How we work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+        <li><a class="m-link" href="/about.html"><span class="m-link__label">Inside the studio</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+        <li><a class="m-link" href="/work.html"><span class="m-link__label">Ideas and news</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+        <li><a class="m-link" href="/contact.html"><span class="m-link__label">Start a project</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
       </ul>
     </nav>
   </div>
@@ -928,7 +920,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <li class="role"><span class="m-text-7">Digital marketing</span><span class="m-text-6 role__place">Strategy & growth</span></li>
         <li class="role"><span class="m-text-7">Creative & copy director</span><span class="m-text-6 role__place">Working together</span></li>
       </ul>
-      <a  class="m-link" href="#contact"><span class="m-link__label">Work with us</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      <a  class="m-link" href="/contact.html"><span class="m-link__label">Work with us</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
     </div>
   </div>
 </section>
@@ -972,7 +964,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="contact__grid">
     <div class="contact__info">
       <p class="m-text-5 contact__lead">Have a project in mind or simply want to say hello? Tell us a little about it and let's start a conversation.</p>
-      <a  class="contact__mail" href="#contact"><span>Start a conversation</span></a>
+      <a  class="contact__mail" href="/contact.html"><span>Start a conversation</span></a>
       <dl class="contact__places">
         <div><dt class="m-text-7">Content & production</dt><dd class="m-text">India<br>1200-000 Content & production</dd><dd class="m-text"><a  href="tel:+351210000000">+351 210 000 000</a></dd></div>
         <div><dt class="m-text-7">Strategy & growth</dt><dd class="m-text">Working remotely<br>Strategy & growth, NY 11200</dd><dd class="m-text"><a  href="tel:+17180000000">+1 718 000 0000</a></dd></div>
@@ -1003,16 +995,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="footer__grid">
     <nav class="footer__col" aria-label="Footer">
       <p class="m-text-6 footer__label">Explore</p>
-      <a class="m-link-2" href="#work">Work</a>
-      <a class="m-link-2" href="#capabilities">Services</a>
-      <a class="m-link-2" href="#method">Approach</a>
-      <a class="m-link-2" href="#studio">Studio</a>
-      <a class="m-link-2" href="#journal">Journal</a>
+      <a class="m-link-2" href="/work.html">Work</a>
+      <a class="m-link-2" href="/services/">Services</a>
+      <a class="m-link-2" href="/about.html">Approach</a>
+      <a class="m-link-2" href="/about.html">Studio</a>
+      <a class="m-link-2" href="/work.html">Journal</a>
     </nav>
     <div class="footer__col">
       <p class="m-text-6 footer__label">Talk</p>
-      <a  class="m-link-2" href="#contact">Start a conversation</a>
-      <a  class="m-link-2" href="#contact">Work with us</a>
+      <a  class="m-link-2" href="/contact.html">Start a conversation</a>
+      <a  class="m-link-2" href="/contact.html">Work with us</a>
       <a  class="m-link-2" href="tel:+351210000000">+351 210 000 000</a>
     </div>
     <div class="footer__col">
