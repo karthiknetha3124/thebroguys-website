@@ -705,4 +705,44 @@ body{font-family:var(--font-2,Arial,sans-serif)}
 @media(max-width:760px){.site-nav{display:none}.mobile-menu{display:block}.service-grid,.detail-grid{grid-template-columns:1fr}.cta-band{align-items:flex-start;flex-direction:column}.page-title{font-size:clamp(56px,16vw,100px)}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/the-broguys-logo.svg">
-</head><body><header class="site-header"><nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About</a><a href="/services/">Services</a><a href="/work.html">Our Work</a><a class="nav-cta" href="/contact.html">Let's talk ↗</a></nav><button class="mobile-menu" onclick="document.querySelector('.site-nav').style.display='flex'">Menu</button></header><main><section class="page-hero"><p class="eyebrow">A little about us</p><h1 class="page-title">About<em>.</em></h1><p class="page-intro">We're a creative studio bringing content, ideas and digital growth together.</p></section><section class="page-content"><p class="section-kicker">Who we are</p><h2 class="content-heading">A creative studio for brands with something to say.</h2><p class="content-copy">The Broguys brings content production, creative thinking, digital marketing and SEO together under one roof. We believe good work starts with listening, gets better through collaboration and should always have a clear reason behind it.</p><div class="detail-grid"><article class="detail-item"><h3>Curiosity first</h3><p>We ask better questions before jumping into deliverables.</p></article><article class="detail-item"><h3>Make it matter</h3><p>Every idea should connect to a real audience and a clear purpose.</p></article><article class="detail-item"><h3>Work together</h3><p>We keep communication open and the process collaborative.</p></article><article class="detail-item"><h3>Keep improving</h3><p>We learn from the work and use those lessons in what comes next.</p></article></div></section></main><section class="cta-band"><h2>Have something good in mind?</h2><a href="/contact.html">Let's make it happen ↗</a></section><footer class="site-footer"><div><a class="brand" href="/">THE BRO<span>GUYS</span></a><p style="margin-top:12px">Creative minds. Clear thinking. Good work.</p></div><div style="display:flex;gap:22px;flex-wrap:wrap"><a href="/about.html">About</a><a href="/services/">Services</a><a href="/work.html">Our Work</a><a href="/contact.html">Contact</a></div><p>© 2026 The Broguys</p></footer></body></html>
+
+<style id="about-process-styles">
+.about-process{background:#fff;color:#0d0c11;padding:clamp(88px,11vw,150px) clamp(22px,7vw,110px) clamp(90px,12vw,160px)}
+.process-layout{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,1.12fr);gap:clamp(64px,10vw,150px);align-items:start}
+.process-art{position:sticky;top:calc(50vh - 220px);width:min(100%,440px);margin:42px auto 0}
+.process-art svg{display:block;width:100%;height:auto;overflow:visible}
+.orbit-track{fill:none;stroke:#e5e3e5;stroke-width:2}
+.orbit-active{fill:none;stroke:#BF0811;stroke-width:5;stroke-linecap:round}
+.orbit-node{fill:#BF0811}
+.orbit-node--outline{fill:#fff;stroke:#BF0811;stroke-width:2.5}
+.process-copy{display:grid;gap:clamp(100px,10vw,170px)}
+.process-step h1,.process-step h2{font:800 clamp(48px,5vw,68px)/.95 var(--font-1,Arial,sans-serif);letter-spacing:-.065em;margin:0 0 18px}
+.process-step p{max-width:590px;font:500 clamp(19px,1.55vw,25px)/1.28 var(--font-2,Arial,sans-serif);letter-spacing:-.02em;color:#625e69;margin:0 0 14px}
+@media(max-width:800px){.about-process{padding-top:72px}.process-layout{grid-template-columns:1fr;gap:54px}.process-art{position:relative;top:auto;width:min(72vw,340px);margin:0 auto}.process-copy{gap:76px}.process-step h1,.process-step h2{font-size:clamp(44px,12vw,62px)}.process-step p{font-size:19px}}
+</style>
+</head><body><header class="site-header"><nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About</a><a href="/services/">Services</a><a href="/work.html">Our Work</a><a class="nav-cta" href="/contact.html">Let's talk ↗</a></nav><button class="mobile-menu" onclick="document.querySelector('.site-nav').style.display='flex'">Menu</button></header><main class="about-process">
+  <section class="process-layout" aria-labelledby="listen-title">
+    <div class="process-art" aria-hidden="true">
+      <svg viewBox="0 0 440 440" role="presentation">
+        <circle class="orbit-track" cx="220" cy="220" r="184"/>
+        <path class="orbit-active" d="M220 36 A184 184 0 0 1 402 220"/>
+        <circle class="orbit-node orbit-node--top" cx="220" cy="36" r="20"/>
+        <circle class="orbit-node orbit-node--right" cx="404" cy="220" r="25"/>
+        <circle class="orbit-node orbit-node--left" cx="36" cy="220" r="8"/>
+        <circle class="orbit-node orbit-node--bottom" cx="220" cy="404" r="20"/>
+        <circle class="orbit-node orbit-node--outline" cx="385" cy="305" r="25"/>
+      </svg>
+    </div>
+    <div class="process-copy">
+      <article class="process-step">
+        <h1 id="listen-title">Listen</h1>
+        <p>Every good idea starts with a conversation. Before we pick up a camera, sketch a design or plan a campaign, we take the time to understand you, your story, your business, the people you want to reach and where you want to go. We ask questions, exchange ideas and get to know what makes your brand yours. Because the best work doesn't start with us talking. It starts with us listening.</p>
+      </article>
+      <article class="process-step">
+        <h2>Make</h2>
+        <p>We turn the direction into thoughtful content, creative ideas and campaigns.</p>
+        <p>We work alongside you, sharing ideas and building on each other's strengths. The result should feel right for your brand, your audience and the people behind it.</p>
+      </article>
+    </div>
+  </section>
+</main><section class="cta-band"><h2>Have something good in mind?</h2><a href="/contact.html">Let's make it happen ↗</a></section><footer class="site-footer"><div><a class="brand" href="/">THE BRO<span>GUYS</span></a><p style="margin-top:12px">Creative minds. Clear thinking. Good work.</p></div><div style="display:flex;gap:22px;flex-wrap:wrap"><a href="/about.html">About</a><a href="/services/">Services</a><a href="/work.html">Our Work</a><a href="/contact.html">Contact</a></div><p>© 2026 The Broguys</p></footer></body></html>
