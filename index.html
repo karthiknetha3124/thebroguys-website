@@ -196,6 +196,8 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 #navigation { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px var(--space-1); pointer-events: none; }
 #navigation > * { pointer-events: auto; }
 #navigation .nav__brand { display: inline-flex; align-items: baseline; min-height: 48px; padding: 9px 18px 0; border-radius: var(--radius-2); background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 25px; font-weight: 800; line-height: 1.2; letter-spacing: -0.05em; text-decoration: none; }
+#navigation .nav__brand { width: 132px; align-items: center; padding: 5px 12px; background: transparent; }
+#navigation .nav__brand img { width: 100%; height: auto; max-height: 48px; object-fit: contain; }
 #navigation .nav__links { margin-inline: auto; padding: 0 8px; border-radius: var(--radius-2); background: var(--color-1); color: var(--color-2); }
 #navigation .nav__links ul { display: flex; }
 #navigation .nav__cta { box-shadow: var(--shadow-3); }
@@ -699,7 +701,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <a class="skip" href="#main">Skip to content</a>
 <!-- navigation: fixed top bar: wordmark, section links, Start a project button; phone menu overlay -->
 <header id="navigation" class="nav" data-8b-section="navigation">
-  <a class="nav__brand" href="#hero" aria-label="The Broguys, back to the top">The Broguys<span class="m-dot" aria-hidden="true"></span></a>
+  <a class="nav__brand" href="#hero" aria-label="The Broguys, back to the top"><img src="/assets/the-broguys-logo.svg" alt="The Broguys — A Creative &amp; Digital Growth Studio"></a>
   <nav class="nav__links" aria-label="Main"><ul><li><a class="m-link-2" href="/">Home</a></li><li><a class="m-link-2" href="/about.html">About</a></li><li><a class="m-link-2" href="/services/">Services</a></li><li><a class="m-link-2" href="/work.html">Our Work</a></li><li><a class="m-link-2" href="/contact.html">Contact</a></li></ul></nav>
   <a class="m-btn nav__cta" href="/contact.html"><span class="m-btn__label">Start a project</span></a>
   <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn__label">Menu</span></button>
