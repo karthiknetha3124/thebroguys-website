@@ -701,7 +701,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <a class="skip" href="#main">Skip to content</a>
 <!-- navigation: fixed top bar: wordmark, section links, Start a project button; phone menu overlay -->
 <header id="navigation" class="nav" data-8b-section="navigation">
-  <a class="nav__brand" href="#hero" aria-label="The Broguys, back to the top"><img src="/assets/the-broguys-logo.svg" alt="The Broguys — A Creative &amp; Digital Growth Studio"></a>
+  
   <nav class="nav__links" aria-label="Main"><ul><li><a class="m-link-2" href="/">Home</a></li><li><a class="m-link-2" href="/about.html">About</a></li><li><a class="m-link-2" href="/services/">Services</a></li><li><a class="m-link-2" href="/work.html">Our Work</a></li><li><a class="m-link-2" href="/contact.html">Contact</a></li></ul></nav>
   <a class="m-btn nav__cta" href="/contact.html"><span class="m-btn__label">Start a project</span></a>
   <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn__label">Menu</span></button>
@@ -721,6 +721,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <main id="main">
 <!-- hero: first screen: a one-word greeting whose full stop is a giant round photo (demo: "Hello") (animation: scene:hero) -->
 <section id="hero" data-8b-section="hero" aria-labelledby="hero-title">
+  <img class="home-hero__logo" src="/assets/the-broguys-logo.svg" alt="The Broguys logo" style="display:block;width:min(240px,48vw);height:auto;margin:0 0 2rem;object-fit:contain;">
   <div class="hero__intro">
     <p class="m-text-5 hero__lead">We're The Broguys, a Bengaluru creative and digital agency. We shoot and edit videos, run digital marketing campaigns, build websites and optimise them for search.</p>
     <a class="m-link hero__link" href="/work.html"><span class="m-link__label">See the work</span><svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
