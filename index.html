@@ -745,9 +745,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     transform: translateX(-50%);
     z-index: 3;
   }
-  /* The rotating satellite is decorative; on mobile it can read as a
-     second moving full stop. Keep the orb and its destination dot clear. */
-  #hero .hero__moon { display: none !important; }
+  /* Keep the orbiting red satellite visible on mobile. */
 }
 @media (max-width: 480px) {
   #hero { padding-top: clamp(22px, 3.5svh, 32px); }
@@ -764,15 +762,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 /* Mobile uses the same measured move-and-shrink transition as desktop; do not fade the orb out early. */
 
-/* Mobile: keep the hero composition static while the page scrolls.
-   Desktop retains the original orb-to-punctuation transition. */
+/* Mobile: keep the hero orb fixed in place while its surface and satellite rotate.
+   No scroll-linked travel or morphing; desktop keeps its original transition. */
 @media (max-width: 899px) {
   #hero .hero__stage,
   #hero .hero__aperture,
   #hero .hero__tint,
-  #hero .hero__orbit,
-  #hero .hero__moon,
-  #hero .hero__img,
   #hero .hero__intro {
     animation: none !important;
     animation-timeline: auto !important;
@@ -781,12 +776,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     scale: none !important;
   }
 
-  #hero .hero__tint {
-    opacity: 0 !important;
+  /* Rotate the purple artwork in place. */
+  #hero .hero__img {
+    animation: hero-turn 46s linear infinite !important;
+  }
+
+  /* Rotate the orbit ring so the red satellite circles the orb. */
+  #hero .hero__orbit {
+    animation: hero-orbit 13s linear infinite !important;
   }
 
   #hero .hero__moon {
-    display: none !important;
+    display: block !important;
+    animation: none !important;
+    opacity: 1 !important;
+    scale: 1 !important;
+  }
+
+  #hero .hero__tint {
+    opacity: 0 !important;
   }
 }
 
