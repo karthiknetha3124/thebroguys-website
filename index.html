@@ -1366,7 +1366,7 @@ motionKit.scene('hero', () => {
   const hero = document.getElementById('hero');
   const aperture = hero.querySelector('.hero__aperture');
   const sections = () => [...document.querySelectorAll('[data-8b-section]')].filter(section => section.getAttribute('data-8b-section') !== 'navigation');
-  motionKit.measure(() => {
+  const measureDestination = () => motionKit.measure(() => {
     const order = sections();
     const next = order[order.indexOf(hero) + 1];
     const target = next && next.id === 'statement' ? next.querySelector('.statement__dot') : null;
@@ -1378,6 +1378,11 @@ motionKit.scene('hero', () => {
       '--hero-s': (to.w / from.w).toFixed(4)
     });
   });
+  measureDestination();
+  // Recalculate after web fonts finish loading; otherwise the moving orb can
+  // target the fallback-font position of the statement's final red dot.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDestination);
+  window.addEventListener('resize', measureDestination, { passive: true });
 });
 </script>
 <script data-8b-part="scene-script:work">
