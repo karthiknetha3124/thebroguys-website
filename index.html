@@ -495,8 +495,6 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 [data-8b-live] #hero .hero__aperture, [data-8b-live] #hero .hero__word, [data-8b-live] #hero .hero__tint { animation-timeline: --hero-t1; animation-fill-mode: both; }
 [data-8b-live] #hero .hero__aperture { animation-name: hero-aperture-move, hero-aperture-shrink; animation-range: cover calc(100% - 100vh) cover calc(100% - 30vh); animation-timing-function: var(--ease-power1-inout), var(--ease-power3-in); transform: none; }
 [data-8b-live] #hero .hero__orbit { animation-name: hero-orbit, hero-orbit-fade; animation-duration: 13s, auto; animation-iteration-count: infinite, 1; animation-timing-function: linear, linear; animation-timeline: auto, --hero-t1; animation-range: normal, cover calc(100% - 100vh) cover calc(100% - 79vh); animation-fill-mode: none, both; }
-[data-8b-live] #hero .hero__moon { animation: hero-moon-fade auto linear both; animation-timeline: --hero-t1; animation-range: cover calc(100% - 100vh) cover calc(100% - 79vh); }
-@keyframes hero-moon-fade { 0% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0; } }
 [data-8b-live] #hero .hero__intro { animation-name: hero-lift, hero-intro-exit; animation-duration: 0.9s, auto; animation-delay: 0.12s, 0s; animation-timing-function: cubic-bezier(.16, .84, .24, 1), cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-timeline: auto, --hero-t1; animation-range: normal, cover calc(100% - 100vh) cover calc(100% - 30vh); animation-fill-mode: backwards, both; }
 [data-8b-live] #hero .hero__tint { animation-name: hero-tint-flood; animation-range: cover calc(100% - 72vh) cover calc(100% - 30vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
 @keyframes hero-aperture-move { 0% { translate: 0px 0px; } 100% { translate: var(--hero-dx, 0px) var(--hero-dy, 0px); } }
@@ -698,104 +696,28 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 <style data-8b-part="mobile-fixes">
 @media (max-width: 899px) {
-  /* Keep the mobile hero in a deliberate top-to-bottom flow. The previous
-     1fr grid row was stretching above the intro and creating a dead zone. */
-  #hero {
-    display: flex;
-    flex-direction: column;
-    min-height: max(100svh, 720px);
-    padding-top: clamp(24px, 4svh, 38px);
-  }
   #hero .home-hero__logo {
-    width: min(122px, 30vw) !important;
-    max-height: 92px;
-    margin: 0 0 clamp(18px, 3svh, 28px) !important;
-    object-fit: contain;
+    width: min(180px, 38vw) !important;
+    margin-bottom: 1.5rem !important;
   }
   #hero .hero__intro {
     position: relative;
     z-index: 5;
-    display: grid;
-    gap: 18px;
-    width: 100%;
-    max-width: min(34rem, 100%);
-    padding-top: 0;
-  }
-  #hero .home-hero__intro {
-    max-width: 100% !important;
-    font-size: clamp(1.12rem, 4.5vw, 1.42rem) !important;
-    line-height: 1.34 !important;
-  }
-  #hero .hero__title {
-    position: relative;
-    margin-top: auto;
-    padding-top: clamp(42px, 7svh, 64px);
-    padding-bottom: 22px;
-    font-size: min(25vw, 30svh);
-    z-index: 2;
+    max-width: min(25rem, 58vw);
   }
   #hero .hero__stage {
-    --ap: min(42vw, 176px);
-    left: 50%;
-    right: auto;
-    top: auto;
-    bottom: 168px;
+    --ap: min(40vw, 32svh);
+    left: auto;
+    right: 5vw;
+    top: 62%;
     width: var(--ap);
     height: var(--ap);
-    transform: translateX(-50%);
-    z-index: 3;
+    z-index: 1;
   }
-  /* Keep the orbiting red satellite visible on mobile. */
 }
 @media (max-width: 480px) {
-  #hero { padding-top: clamp(22px, 3.5svh, 32px); }
-  #hero .home-hero__logo {
-    width: min(122px, 30vw) !important;
-    margin-bottom: clamp(18px, 3svh, 26px) !important;
-  }
-  #hero .hero__intro { max-width: 100%; }
-  #hero .hero__stage {
-    --ap: min(72vw, 285px);
-    bottom: 205px;
-  }
-}
-
-/* Mobile uses the same measured move-and-shrink transition as desktop; do not fade the orb out early. */
-
-/* Mobile: keep the hero orb fixed in place while its surface and satellite rotate.
-   No scroll-linked travel or morphing; desktop keeps its original transition. */
-@media (max-width: 899px) {
-  #hero .hero__stage,
-  #hero .hero__aperture,
-  #hero .hero__tint,
-  #hero .hero__intro {
-    animation: none !important;
-    animation-timeline: auto !important;
-    animation-range: normal !important;
-    translate: none !important;
-    scale: none !important;
-  }
-
-  /* Rotate the purple artwork in place. */
-  #hero .hero__img {
-    animation: hero-turn 46s linear infinite !important;
-  }
-
-  /* Rotate the orbit ring so the red satellite circles the orb. */
-  #hero .hero__orbit {
-    animation: hero-orbit 13s linear infinite !important;
-  }
-
-  #hero .hero__moon {
-    display: block !important;
-    animation: none !important;
-    opacity: 1 !important;
-    scale: 1 !important;
-  }
-
-  #hero .hero__tint {
-    opacity: 0 !important;
-  }
+  #hero .hero__intro { max-width: 62vw; }
+  #hero .hero__stage { --ap: min(38vw, 28svh); top: 64%; }
 }
 
 /* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
@@ -1407,29 +1329,18 @@ motionKit.scene('hero', () => {
   const hero = document.getElementById('hero');
   const aperture = hero.querySelector('.hero__aperture');
   const sections = () => [...document.querySelectorAll('[data-8b-section]')].filter(section => section.getAttribute('data-8b-section') !== 'navigation');
-  const measureDestination = () => motionKit.measure(() => {
+  motionKit.measure(() => {
     const order = sections();
     const next = order[order.indexOf(hero) + 1];
     const target = next && next.id === 'statement' ? next.querySelector('.statement__dot') : null;
     if (!target) { motionKit.set(hero, { '--hero-dx': '0px', '--hero-dy': '0px', '--hero-s': '1' }); return; }
-    // On mobile, move and scale the complete orb stage (image + orbit) so
-    // every part shares one path into the final punctuation. Desktop keeps
-    // its original aperture-only transition.
-    const mobile = matchMedia('(max-width: 899px)').matches;
-    const source = mobile ? hero.querySelector('.hero__stage') : aperture;
-    const fromRect = source.getBoundingClientRect();
-    const toRect = target.getBoundingClientRect();
+    const from = motionKit.box(aperture), to = motionKit.box(target);
     motionKit.set(hero, {
-      '--hero-dx': `${(toRect.left + toRect.width / 2 - fromRect.left - fromRect.width / 2).toFixed(2)}px`,
-      '--hero-dy': `${(toRect.top + toRect.height / 2 - fromRect.top - fromRect.height / 2).toFixed(2)}px`,
-      '--hero-s': (toRect.width / fromRect.width).toFixed(4)
+      '--hero-dx': `${(to.x + to.w / 2 - from.x - from.w / 2).toFixed(2)}px`,
+      '--hero-dy': `${(to.y + to.h / 2 - from.y - from.h / 2).toFixed(2)}px`,
+      '--hero-s': (to.w / from.w).toFixed(4)
     });
   });
-  measureDestination();
-  // Recalculate after web fonts finish loading; otherwise the moving orb can
-  // target the fallback-font position of the statement's final red dot.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDestination);
-  window.addEventListener('resize', measureDestination, { passive: true });
 });
 </script>
 <script data-8b-part="scene-script:work">
