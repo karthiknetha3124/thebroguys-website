@@ -702,12 +702,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     display: flex;
     flex-direction: column;
     min-height: max(100svh, 720px);
-    padding-top: clamp(88px, 11svh, 112px);
+    padding-top: clamp(24px, 4svh, 38px);
   }
   #hero .home-hero__logo {
-    width: min(120px, 29vw) !important;
-    max-height: 88px;
-    margin: 0 0 clamp(26px, 4svh, 38px) !important;
+    width: min(122px, 30vw) !important;
+    max-height: 92px;
+    margin: 0 0 clamp(18px, 3svh, 28px) !important;
     object-fit: contain;
   }
   #hero .hero__intro {
@@ -725,30 +725,32 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     line-height: 1.34 !important;
   }
   #hero .hero__title {
+    position: relative;
     margin-top: auto;
-    padding-top: clamp(54px, 9svh, 82px);
+    padding-top: clamp(42px, 7svh, 64px);
     padding-bottom: 22px;
     font-size: min(25vw, 30svh);
+    z-index: 2;
   }
   #hero .hero__stage {
-    --ap: min(34vw, 190px);
+    --ap: min(28vw, 132px);
     left: auto;
-    right: 5vw;
+    right: 3vw;
     top: auto;
-    bottom: clamp(108px, 17svh, 158px);
+    bottom: 24px;
     width: var(--ap);
     height: var(--ap);
-    z-index: 1;
+    z-index: 3;
   }
 }
 @media (max-width: 480px) {
-  #hero { padding-top: clamp(108px, 14svh, 128px); }
+  #hero { padding-top: clamp(22px, 3.5svh, 32px); }
   #hero .home-hero__logo {
-    width: min(142px, 34vw) !important;
-    margin-bottom: clamp(34px, 6svh, 52px) !important;
+    width: min(122px, 30vw) !important;
+    margin-bottom: clamp(18px, 3svh, 26px) !important;
   }
   #hero .hero__intro { max-width: 100%; }
-  #hero .hero__stage { --ap: min(34vw, 164px); }
+  #hero .hero__stage { --ap: min(28vw, 116px); }
 }
 
 /* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
