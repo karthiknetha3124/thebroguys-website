@@ -279,10 +279,12 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 #work .case { position: relative; display: block; overflow: hidden; border-radius: var(--radius-1); background: var(--color-7); aspect-ratio: 4 / 5; }
 #work .case__media { position: absolute; inset: 0; overflow: hidden; }
 #work .case__img { position: absolute; top: 0; left: -7%; width: 114%; max-width: none; height: 100%; object-fit: cover; }
-#work .case__media::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, color-mix(in srgb, var(--color-1) 82%, transparent), transparent); }
+#work .case__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .66), rgba(0, 0, 0, .22) 58%, rgba(0, 0, 0, .16)); }
 #work .case__tag { position: absolute; left: clamp(18px, 2vw, 28px); top: clamp(18px, 2vw, 28px); background: color-mix(in srgb, var(--color-1) 62%, transparent); }
 #work .case__text { position: absolute; left: clamp(18px, 2.4vw, 36px); right: clamp(18px, 2.4vw, 36px); bottom: clamp(18px, 2.4vw, 36px); display: grid; gap: 10px; }
 #work .case__line { max-width: 30rem; color: var(--color-2); }
+#work .case__name { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.08; }
+#work .case__line { font-size: clamp(13px, 1.15vw, 17px); line-height: 1.35; }
 @media (min-width: 700px) {
   #work .work__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #work .case { aspect-ratio: 16 / 11; }
