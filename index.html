@@ -719,6 +719,22 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   #hero .hero__intro { max-width: 62vw; }
   #hero .hero__stage { --ap: min(38vw, 28svh); top: 64%; }
 }
+
+/* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
+#journal .journal__frame,
+[data-8b-live] #journal .journal__frame {
+  position: relative !important;
+  top: auto !important;
+  align-self: start;
+}
+[data-8b-live] #journal .journal__list > .story {
+  animation: none !important;
+  opacity: 1 !important;
+}
+[data-8b-live] #journal .journal__frame > .journal__shot {
+  animation: none !important;
+  clip-path: none !important;
+}
 </style>
 </head>
 <body class="m-text">
