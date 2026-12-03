@@ -764,61 +764,29 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 /* Mobile uses the same measured move-and-shrink transition as desktop; do not fade the orb out early. */
 
-/* Mobile hero-to-statement handoff: move the complete orb into the final
-   punctuation, keep the headline readable, and remove competing text motion. */
+/* Mobile: keep the hero composition static while the page scrolls.
+   Desktop retains the original orb-to-punctuation transition. */
 @media (max-width: 899px) {
-  /* The destination must remain stationary while its position is measured. */
-  [data-8b-live] #statement-title > span:nth-of-type(-n+2),
-  [data-8b-live] #statement .statement__dot {
+  #hero .hero__stage,
+  #hero .hero__aperture,
+  #hero .hero__tint,
+  #hero .hero__orbit,
+  #hero .hero__moon,
+  #hero .hero__img,
+  #hero .hero__intro {
     animation: none !important;
     animation-timeline: auto !important;
-    translate: none !important;
-    scale: none !important;
-    transform: none !important;
-  }
-
-  /* Keep the statement copy above the travelling orb. */
-  #statement .statement__title {
-    position: relative;
-    z-index: 4;
-  }
-
-  /* The orb stage, not just its inner image, travels and shrinks. */
-  [data-8b-live] #hero .hero__stage {
-    animation-name: hero-stage-move-mobile, hero-stage-shrink-mobile;
-    animation-duration: auto, auto;
-    animation-delay: 0s, 0s;
-    animation-iteration-count: 1, 1;
-    animation-timing-function: var(--ease-power1-inout), var(--ease-power3-in);
-    animation-timeline: --hero-t1, --hero-t1;
-    animation-range: cover calc(100% - 100vh) cover calc(100% - 30vh),
-                     cover calc(100% - 100vh) cover calc(100% - 30vh);
-    animation-fill-mode: both, both;
-    transform: translateX(-50%);
-  }
-
-  [data-8b-live] #hero .hero__aperture {
-    animation-name: none !important;
+    animation-range: normal !important;
     translate: none !important;
     scale: none !important;
   }
 
-  /* The orb's tint still turns the shrinking sphere into the red dot. */
-  [data-8b-live] #hero .hero__tint {
-    animation-name: hero-tint-flood;
-    animation-timeline: --hero-t1;
-    animation-range: cover calc(100% - 72vh) cover calc(100% - 30vh);
-    animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0);
-    animation-fill-mode: both;
+  #hero .hero__tint {
+    opacity: 0 !important;
   }
 
-  @keyframes hero-stage-move-mobile {
-    from { translate: 0 0; }
-    to { translate: var(--hero-dx, 0px) var(--hero-dy, 0px); }
-  }
-  @keyframes hero-stage-shrink-mobile {
-    from { scale: 1; }
-    to { scale: var(--hero-s, 1); }
+  #hero .hero__moon {
+    display: none !important;
   }
 }
 
