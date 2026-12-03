@@ -1378,11 +1378,16 @@ motionKit.scene('hero', () => {
     const next = order[order.indexOf(hero) + 1];
     const target = next && next.id === 'statement' ? next.querySelector('.statement__dot') : null;
     if (!target) { motionKit.set(hero, { '--hero-dx': '0px', '--hero-dy': '0px', '--hero-s': '1' }); return; }
-    const from = motionKit.box(aperture), to = motionKit.box(target);
+    // Use rendered viewport geometry, not offsetLeft/offsetTop. The target
+    // is an inline punctuation marker inside a transformed text line; offset
+    // coordinates can resolve against the wrong containing block and land
+    // on the red marker within "come" instead of the final full stop.
+    const fromRect = aperture.getBoundingClientRect();
+    const toRect = target.getBoundingClientRect();
     motionKit.set(hero, {
-      '--hero-dx': `${(to.x + to.w / 2 - from.x - from.w / 2).toFixed(2)}px`,
-      '--hero-dy': `${(to.y + to.h / 2 - from.y - from.h / 2).toFixed(2)}px`,
-      '--hero-s': (to.w / from.w).toFixed(4)
+      '--hero-dx': `${(toRect.left + toRect.width / 2 - fromRect.left - fromRect.width / 2).toFixed(2)}px`,
+      '--hero-dy': `${(toRect.top + toRect.height / 2 - fromRect.top - fromRect.height / 2).toFixed(2)}px`,
+      '--hero-s': (toRect.width / fromRect.width).toFixed(4)
     });
   });
   measureDestination();
