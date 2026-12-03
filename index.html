@@ -733,13 +733,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     z-index: 2;
   }
   #hero .hero__stage {
-    --ap: min(28vw, 132px);
-    left: auto;
-    right: 3vw;
+    --ap: min(42vw, 176px);
+    left: 50%;
+    right: auto;
     top: auto;
-    bottom: 24px;
+    bottom: 168px;
     width: var(--ap);
     height: var(--ap);
+    transform: translateX(-50%);
     z-index: 3;
   }
 }
@@ -750,7 +751,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     margin-bottom: clamp(18px, 3svh, 26px) !important;
   }
   #hero .hero__intro { max-width: 100%; }
-  #hero .hero__stage { --ap: min(28vw, 116px); }
+  #hero .hero__stage {
+    --ap: min(42vw, 164px);
+    bottom: 178px;
+  }
 }
 
 /* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
