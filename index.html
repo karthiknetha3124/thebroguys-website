@@ -762,25 +762,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   }
 }
 
-/* On phones the large orb's straight-line journey crosses the statement
-   headline. Let it travel, then dissolve before it reaches the text; the
-   statement's own red full stop remains the final destination. */
-@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #hero .hero__aperture {
-    animation-name: hero-aperture-move, hero-aperture-shrink, hero-aperture-fade-mobile;
-    animation-range: cover calc(100% - 100vh) cover calc(100% - 30vh),
-                     cover calc(100% - 100vh) cover calc(100% - 30vh),
-                     cover calc(100% - 100vh) cover calc(100% - 30vh);
-    animation-timing-function: var(--ease-power1-inout), var(--ease-power3-in), linear;
-    animation-fill-mode: both, both, both;
-  }
-  @keyframes hero-aperture-fade-mobile {
-    0% { opacity: 1; }
-    18% { opacity: 1; }
-    58% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-}
+/* Mobile uses the same measured move-and-shrink transition as desktop; do not fade the orb out early. */
 
 /* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
 #journal .journal__frame,
