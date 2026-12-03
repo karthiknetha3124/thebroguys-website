@@ -694,6 +694,32 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
+<style data-8b-part="mobile-fixes">
+@media (max-width: 899px) {
+  #hero .home-hero__logo {
+    width: min(180px, 38vw) !important;
+    margin-bottom: 1.5rem !important;
+  }
+  #hero .hero__intro {
+    position: relative;
+    z-index: 5;
+    max-width: min(25rem, 58vw);
+  }
+  #hero .hero__stage {
+    --ap: min(40vw, 32svh);
+    left: auto;
+    right: 5vw;
+    top: 62%;
+    width: var(--ap);
+    height: var(--ap);
+    z-index: 1;
+  }
+}
+@media (max-width: 480px) {
+  #hero .hero__intro { max-width: 62vw; }
+  #hero .hero__stage { --ap: min(38vw, 28svh); top: 64%; }
+}
+</style>
 </head>
 <body class="m-text">
 <a class="skip" href="#main">Skip to content</a>
@@ -719,7 +745,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <main id="main">
 <!-- hero: first screen: a one-word greeting whose full stop is a giant round photo (demo: "Hello") (animation: scene:hero) -->
 <section id="hero" data-8b-section="hero" aria-labelledby="hero-title">
-  <img class="home-hero__logo" src="/assets/the-broguys-logo.svg" alt="The Broguys logo" style="display:block;width:min(240px,48vw);height:auto;margin:0 0 2rem;object-fit:contain;">
+  <img class="home-hero__logo" src="/assets/the-broguys-logo.svg" alt="The Broguys logo" style="display:block;width:min(180px,38vw);height:auto;margin:0 0 1.5rem;object-fit:contain;">
   
   
   <div class="hero__intro">
@@ -944,11 +970,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="journal-title" data-8b-motion="rise">Ideas and news<span class="m-dot" aria-hidden="true"></span></h2>
   </div>
   <div class="journal__body">
-    <div class="journal__frame" data-8b-items=":scope &gt; img" data-8b-fixed="4">
-      <img class="journal__shot" src="https://images.unsplash.com/photo-1769755409781-9e8924c57362?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y29uZmVyZW5jZSUyMHN0YWdlJTIwYXVkaWVuY2UlMjBsaWdodHN8ZW58MXwwfHx8MTc5MTIwOTc3M3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;h=713&amp;q=60" width="1000" height="1250" alt="A speaker on a stage addressing a large audience in a dim hall" loading="lazy">
-      <img class="journal__shot" src="https://images.unsplash.com/photo-1783094269325-4ba186e8e01b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8c2VydmljZSUyMGRlc2slMjBjdXN0b21lciUyMHNtaWxpbmd8ZW58MXwwfHx8MTc5MTIwOTc3NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;h=713&amp;q=60" width="1000" height="1250" alt="A smiling woman working on a laptop at a bright desk" loading="lazy">
-      <img class="journal__shot" src="https://images.unsplash.com/photo-1581080247486-57989c1f14ab?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cHJpbnRlZCUyMG1hZ2F6aW5lJTIwcGFnZXMlMjB0eXBvZ3JhcGh5fGVufDF8MHx8fDE3OTEyMDk3NzR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;h=713&amp;q=60" width="1000" height="1250" alt="Bold yellow and blue type printed on a box" loading="lazy">
-      <img class="journal__shot" src="https://images.unsplash.com/photo-1542626991-cbc4e32524cc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8d29ya3Nob3AlMjBzdGlja3klMjBub3RlcyUyMHdhbGx8ZW58MXwwfHx8MTc5MTIwOTc1MHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;h=713&amp;q=60" width="1000" height="1250" alt="Handwritten sticky notes pinned to a corkboard after a research session" loading="lazy">
+    <div class="journal__frame">
+      <img class="journal__shot" src="https://images.unsplash.com/photo-1542626991-cbc4e32524cc?auto=format&amp;fit=crop&amp;w=1000&amp;h=1250&amp;q=80" width="1000" height="1250" alt="Handwritten sticky notes arranged on a wall during a creative planning session" loading="lazy">
     </div>
     <ol class="journal__list" data-8b-items=":scope &gt; .story" data-8b-fixed="2">
       <li class="story"><a class="story__link" href="/journal/why-the-broguys.html" style="display:block;height:100%;color:inherit;text-decoration:none"><p class="m-text-6 story__meta"><span>Studio story</span> · The Broguys · 5 min read</p><h3 class="m-text-7">The story behind The Broguys</h3><p class="m-text story__text">A name shaped by trust, shared purpose and the people who make good work possible.</p><span style="display:inline-block;margin-top:14px;color:var(--color-3);font-weight:700">Read the story ↗</span></a></li>
