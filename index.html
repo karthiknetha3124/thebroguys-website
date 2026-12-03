@@ -696,28 +696,59 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 <style data-8b-part="mobile-fixes">
 @media (max-width: 899px) {
+  /* Keep the mobile hero in a deliberate top-to-bottom flow. The previous
+     1fr grid row was stretching above the intro and creating a dead zone. */
+  #hero {
+    display: flex;
+    flex-direction: column;
+    min-height: max(100svh, 720px);
+    padding-top: clamp(112px, 15svh, 142px);
+  }
   #hero .home-hero__logo {
-    width: min(180px, 38vw) !important;
-    margin-bottom: 1.5rem !important;
+    width: min(148px, 32vw) !important;
+    max-height: 104px;
+    margin: 0 0 clamp(38px, 7svh, 62px) !important;
+    object-fit: contain;
   }
   #hero .hero__intro {
     position: relative;
     z-index: 5;
-    max-width: min(25rem, 58vw);
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    max-width: min(34rem, 100%);
+    padding-top: 0;
+  }
+  #hero .home-hero__intro {
+    max-width: 100% !important;
+    font-size: clamp(1.12rem, 4.5vw, 1.42rem) !important;
+    line-height: 1.34 !important;
+  }
+  #hero .hero__title {
+    margin-top: auto;
+    padding-top: clamp(54px, 9svh, 82px);
+    padding-bottom: 22px;
+    font-size: min(25vw, 30svh);
   }
   #hero .hero__stage {
-    --ap: min(40vw, 32svh);
+    --ap: min(34vw, 190px);
     left: auto;
     right: 5vw;
-    top: 62%;
+    top: auto;
+    bottom: clamp(108px, 17svh, 158px);
     width: var(--ap);
     height: var(--ap);
     z-index: 1;
   }
 }
 @media (max-width: 480px) {
-  #hero .hero__intro { max-width: 62vw; }
-  #hero .hero__stage { --ap: min(38vw, 28svh); top: 64%; }
+  #hero { padding-top: clamp(108px, 14svh, 128px); }
+  #hero .home-hero__logo {
+    width: min(142px, 34vw) !important;
+    margin-bottom: clamp(34px, 6svh, 52px) !important;
+  }
+  #hero .hero__intro { max-width: 100%; }
+  #hero .hero__stage { --ap: min(34vw, 164px); }
 }
 
 /* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
