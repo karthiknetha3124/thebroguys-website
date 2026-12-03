@@ -745,6 +745,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     transform: translateX(-50%);
     z-index: 3;
   }
+  /* The rotating satellite is decorative; on mobile it can read as a
+     second moving full stop. Keep the orb and its destination dot clear. */
+  #hero .hero__moon { display: none !important; }
 }
 @media (max-width: 480px) {
   #hero { padding-top: clamp(22px, 3.5svh, 32px); }
