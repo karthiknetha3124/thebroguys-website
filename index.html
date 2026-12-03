@@ -764,6 +764,64 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 /* Mobile uses the same measured move-and-shrink transition as desktop; do not fade the orb out early. */
 
+/* Mobile hero-to-statement handoff: move the complete orb into the final
+   punctuation, keep the headline readable, and remove competing text motion. */
+@media (max-width: 899px) {
+  /* The destination must remain stationary while its position is measured. */
+  [data-8b-live] #statement-title > span:nth-of-type(-n+2),
+  [data-8b-live] #statement .statement__dot {
+    animation: none !important;
+    animation-timeline: auto !important;
+    translate: none !important;
+    scale: none !important;
+    transform: none !important;
+  }
+
+  /* Keep the statement copy above the travelling orb. */
+  #statement .statement__title {
+    position: relative;
+    z-index: 4;
+  }
+
+  /* The orb stage, not just its inner image, travels and shrinks. */
+  [data-8b-live] #hero .hero__stage {
+    animation-name: hero-stage-move-mobile, hero-stage-shrink-mobile;
+    animation-duration: auto, auto;
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-timing-function: var(--ease-power1-inout), var(--ease-power3-in);
+    animation-timeline: --hero-t1, --hero-t1;
+    animation-range: cover calc(100% - 100vh) cover calc(100% - 30vh),
+                     cover calc(100% - 100vh) cover calc(100% - 30vh);
+    animation-fill-mode: both, both;
+    transform: translateX(-50%);
+  }
+
+  [data-8b-live] #hero .hero__aperture {
+    animation-name: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  /* The orb's tint still turns the shrinking sphere into the red dot. */
+  [data-8b-live] #hero .hero__tint {
+    animation-name: hero-tint-flood;
+    animation-timeline: --hero-t1;
+    animation-range: cover calc(100% - 72vh) cover calc(100% - 30vh);
+    animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0);
+    animation-fill-mode: both;
+  }
+
+  @keyframes hero-stage-move-mobile {
+    from { translate: 0 0; }
+    to { translate: var(--hero-dx, 0px) var(--hero-dy, 0px); }
+  }
+  @keyframes hero-stage-shrink-mobile {
+    from { scale: 1; }
+    to { scale: var(--hero-s, 1); }
+  }
+}
+
 /* Journal: keep the single image in normal document flow; no scroll-pinning or scroll-linked fades. */
 #journal .journal__frame,
 [data-8b-live] #journal .journal__frame {
@@ -1378,11 +1436,12 @@ motionKit.scene('hero', () => {
     const next = order[order.indexOf(hero) + 1];
     const target = next && next.id === 'statement' ? next.querySelector('.statement__dot') : null;
     if (!target) { motionKit.set(hero, { '--hero-dx': '0px', '--hero-dy': '0px', '--hero-s': '1' }); return; }
-    // Use rendered viewport geometry, not offsetLeft/offsetTop. The target
-    // is an inline punctuation marker inside a transformed text line; offset
-    // coordinates can resolve against the wrong containing block and land
-    // on the red marker within "come" instead of the final full stop.
-    const fromRect = aperture.getBoundingClientRect();
+    // On mobile, move and scale the complete orb stage (image + orbit) so
+    // every part shares one path into the final punctuation. Desktop keeps
+    // its original aperture-only transition.
+    const mobile = matchMedia('(max-width: 899px)').matches;
+    const source = mobile ? hero.querySelector('.hero__stage') : aperture;
+    const fromRect = source.getBoundingClientRect();
     const toRect = target.getBoundingClientRect();
     motionKit.set(hero, {
       '--hero-dx': `${(toRect.left + toRect.width / 2 - fromRect.left - fromRect.width / 2).toFixed(2)}px`,
