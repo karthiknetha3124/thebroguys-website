@@ -1028,9 +1028,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <div class="contact__pair">
         <label class="m-text-6" data-cms-key="text_097">Company<input class="m-field" name="company" type="text" autocomplete="organization"></label>
-        <label class="m-text-6" data-cms-key="text_098">What can we help with?<select class="m-field" name="topic"><option>Content production</option><option>Creative &amp; copy</option><option>Digital marketing</option><option>Something else</option></select></label>
+        <label class="m-text-6" data-cms-key="text_098">What can we help with?<select class="m-field" name="service" required><option value="Content shooting &amp; editing">Content shooting &amp; editing</option><option value="Digital marketing">Digital marketing</option><option value="Website development &amp; SEO">Website development &amp; SEO</option><option value="AI solutions &amp; automation">AI solutions &amp; automation</option><option value="Other">Other</option></select></label>
       </div>
       <label class="m-text-6" data-cms-key="text_099">A few words about the project<textarea class="m-field" name="message" rows="3" required=""></textarea></label>
+      <label class="visually-hidden" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="contact__actions">
         <button class="m-btn" type="submit" data-cms-key="text_100"><span class="m-btn__label">Send message</span></button>
         <p class="m-text contact__status" role="status" aria-live="polite" data-success="Thank you. We will reply within two working days." data-error="Please add your name, a valid email and a few words about the project."></p>
@@ -1111,13 +1112,42 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <script data-8b-part="section-script:contact">
 (() => {
   const form = document.querySelector('#contact .contact__form');
+  if (!form) return;
   const status = form.querySelector('.contact__status');
-  form.addEventListener('submit', event => {
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const ok = form.checkValidity();
-    status.textContent = ok ? status.dataset.success : status.dataset.error;
-    if (ok) form.reset();
-    else form.querySelector(':invalid')?.focus();
+    if (!form.checkValidity()) {
+      status.textContent = status.dataset.error;
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+    const fields = new FormData(form);
+    const payload = {
+      name: fields.get('name'),
+      email: fields.get('email'),
+      company: fields.get('company'),
+      service: fields.get('service'),
+      project_description: fields.get('message'),
+      website: fields.get('website')
+    };
+    button.disabled = true;
+    status.textContent = 'Sending your message…';
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'We could not send your enquiry. Please try again.');
+      status.textContent = result.message || status.dataset.success;
+      form.reset();
+    } catch (error) {
+      status.textContent = error.message || status.dataset.error;
+    } finally {
+      button.disabled = false;
+    }
   });
 })();
 </script>
