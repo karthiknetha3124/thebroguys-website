@@ -26,7 +26,7 @@
 const $=id=>document.getElementById(id);let data=null,currentPage="";
 const CONTENT_RANGES = {"index.html":[[15,16],[18,20],[27,50],[51,90],[92,92],[117,117]],"about.html":[[7,20]],"work.html":[[7,20]],"contact.html":[[7,16]],"services/index.html":[[7,16]],"services/content-production.html":[[7,20]],"services/digital-marketing.html":[[7,20]],"services/website-development-seo.html":[[7,20]],"services/ai-agents.html":[[7,26]],"journal/creative-digital-ai-services-bengaluru.html":[[7,31]],"journal/why-the-broguys.html":[[7,24]]};
 function isMainContent(page,key){
-  const match = /^text_(\\d+)$/.exec(key);
+  const match = /^text_(\d+)$/.exec(key);
   if(!match) return false;
   const n = Number(match[1]);
   return (CONTENT_RANGES[page] || []).some(([start,end]) => n >= start && n <= end);
