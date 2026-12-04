@@ -1,0 +1,33 @@
+{
+  "site": {
+    "studioName": "The Broguys",
+    "tagline": "WE ARE THE BROGUYS. A BENGALURU THING.",
+    "announcement": ""
+  },
+  "services": [
+    {
+      "title": "Content production",
+      "description": "Content that gives your brand something worth saying.",
+      "image": "/assets/content-production.webp"
+    },
+    {
+      "title": "Digital marketing",
+      "description": "A clearer strategy for reaching the right people.",
+      "image": "/assets/digital-marketing.webp"
+    },
+    {
+      "title": "Website development & SEO",
+      "description": "Useful digital experiences, built to be found.",
+      "image": "/assets/website-development-seo.webp"
+    },
+    {
+      "title": "AI solutions",
+      "description": "Practical AI agents that make customer journeys easier.",
+      "image": "/assets/ai-solutions-automation.webp"
+    }
+  ],
+  "articles": [],
+  "testimonials": [],
+  "quotes": [],
+  "portfolio": []
+}
