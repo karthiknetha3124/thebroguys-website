@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "why-the-broguys",
+    "path": "journal/why-the-broguys.html",
+    "title": "The story behind The Broguys",
+    "category": "Studio story",
+    "readTime": "5 min read",
+    "excerpt": "A name shaped by trust, shared purpose and the people who make good work possible.",
+    "existing": true
+  },
+  {
+    "slug": "creative-digital-ai-services-bengaluru",
+    "path": "journal/creative-digital-ai-services-bengaluru.html",
+    "title": "Creative thinking. Digital craft. Intelligent technology.",
+    "category": "Creative · Digital · AI",
+    "readTime": "7 min read",
+    "excerpt": "How content production, digital marketing, websites, SEO and practical AI can work together.",
+    "existing": true
+  }
+]
