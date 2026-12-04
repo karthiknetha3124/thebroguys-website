@@ -1560,6 +1560,1218 @@
           "value": "© 2026 The Broguys"
         }
       }
+    },
+    "services/content-production.html": {
+      "label": "Content Production",
+      "title": "Video Production & Editing in Bengaluru | The Broguys",
+      "description": "Looking for video shooting and editing in Bengaluru? The Broguys films and edits business videos, promotional content and social media reels ready to publish.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "01 / Content",
+          "value": "01 / Content"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Content Shooting & Editing .",
+          "value": "Content Shooting & Editing ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "We provide video shooting and editing in Bengaluru for businesses, pr…",
+          "value": "We provide video shooting and editing in Bengaluru for businesses, products, services and social media. We film on location, then edit the footage into polished videos ready to publish."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "The thinking behind the work",
+          "value": "The thinking behind the work"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "A good story deserves to be told well.",
+          "value": "A good story deserves to be told well."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "We work with you from the first idea to the final cut — planning the …",
+          "value": "We work with you from the first idea to the final cut — planning the shoot, filming on location or at your chosen setting, then editing the footage into clear, engaging videos for your website and social media. The best results come when everyone is part of the process."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Video shooting",
+          "value": "Video shooting"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "Planned shoots for your business, products, services, people and camp…",
+          "value": "Planned shoots for your business, products, services, people and campaigns, with room for the real moments that make your story yours."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Social media videos",
+          "value": "Social media videos"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "Short-form videos and reels shaped around your message, your audience…",
+          "value": "Short-form videos and reels shaped around your message, your audience and the way people use each platform."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Video editing",
+          "value": "Video editing"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "p",
+          "label": "We shape your footage with considered pacing, transitions, colour and…",
+          "value": "We shape your footage with considered pacing, transitions, colour and sound, keeping the final cut true to the direction we've agreed together."
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Final delivery",
+          "value": "Final delivery"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Finished video files prepared in suitable formats for your website, s…",
+          "value": "Finished video files prepared in suitable formats for your website, social media and campaigns."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "services/digital-marketing.html": {
+      "label": "Digital Marketing",
+      "title": "Digital Marketing Agency in Bengaluru | The Broguys",
+      "description": "The Broguys is a Bengaluru digital marketing agency offering Instagram, Facebook, email and WhatsApp marketing, Meta Ads and multi-channel campaigns.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "03 / Marketing",
+          "value": "03 / Marketing"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Digital Marketing .",
+          "value": "Digital Marketing ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "Our Bengaluru digital marketing services help businesses reach and en…",
+          "value": "Our Bengaluru digital marketing services help businesses reach and engage customers through Instagram, Facebook, email marketing, WhatsApp marketing, Meta Ads and other digital channels."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "The thinking behind the work",
+          "value": "The thinking behind the work"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Good conversations don't happen in just one place.",
+          "value": "Good conversations don't happen in just one place."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "We plan and manage digital marketing around the platforms your custom…",
+          "value": "We plan and manage digital marketing around the platforms your customers use — from social media and paid advertising to email and WhatsApp. We work with you to keep the message consistent, relevant and recognisably yours."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Instagram & Facebook marketing",
+          "value": "Instagram & Facebook marketing"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "A considered approach to planning, publishing and engaging with the p…",
+          "value": "A considered approach to planning, publishing and engaging with the people who follow your business."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Email marketing",
+          "value": "Email marketing"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "Useful, well-timed communication that keeps your audience informed an…",
+          "value": "Useful, well-timed communication that keeps your audience informed and your relationship with them growing."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h3",
+          "label": "WhatsApp marketing",
+          "value": "WhatsApp marketing"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "p",
+          "label": "Direct, thoughtful customer communication through WhatsApp, always re…",
+          "value": "Direct, thoughtful customer communication through WhatsApp, always respecting consent and the people on the other side of the message."
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Meta Ads & digital campaigns",
+          "value": "Meta Ads & digital campaigns"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Campaign planning, paid advertising and ongoing optimisation, with de…",
+          "value": "Campaign planning, paid advertising and ongoing optimisation, with decisions guided by your goals and what the audience tells us."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "services/website-development-seo.html": {
+      "label": "Website Development & SEO",
+      "title": "Website Development & SEO Services in Bengaluru | The Broguys",
+      "description": "Need a website or SEO in Bengaluru? The Broguys builds business websites and optimises page content, site structure and search keywords to improve visibility.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "03 / Websites & Search",
+          "value": "03 / Websites & Search"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Website Development & SEO Optimisation .",
+          "value": "Website Development & SEO Optimisation ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "We provide website development and SEO optimisation in Bengaluru. We …",
+          "value": "We provide website development and SEO optimisation in Bengaluru. We build business websites, research relevant search keywords and optimise page content and site structure to help customers find you online."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "The thinking behind the work",
+          "value": "The thinking behind the work"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Make it clear. Make it easy to discover.",
+          "value": "Make it clear. Make it easy to discover."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "We build websites around what your business needs to say and what vis…",
+          "value": "We build websites around what your business needs to say and what visitors need to find. Then we strengthen the search foundations — keyword research, page titles, headings, metadata and on-page content — so the right people can discover you."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Website development",
+          "value": "Website development"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "Business websites shaped around your services and your audience, with…",
+          "value": "Business websites shaped around your services and your audience, with clear journeys that help visitors understand what you offer and take the next step."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "SEO keyword research",
+          "value": "SEO keyword research"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "We identify the search terms your audience uses and map them to the p…",
+          "value": "We identify the search terms your audience uses and map them to the pages that best answer their questions."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h3",
+          "label": "On-page SEO optimisation",
+          "value": "On-page SEO optimisation"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "p",
+          "label": "We refine page titles, descriptions, headings, image alt text, intern…",
+          "value": "We refine page titles, descriptions, headings, image alt text, internal links and content to make each page clearer for visitors and search engines."
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Website SEO foundations",
+          "value": "Website SEO foundations"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "We pay attention to structure, mobile usability and technical SEO bas…",
+          "value": "We pay attention to structure, mobile usability and technical SEO basics, building a stronger foundation for the people who use your site."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "services/ai-agents.html": {
+      "label": "AI Solutions & Automation",
+      "title": "AI Solutions & Automation in Bengaluru | The Broguys",
+      "description": "The Broguys builds AI chatbots, website assistants, enquiry and customer support agents, internal knowledge assistants and workflow automation tailored to businesses in Bengaluru.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "04 / AI Solutions",
+          "value": "04 / AI Solutions"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "AI Solutions & Automation .",
+          "value": "AI Solutions & Automation ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "We design and build AI solutions that help businesses serve customers…",
+          "value": "We design and build AI solutions that help businesses serve customers and work smarter. From chatbots, website assistants and enquiry handling to internal agents and workflow automation, each solution is shaped around your requirements, your people and the way your business works."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "The thinking behind the work",
+          "value": "The thinking behind the work"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Make technology work harder for your people.",
+          "value": "Make technology work harder for your people."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "Some AI solutions face your customers. Others support the people behi…",
+          "value": "Some AI solutions face your customers. Others support the people behind your business. We start by understanding the challenge, the information and tools involved, and the outcome you want. Then we design, build and test an agent with a clear purpose, appropriate boundaries and human oversight where it matters."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "AI chatbots",
+          "value": "AI chatbots"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "Conversational chatbots that answer common questions, explain your pr…",
+          "value": "Conversational chatbots that answer common questions, explain your products or services and guide visitors to relevant information."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Website assistants",
+          "value": "Website assistants"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "AI assistants built into your website to help visitors explore your o…",
+          "value": "AI assistants built into your website to help visitors explore your offering, find answers and decide what to do next."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Enquiry handling",
+          "value": "Enquiry handling"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "p",
+          "label": "Agents that collect the right details, understand what a visitor need…",
+          "value": "Agents that collect the right details, understand what a visitor needs and route enquiries to the right person or team."
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h3",
+          "label": "AI customer support",
+          "value": "AI customer support"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Always-on first-line support for approved FAQs and routine requests, …",
+          "value": "Always-on first-line support for approved FAQs and routine requests, with a clear path to a human when a conversation needs personal attention."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Internal knowledge assistants",
+          "value": "Internal knowledge assistants"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "p",
+          "label": "Help your team find and use approved company information, from servic…",
+          "value": "Help your team find and use approved company information, from service details and policies to internal guides and documentation."
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Workflow automation",
+          "value": "Workflow automation"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Support repeatable business processes such as organising information,…",
+          "value": "Support repeatable business processes such as organising information, routing requests and assisting with routine team tasks."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Integrations and handover",
+          "value": "Integrations and handover"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "p",
+          "label": "Where suitable, connect agents to your existing tools and enquiry pro…",
+          "value": "Where suitable, connect agents to your existing tools and enquiry processes, with permissions and actions defined around your requirements."
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_030": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we’re proud of.",
+          "value": "Good people. Shared purpose. Work we’re proud of."
+        },
+        "text_031": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_032": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_033": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_034": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_035": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "journal/creative-digital-ai-services-bengaluru.html": {
+      "label": "Journal — Creative, Digital & AI",
+      "title": "Creative, Digital & AI Services for Businesses in Bengaluru | The Broguys",
+      "description": "Explore The Broguys services in Bengaluru: video production, content shooting and editing, digital marketing, website development, SEO, AI chatbots and business automation.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "p",
+          "label": "Services · The Broguys Journal",
+          "value": "Services · The Broguys Journal"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Creative thinking. Digital craft. Intelligent technology. .",
+          "value": "Creative thinking. Digital craft. Intelligent technology. ."
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "p",
+          "label": "A practical guide to the creative, digital and AI services businesses…",
+          "value": "A practical guide to the creative, digital and AI services businesses can bring together to build a clearer, more useful presence."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "By The Broguys · 7 min read · Bengaluru, India",
+          "value": "By The Broguys · 7 min read · Bengaluru, India"
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "Businesses rarely have just one communication challenge. A company mi…",
+          "value": "Businesses rarely have just one communication challenge. A company might need better videos for social media, a website that explains its offer clearly, a stronger digital marketing plan and a more useful way to respond to customer enquiries. Treating each of those as an unrelated task can make the overall experience feel disconnected."
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "p",
+          "label": "At The Broguys, a creative and technology studio in Bengaluru, we bri…",
+          "value": "At The Broguys, a creative and technology studio in Bengaluru, we bring content production, digital marketing, website development, SEO and custom AI solutions together. The aim is not to sell every service to every business. It is to understand what the business needs and shape the right combination of work around it."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Content shooting and video editing",
+          "value": "Content shooting and video editing"
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good content gives people a reason to stop, understand and remember. …",
+          "value": "Good content gives people a reason to stop, understand and remember. We help businesses plan, shoot and edit video content for their brand and the channels they use. That can include short-form videos, social media reels, product or service explainers, and other brand-led content."
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "The starting point is the story: what needs to be communicated, who i…",
+          "value": "The starting point is the story: what needs to be communicated, who it is for and what the viewer should take away. Production choices should support that message rather than distract from it. Thoughtful shooting and editing help create a consistent library of content that a business can use across its digital touchpoints."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Digital marketing that connects the pieces",
+          "value": "Digital marketing that connects the pieces"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "Digital marketing is more than posting regularly. It is the work of u…",
+          "value": "Digital marketing is more than posting regularly. It is the work of understanding an audience, choosing the right channels, communicating a clear message and learning from how people respond."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "p",
+          "label": "Our digital marketing services can include Instagram and Facebook mar…",
+          "value": "Our digital marketing services can include Instagram and Facebook marketing, email marketing, WhatsApp marketing and Meta advertising. The mix depends on the business, its audience and its goals. A useful plan connects the content, the campaign and the next step a customer can take — rather than treating every post or advert as a separate activity."
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Website development and SEO optimisation",
+          "value": "Website development and SEO optimisation"
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "p",
+          "label": "A business website should make it easy for the right visitor to under…",
+          "value": "A business website should make it easy for the right visitor to understand what you offer and what to do next. That means clear page structure, useful information, considered design and a straightforward route to contact or enquire."
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Website development and SEO work best when they are considered togeth…",
+          "value": "Website development and SEO work best when they are considered together. Search engine optimisation begins with understanding the phrases people use when looking for a product or service, then making sure the relevant pages answer those needs clearly. This includes descriptive page titles, useful headings, readable content, relevant internal links and technically accessible pages."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "p",
+          "label": "For a Bengaluru business, that may mean explaining its services and s…",
+          "value": "For a Bengaluru business, that may mean explaining its services and service area clearly, using location terms where they genuinely help visitors, and creating pages that answer specific customer questions. Repeating “Bengaluru” unnaturally will not make a page more useful. Clarity and relevance come first."
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "h2",
+          "label": "AI solutions and workflow automation",
+          "value": "AI solutions and workflow automation"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "p",
+          "label": "AI becomes useful when it helps people do something meaningful. We ex…",
+          "value": "AI becomes useful when it helps people do something meaningful. We explore custom AI assistants and automation shaped around a business's requirements, its people and the way its work happens."
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Depending on the use case, this can include:",
+          "value": "Depending on the use case, this can include:"
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "p",
+          "label": "AI systems need sensible boundaries. The information they use, the ac…",
+          "value": "AI systems need sensible boundaries. The information they use, the actions they are allowed to take and the point at which a person should step in all matter. The right solution is not necessarily the most complicated one; it is the one that fits the work and can be managed responsibly."
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Why bring creative, digital and AI together?",
+          "value": "Why bring creative, digital and AI together?"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "p",
+          "label": "Because the customer experiences the business as a whole. A strong vi…",
+          "value": "Because the customer experiences the business as a whole. A strong video can create interest, a clear website can answer questions, search visibility can help people discover the business, and a well-designed assistant can make the next interaction easier. When these pieces share a consistent message, they support one another."
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "p",
+          "label": "That does not mean every business needs a large campaign or a custom …",
+          "value": "That does not mean every business needs a large campaign or a custom AI system. Sometimes the most valuable first step is a single well-made service page, a focused content shoot or a clearer enquiry process. We prefer to start with the actual challenge and build from there."
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Working with The Broguys",
+          "value": "Working with The Broguys"
+        },
+        "text_030": {
+          "type": "text",
+          "tag": "p",
+          "label": "We are based in Bengaluru and work with businesses looking for though…",
+          "value": "We are based in Bengaluru and work with businesses looking for thoughtful creative support and practical technology. Whether you need video production, social media and digital marketing, a business website, SEO support or a custom AI assistant, the conversation starts with understanding what matters to you."
+        },
+        "text_031": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good work is rarely a one-off transaction. It grows through clear com…",
+          "value": "Good work is rarely a one-off transaction. It grows through clear communication, shared decisions and a willingness to keep improving. That is how we approach every brief."
+        },
+        "text_032": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_033": {
+          "type": "text",
+          "tag": "p",
+          "label": "Tell us what you're working on. We'll start with a conversation.",
+          "value": "Tell us what you're working on. We'll start with a conversation."
+        },
+        "text_034": {
+          "type": "text",
+          "tag": "a",
+          "label": "Start a conversation ↗",
+          "value": "Start a conversation ↗"
+        },
+        "text_035": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_036": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_037": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_038": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_039": {
+          "type": "text",
+          "tag": "a",
+          "label": "Work",
+          "value": "Work"
+        },
+        "text_040": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys · Bengaluru, India",
+          "value": "© 2026 The Broguys · Bengaluru, India"
+        }
+      }
+    },
+    "journal/why-the-broguys.html": {
+      "label": "Journal — The Broguys Story",
+      "title": "The Story Behind The Broguys | A Creative & Technology Studio in Bengaluru",
+      "description": "Discover the thinking behind The Broguys: a Bengaluru creative and technology studio built around trust, shared purpose, good people and meaningful work.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "p",
+          "label": "Studio story · The Broguys Journal",
+          "value": "Studio story · The Broguys Journal"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "h1",
+          "label": "The story behind The Broguys .",
+          "value": "The story behind The Broguys ."
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "p",
+          "label": "A name is easy to choose. Building a way of working around it takes a…",
+          "value": "A name is easy to choose. Building a way of working around it takes a little more thought."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "By The Broguys · 5 min read · Bengaluru, India",
+          "value": "By The Broguys · 5 min read · Bengaluru, India"
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "Some names are chosen because they sound good. Others carry a feeling…",
+          "value": "Some names are chosen because they sound good. Others carry a feeling that is harder to explain, but easy to recognise when you experience it. The Broguys belongs to the second kind."
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "p",
+          "label": "At its heart, the name is about the people you choose to stand alongs…",
+          "value": "At its heart, the name is about the people you choose to stand alongside: friends who become family, teammates who show up when it matters, and people who share an unspoken understanding about how they treat one another. It is that familiar sense of trust and loyalty — the sort that makes collaboration feel natural rather than transactional."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "h2",
+          "label": "More than a name",
+          "value": "More than a name"
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "p",
+          "label": "The idea was never to make a studio that feels like a closed circle. …",
+          "value": "The idea was never to make a studio that feels like a closed circle. It is almost the opposite. The word “bro” is less about who someone is and more about the way people work together. When there is mutual respect, honest communication and a shared commitment to doing good work, the relationship starts to feel like that."
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "That is why the people we work with are part of the story too. A clie…",
+          "value": "That is why the people we work with are part of the story too. A client is not simply a brief, a payment or a project number. They bring the knowledge of their business, the ambition behind it and the perspective that helps shape the work. We bring creative thinking, digital craft and technology. The best outcomes happen when those things meet."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Good work starts with good people",
+          "value": "Good work starts with good people"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "We believe a strong working relationship begins before the first came…",
+          "value": "We believe a strong working relationship begins before the first camera is switched on, the first design is made or the first line of code is written. It begins by listening. What are you trying to achieve? Who needs to hear from you? What is already working? What is getting in the way?"
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "p",
+          "label": "Those conversations help us understand the business behind the brief.…",
+          "value": "Those conversations help us understand the business behind the brief. They also make room for better ideas. Sometimes the right answer is a content shoot. Sometimes it is a clearer website, a more considered marketing plan or an AI assistant that takes care of a repetitive part of the customer journey. The solution should follow the need, not the other way around."
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "h2",
+          "label": "A creative and technology studio, built to work together",
+          "value": "A creative and technology studio, built to work together"
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "p",
+          "label": "The Broguys brings content production, digital marketing, website dev…",
+          "value": "The Broguys brings content production, digital marketing, website development, SEO and practical AI solutions into one creative and technology studio. These disciplines do different jobs, but they are connected by the same goal: helping a business communicate clearly, create useful digital experiences and make progress with the right tools."
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "We do not believe every business needs every service. We would rather…",
+          "value": "We do not believe every business needs every service. We would rather understand the challenge and work out what makes sense. That might mean helping with one focused project, supporting an existing team or bringing several capabilities together over time."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h2",
+          "label": "What the name asks of us",
+          "value": "What the name asks of us"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "p",
+          "label": "It asks us to be dependable. To be straightforward when something nee…",
+          "value": "It asks us to be dependable. To be straightforward when something needs a conversation. To care about the details and respect the people involved. To share ideas without making the work about ourselves. And to remember that a good partnership is not measured only by the first delivery, but by how well people work together along the way."
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "p",
+          "label": "The Broguys is built on a simple belief: when good people share trust…",
+          "value": "The Broguys is built on a simple belief: when good people share trust and purpose, better work has room to happen."
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "That is the thinking behind the name. Not a club, not a slogan — just…",
+          "value": "That is the thinking behind the name. Not a club, not a slogan — just a way of approaching the work and the people we are lucky enough to do it with."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "p",
+          "label": "Tell us what you're working on. We'll start with a conversation.",
+          "value": "Tell us what you're working on. We'll start with a conversation."
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "a",
+          "label": "Start a conversation ↗",
+          "value": "Start a conversation ↗"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_030": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_031": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_032": {
+          "type": "text",
+          "tag": "a",
+          "label": "Work",
+          "value": "Work"
+        },
+        "text_033": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys · Bengaluru, India",
+          "value": "© 2026 The Broguys · Bengaluru, India"
+        }
+      }
     }
   }
 }
