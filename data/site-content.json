@@ -29,5 +29,1537 @@
   "articles": [],
   "testimonials": [],
   "quotes": [],
-  "portfolio": []
+  "portfolio": [],
+  "version": 2,
+  "pages": {
+    "index.html": {
+      "label": "Home",
+      "title": "The Broguys | Creative & Technology Studio in Bengaluru",
+      "description": "The Broguys is a Bengaluru creative and technology studio bringing content, digital marketing, websites, SEO and custom AI solutions together for businesses.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Skip to content",
+          "value": "Skip to content"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "a",
+          "label": "Start a project",
+          "value": "Start a project"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "a",
+          "label": "Work",
+          "value": "Work"
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "a",
+          "label": "Approach",
+          "value": "Approach"
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "a",
+          "label": "Studio",
+          "value": "Studio"
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "a",
+          "label": "Journal",
+          "value": "Journal"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "p",
+          "label": "Start a conversation · Creative, digital, web and AI solutions",
+          "value": "Start a conversation · Creative, digital, web and AI solutions"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "We're The Broguys, a Bengaluru creative and technology studio. We cre…",
+          "value": "We're The Broguys, a Bengaluru creative and technology studio. We create content, build digital experiences and develop AI assistants and agents tailored to the way businesses work."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "a",
+          "label": "See the work",
+          "value": "See the work"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Hello",
+          "value": "Hello"
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h2",
+          "label": "We make the things people come back to",
+          "value": "We make the things people come back to"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Based in Bengaluru, we bring creative thinking and technology togethe…",
+          "value": "Based in Bengaluru, we bring creative thinking and technology together to help businesses communicate, grow and work smarter. From content and digital campaigns to websites, AI assistants and custom agents, we build around real people and real business needs."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "a",
+          "label": "See the work",
+          "value": "See the work"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "What we do",
+          "value": "What we do"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "How we work",
+          "value": "How we work"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "a",
+          "label": "Inside the studio",
+          "value": "Inside the studio"
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "a",
+          "label": "Ideas and news",
+          "value": "Ideas and news"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "a",
+          "label": "Start a project",
+          "value": "Start a project"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "h2",
+          "label": "What we’re here to build",
+          "value": "What we’re here to build"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "p",
+          "label": "A few of the things we’re ready to shape with you, from creative cont…",
+          "value": "A few of the things we’re ready to shape with you, from creative content and digital experiences to intelligent tools that make work easier."
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Content Shooting & Editing.",
+          "value": "Content Shooting & Editing."
+        },
+        "text_030": {
+          "type": "text",
+          "tag": "p",
+          "label": "We film on location, then edit the footage into polished videos ready…",
+          "value": "We film on location, then edit the footage into polished videos ready to publish."
+        },
+        "text_031": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Digital Marketing",
+          "value": "Digital Marketing"
+        },
+        "text_032": {
+          "type": "text",
+          "tag": "p",
+          "label": "We help businesses reach and engage customers through Instagram, Face…",
+          "value": "We help businesses reach and engage customers through Instagram, Facebook, email marketing, WhatsApp marketing, Meta Ads and other digital channels."
+        },
+        "text_033": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Website Development & SEO Optimisation",
+          "value": "Website Development & SEO Optimisation"
+        },
+        "text_034": {
+          "type": "text",
+          "tag": "p",
+          "label": "We build business websites, research relevant search keywords and opt…",
+          "value": "We build business websites, research relevant search keywords and optimise page content and site structure to help customers find you online."
+        },
+        "text_035": {
+          "type": "text",
+          "tag": "h3",
+          "label": "AI Solutions & Automation",
+          "value": "AI Solutions & Automation"
+        },
+        "text_036": {
+          "type": "text",
+          "tag": "p",
+          "label": "From chatbots, website assistants and enquiry handling to internal ag…",
+          "value": "From chatbots, website assistants and enquiry handling to internal agents and workflow automation, each solution is shaped around your requirements, your people and the way your business works."
+        },
+        "text_037": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Never a one-off",
+          "value": "Never a one-off"
+        },
+        "text_038": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good work starts with understanding the people, the product and the s…",
+          "value": "Good work starts with understanding the people, the product and the story behind each brand."
+        },
+        "text_039": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Beyond the brief",
+          "value": "Beyond the brief"
+        },
+        "text_040": {
+          "type": "text",
+          "tag": "p",
+          "label": "Knowing what matters.",
+          "value": "Knowing what matters."
+        },
+        "text_041": {
+          "type": "text",
+          "tag": "h3",
+          "label": "People first",
+          "value": "People first"
+        },
+        "text_042": {
+          "type": "text",
+          "tag": "p",
+          "label": "Knowing who matters.",
+          "value": "Knowing who matters."
+        },
+        "text_043": {
+          "type": "text",
+          "tag": "h3",
+          "label": "What's next",
+          "value": "What's next"
+        },
+        "text_044": {
+          "type": "text",
+          "tag": "p",
+          "label": "Making room for ideas.",
+          "value": "Making room for ideas."
+        },
+        "text_045": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Built on trust",
+          "value": "Built on trust"
+        },
+        "text_046": {
+          "type": "text",
+          "tag": "p",
+          "label": "Honest conversations. Shared decisions.",
+          "value": "Honest conversations. Shared decisions."
+        },
+        "text_047": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Always evolving",
+          "value": "Always evolving"
+        },
+        "text_048": {
+          "type": "text",
+          "tag": "p",
+          "label": "Growing with every chapter.",
+          "value": "Growing with every chapter."
+        },
+        "text_049": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Better together",
+          "value": "Better together"
+        },
+        "text_050": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good things grow when we build together.",
+          "value": "Good things grow when we build together."
+        },
+        "text_051": {
+          "type": "text",
+          "tag": "h2",
+          "label": "What we do",
+          "value": "What we do"
+        },
+        "text_052": {
+          "type": "text",
+          "tag": "p",
+          "label": "Content, digital marketing, websites and SEO, alongside AI assistants…",
+          "value": "Content, digital marketing, websites and SEO, alongside AI assistants and automation that help businesses serve customers and work smarter."
+        },
+        "text_053": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Content shooting & editing",
+          "value": "Content shooting & editing"
+        },
+        "text_054": {
+          "type": "text",
+          "tag": "p",
+          "label": "We shoot videos for your business and edit the footage into polished …",
+          "value": "We shoot videos for your business and edit the footage into polished content for your website and social channels."
+        },
+        "text_055": {
+          "type": "text",
+          "tag": "a",
+          "label": "Explore video production",
+          "value": "Explore video production"
+        },
+        "text_056": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Digital marketing",
+          "value": "Digital marketing"
+        },
+        "text_057": {
+          "type": "text",
+          "tag": "p",
+          "label": "We market your business across Instagram, Facebook, email and WhatsAp…",
+          "value": "We market your business across Instagram, Facebook, email and WhatsApp, alongside Meta Ads and other digital campaigns."
+        },
+        "text_058": {
+          "type": "text",
+          "tag": "a",
+          "label": "Explore digital marketing",
+          "value": "Explore digital marketing"
+        },
+        "text_059": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Website development & SEO optimisation",
+          "value": "Website development & SEO optimisation"
+        },
+        "text_060": {
+          "type": "text",
+          "tag": "p",
+          "label": "We build business websites and optimise their pages and SEO keywords …",
+          "value": "We build business websites and optimise their pages and SEO keywords to help customers find you through search."
+        },
+        "text_061": {
+          "type": "text",
+          "tag": "a",
+          "label": "Explore websites & SEO",
+          "value": "Explore websites & SEO"
+        },
+        "text_062": {
+          "type": "text",
+          "tag": "h3",
+          "label": "AI solutions & automation",
+          "value": "AI solutions & automation"
+        },
+        "text_063": {
+          "type": "text",
+          "tag": "p",
+          "label": "We build customer-facing AI chatbots and website assistants, as well …",
+          "value": "We build customer-facing AI chatbots and website assistants, as well as internal agents and workflow automations that fit the way your business works."
+        },
+        "text_064": {
+          "type": "text",
+          "tag": "a",
+          "label": "Explore AI solutions",
+          "value": "Explore AI solutions"
+        },
+        "text_065": {
+          "type": "text",
+          "tag": "h2",
+          "label": "How we work",
+          "value": "How we work"
+        },
+        "text_066": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good work starts with good people. We listen closely, build trust ear…",
+          "value": "Good work starts with good people. We listen closely, build trust early and bring the right people together around a clear direction."
+        },
+        "text_067": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Listen",
+          "value": "Listen"
+        },
+        "text_068": {
+          "type": "text",
+          "tag": "p",
+          "label": "Before we get into ideas or plans, let's get to know each other. We w…",
+          "value": "Before we get into ideas or plans, let's get to know each other. We want to hear your story, understand your business and what you're hoping to build. We'll ask questions, exchange thoughts and find a direction together. No stiff conversations — just good people getting on the same page."
+        },
+        "text_069": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Make",
+          "value": "Make"
+        },
+        "text_070": {
+          "type": "text",
+          "tag": "p",
+          "label": "This is where our conversations become something real. We bring our s…",
+          "value": "This is where our conversations become something real. We bring our skills, ideas and a little curiosity to the table, shaping, testing and refining as we go. From the first rough sketch to the final detail, we make it together — because the best things are rarely made alone."
+        },
+        "text_071": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Measure",
+          "value": "Measure"
+        },
+        "text_072": {
+          "type": "text",
+          "tag": "p",
+          "label": "Putting the work out there is only the beginning. We pay attention to…",
+          "value": "Putting the work out there is only the beginning. We pay attention to what people respond to, what the numbers tell us and what you think. We'll be honest about what's working and what needs another look. No vanity metrics, no sugar-coating — just learning and making the next move a little smarter."
+        },
+        "text_073": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Grow",
+          "value": "Grow"
+        },
+        "text_074": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good work should keep moving. We take what we've learned, look for wh…",
+          "value": "Good work should keep moving. We take what we've learned, look for what could come next and keep finding ways to make things better. As your business grows and changes, we'll be right there beside you — ready for the next idea, the next challenge and everything we can build from here."
+        },
+        "text_075": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Inside the studio",
+          "value": "Inside the studio"
+        },
+        "text_076": {
+          "type": "text",
+          "tag": "p",
+          "label": "A close-knit team bringing creative thinking, digital craft and intel…",
+          "value": "A close-knit team bringing creative thinking, digital craft and intelligent technology together. We work across content, marketing, websites and AI — bringing the right people and skills around each project, and staying curious about what we can make possible together."
+        },
+        "text_077": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Ideas and news",
+          "value": "Ideas and news"
+        },
+        "text_078": {
+          "type": "text",
+          "tag": "a",
+          "label": "Studio story · The Broguys · 5 min read The story behind The Broguys …",
+          "value": "Studio story · The Broguys · 5 min read The story behind The Broguys A name shaped by trust, shared purpose and the people who make good work possible. Read the story ↗"
+        },
+        "text_079": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services · Creative, digital & AI · 7 min read Creative thinking. Dig…",
+          "value": "Services · Creative, digital & AI · 7 min read Creative thinking. Digital craft. Intelligent technology. How content production, digital marketing, websites, SEO and practical AI solutions work together. Explore the article ↗"
+        },
+        "text_080": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Fair questions",
+          "value": "Fair questions"
+        },
+        "text_081": {
+          "type": "text",
+          "tag": "summary",
+          "label": "What size of company do you work with?",
+          "value": "What size of company do you work with?"
+        },
+        "text_082": {
+          "type": "text",
+          "tag": "p",
+          "label": "We work with people who care about what they are building and value c…",
+          "value": "We work with people who care about what they are building and value clear communication, shared ideas and thoughtful creative support."
+        },
+        "text_083": {
+          "type": "text",
+          "tag": "summary",
+          "label": "How does a project usually start?",
+          "value": "How does a project usually start?"
+        },
+        "text_084": {
+          "type": "text",
+          "tag": "p",
+          "label": "We start by getting to know your business, your audience and what mat…",
+          "value": "We start by getting to know your business, your audience and what matters to you. Then we agree on a direction and take the next steps together."
+        },
+        "text_085": {
+          "type": "text",
+          "tag": "summary",
+          "label": "Do you work alongside in-house teams?",
+          "value": "Do you work alongside in-house teams?"
+        },
+        "text_086": {
+          "type": "text",
+          "tag": "p",
+          "label": "Absolutely. We work alongside your in-house team, respect the knowled…",
+          "value": "Absolutely. We work alongside your in-house team, respect the knowledge they bring and keep communication open. We want the people we work with to feel supported, not handed another supplier to manage."
+        },
+        "text_087": {
+          "type": "text",
+          "tag": "summary",
+          "label": "How do you price the work?",
+          "value": "How do you price the work?"
+        },
+        "text_088": {
+          "type": "text",
+          "tag": "p",
+          "label": "Every project is different. We scope the work around your goals and a…",
+          "value": "Every project is different. We scope the work around your goals and agree on the deliverables before we begin."
+        },
+        "text_089": {
+          "type": "text",
+          "tag": "summary",
+          "label": "Where are you based?",
+          "value": "Where are you based?"
+        },
+        "text_090": {
+          "type": "text",
+          "tag": "p",
+          "label": "Video production, digital marketing and website development, with peo…",
+          "value": "Video production, digital marketing and website development, with people working remotely across Europe and the US east coast. We travel for workshops and launches."
+        },
+        "text_091": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Let's talk",
+          "value": "Let's talk"
+        },
+        "text_092": {
+          "type": "text",
+          "tag": "p",
+          "label": "Have a project in mind, a question or just an early idea? Tell us abo…",
+          "value": "Have a project in mind, a question or just an early idea? Tell us about it. Every good collaboration starts somewhere."
+        },
+        "text_093": {
+          "type": "text",
+          "tag": "a",
+          "label": "Start a conversation",
+          "value": "Start a conversation"
+        },
+        "text_094": {
+          "type": "text",
+          "tag": "a",
+          "label": "+91 99512 90788",
+          "value": "+91 99512 90788"
+        },
+        "text_095": {
+          "type": "text",
+          "tag": "label",
+          "label": "Your name",
+          "value": "Your name"
+        },
+        "text_096": {
+          "type": "text",
+          "tag": "label",
+          "label": "Email",
+          "value": "Email"
+        },
+        "text_097": {
+          "type": "text",
+          "tag": "label",
+          "label": "Company",
+          "value": "Company"
+        },
+        "text_098": {
+          "type": "text",
+          "tag": "label",
+          "label": "What can we help with? Content production Creative & copy Digital mar…",
+          "value": "What can we help with? Content production Creative & copy Digital marketing Something else"
+        },
+        "text_099": {
+          "type": "text",
+          "tag": "label",
+          "label": "A few words about the project",
+          "value": "A few words about the project"
+        },
+        "text_100": {
+          "type": "text",
+          "tag": "button",
+          "label": "Send message",
+          "value": "Send message"
+        },
+        "text_101": {
+          "type": "text",
+          "tag": "p",
+          "label": "Bye",
+          "value": "Bye"
+        },
+        "text_102": {
+          "type": "text",
+          "tag": "p",
+          "label": "Explore",
+          "value": "Explore"
+        },
+        "text_103": {
+          "type": "text",
+          "tag": "a",
+          "label": "Work",
+          "value": "Work"
+        },
+        "text_104": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_105": {
+          "type": "text",
+          "tag": "a",
+          "label": "Approach",
+          "value": "Approach"
+        },
+        "text_106": {
+          "type": "text",
+          "tag": "a",
+          "label": "Studio",
+          "value": "Studio"
+        },
+        "text_107": {
+          "type": "text",
+          "tag": "a",
+          "label": "Journal",
+          "value": "Journal"
+        },
+        "text_108": {
+          "type": "text",
+          "tag": "p",
+          "label": "Talk",
+          "value": "Talk"
+        },
+        "text_109": {
+          "type": "text",
+          "tag": "a",
+          "label": "Start a conversation",
+          "value": "Start a conversation"
+        },
+        "text_110": {
+          "type": "text",
+          "tag": "a",
+          "label": "Work with us",
+          "value": "Work with us"
+        },
+        "text_111": {
+          "type": "text",
+          "tag": "a",
+          "label": "+91 99512 90788",
+          "value": "+91 99512 90788"
+        },
+        "text_112": {
+          "type": "text",
+          "tag": "p",
+          "label": "Follow",
+          "value": "Follow"
+        },
+        "text_113": {
+          "type": "text",
+          "tag": "a",
+          "label": "Instagram",
+          "value": "Instagram"
+        },
+        "text_114": {
+          "type": "text",
+          "tag": "a",
+          "label": "LinkedIn",
+          "value": "LinkedIn"
+        },
+        "text_115": {
+          "type": "text",
+          "tag": "a",
+          "label": "YouTube",
+          "value": "YouTube"
+        },
+        "text_116": {
+          "type": "text",
+          "tag": "label",
+          "label": "The Broguys in your inbox, once a month",
+          "value": "The Broguys in your inbox, once a month"
+        },
+        "text_117": {
+          "type": "text",
+          "tag": "p",
+          "label": "Occasional updates, ideas and recent work.",
+          "value": "Occasional updates, ideas and recent work."
+        },
+        "text_118": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        },
+        "image_001": {
+          "type": "image",
+          "label": "The Broguys logo",
+          "src": "/assets/the-broguys-logo.svg",
+          "alt": "The Broguys logo"
+        },
+        "image_002": {
+          "type": "image",
+          "label": "image_002",
+          "src": "https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;h=470&amp;q=60",
+          "alt": ""
+        },
+        "image_003": {
+          "type": "image",
+          "label": "A camera setup for content production",
+          "src": "/assets/content-production.webp",
+          "alt": "A camera setup for content production"
+        },
+        "image_004": {
+          "type": "image",
+          "label": "A team collaborating on digital marketing",
+          "src": "/assets/digital-marketing.webp",
+          "alt": "A team collaborating on digital marketing"
+        },
+        "image_005": {
+          "type": "image",
+          "label": "A workstation for website development and SEO",
+          "src": "/assets/website-development-seo.webp",
+          "alt": "A workstation for website development and SEO"
+        },
+        "image_006": {
+          "type": "image",
+          "label": "An AI agent interface with data visualisations",
+          "src": "/assets/ai-solutions-automation.webp",
+          "alt": "An AI agent interface with data visualisations"
+        },
+        "image_007": {
+          "type": "image",
+          "label": "Two people talking across a cafe table",
+          "src": "https://images.unsplash.com/photo-1758445038510-1ed36a6e6edd?auto=format&fit=crop&w=900&h=1125&q=80",
+          "alt": "Two people talking across a cafe table"
+        },
+        "image_008": {
+          "type": "image",
+          "label": "Colleagues bringing their hands together",
+          "src": "https://images.unsplash.com/photo-1702047109910-43af92894dc1?auto=format&fit=crop&w=900&h=1125&q=80",
+          "alt": "Colleagues bringing their hands together"
+        },
+        "image_009": {
+          "type": "image",
+          "label": "A whiteboard covered with colourful brainstorming notes",
+          "src": "https://images.unsplash.com/photo-1676277757211-ebd7fdeb3d5b?auto=format&fit=crop&w=900&h=1125&q=80",
+          "alt": "A whiteboard covered with colourful brainstorming notes"
+        },
+        "image_010": {
+          "type": "image",
+          "label": "Two people shaking hands in agreement",
+          "src": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&h=1125&q=80",
+          "alt": "Two people shaking hands in agreement"
+        },
+        "image_011": {
+          "type": "image",
+          "label": "A young green seedling growing from dark soil",
+          "src": "https://images.unsplash.com/photo-1723740683543-d394ba1d4366?auto=format&fit=crop&w=900&h=1125&q=80",
+          "alt": "A young green seedling growing from dark soil"
+        },
+        "image_012": {
+          "type": "image",
+          "label": "A creative team working together around a table",
+          "src": "https://images.unsplash.com/photo-1758873269811-4e62e346b4b7?auto=format&fit=crop&w=900&h=1125&q=80",
+          "alt": "A creative team working together around a table"
+        },
+        "image_013": {
+          "type": "image",
+          "label": "Video cameras and crew working on a studio set",
+          "src": "https://images.unsplash.com/photo-1781127445209-f02336fa36a0?auto=format&amp;fit=crop&amp;w=1600&amp;h=1000&amp;q=85",
+          "alt": "Video cameras and crew working on a studio set"
+        },
+        "image_014": {
+          "type": "image",
+          "label": "A laptop on a desk for digital marketing work",
+          "src": "https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?auto=format&amp;fit=crop&amp;w=1600&amp;h=1000&amp;q=85",
+          "alt": "A laptop on a desk for digital marketing work"
+        },
+        "image_015": {
+          "type": "image",
+          "label": "A laptop displaying code and data charts",
+          "src": "https://images.unsplash.com/photo-1763568258367-1c52beb60be7?auto=format&amp;fit=crop&amp;w=1600&amp;h=1000&amp;q=85",
+          "alt": "A laptop displaying code and data charts"
+        },
+        "image_016": {
+          "type": "image",
+          "label": "Abstract network of glowing screens",
+          "src": "https://images.unsplash.com/photo-1761912149936-8f662fc2a13e?auto=format&amp;fit=crop&amp;w=1600&amp;h=1000&amp;q=85",
+          "alt": "Abstract network of glowing screens"
+        },
+        "image_017": {
+          "type": "image",
+          "label": "A team working together around a desk in a colourful studio",
+          "src": "https://images.unsplash.com/photo-1787647559705-d2ad3322020e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Y3JlYXRpdmUlMjB0ZWFtJTIwbWVldGluZyUyMHN0dWRpb3xlbnwxfDB8fHwxNzkxMjA5NzQ5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;h=300&amp;q=60",
+          "alt": "A team working together around a desk in a colourful studio"
+        },
+        "image_018": {
+          "type": "image",
+          "label": "Two colleagues laughing together on a blue chair",
+          "src": "https://images.unsplash.com/photo-1643373977342-73cfc7cc0c5e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cGVvcGxlJTIwbGF1Z2hpbmclMjBvZmZpY2V8ZW58MXwxfHx8MTc5MTIwOTc1MHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;h=280&amp;q=60",
+          "alt": "Two colleagues laughing together on a blue chair"
+        },
+        "image_019": {
+          "type": "image",
+          "label": "A smiling designer standing in front of a warm wall",
+          "src": "https://images.unsplash.com/photo-1745434159123-4908d0b9df94?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cGVvcGxlJTIwbGF1Z2hpbmclMjBvZmZpY2V8ZW58MXwxfHx8MTc5MTIwOTc1MHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=200&amp;h=267&amp;q=60",
+          "alt": "A smiling designer standing in front of a warm wall"
+        },
+        "image_020": {
+          "type": "image",
+          "label": "Four people collaborating around a table seen from above",
+          "src": "https://images.unsplash.com/photo-1787647560262-ebfcf6c5f979?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Y3JlYXRpdmUlMjB0ZWFtJTIwbWVldGluZyUyMHN0dWRpb3xlbnwxfDB8fHwxNzkxMjA5NzQ5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=460&amp;h=307&amp;q=60",
+          "alt": "Four people collaborating around a table seen from above"
+        },
+        "image_021": {
+          "type": "image",
+          "label": "A team discussing ideas in front of a wall of notes",
+          "src": "https://images.unsplash.com/photo-1623652653308-d49d335c92eb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8d29ya3Nob3AlMjBzdGlja3klMjBub3RlcyUyMHdhbGx8ZW58MXwwfHx8MTc5MTIwOTc1MHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=440&amp;h=293&amp;q=60",
+          "alt": "A team discussing ideas in front of a wall of notes"
+        },
+        "image_022": {
+          "type": "image",
+          "label": "Handwritten sticky notes arranged on a wall during a creative planning session",
+          "src": "https://images.unsplash.com/photo-1542626991-cbc4e32524cc?auto=format&amp;fit=crop&amp;w=1000&amp;h=1250&amp;q=80",
+          "alt": "Handwritten sticky notes arranged on a wall during a creative planning session"
+        },
+        "image_023": {
+          "type": "image",
+          "label": "image_023",
+          "src": "https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;h=470&amp;q=60",
+          "alt": ""
+        }
+      }
+    },
+    "about.html": {
+      "label": "About",
+      "title": "About | The Broguys",
+      "description": "We",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "A little about us",
+          "value": "A little about us"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "About .",
+          "value": "About ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "We're a creative and technology studio bringing content, digital expe…",
+          "value": "We're a creative and technology studio bringing content, digital experiences and practical AI solutions together — including customer-facing AI assistants, internal agents and workflow automation."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "Who we are",
+          "value": "Who we are"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "More than just a name.",
+          "value": "More than just a name."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "The Broguys brings creative, digital and technology capabilities toge…",
+          "value": "The Broguys brings creative, digital and technology capabilities together — from content production and digital marketing to website development, AI chatbots, business assistants and workflow automation. But what matters just as much is how we work. We believe the best relationships don't feel like transactions. They feel like partnerships — built on trust, honest conversations and a shared belief in what we're creating."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Curiosity first",
+          "value": "Curiosity first"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "We take the time to understand the people, purpose and thinking behin…",
+          "value": "We take the time to understand the people, purpose and thinking behind every project."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Make it matter",
+          "value": "Make it matter"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "Whether it's a creative concept or an AI solution, good ideas are sha…",
+          "value": "Whether it's a creative concept or an AI solution, good ideas are shaped around real people, clear purpose and the difference the work can make."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Work together",
+          "value": "Work together"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "p",
+          "label": "We show up, share ideas and make room for everyone's perspective. Tha…",
+          "value": "We show up, share ideas and make room for everyone's perspective. That's how good partnerships grow."
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Keep improving",
+          "value": "Keep improving"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "We take care of the details, learn as we go and keep making the work …",
+          "value": "We take care of the details, learn as we go and keep making the work better together."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "work.html": {
+      "label": "Work",
+      "title": "Our Work | The Broguys",
+      "description": "A growing collection of content, campaigns and creative projects.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "Selected work",
+          "value": "Selected work"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Our Work .",
+          "value": "Our Work ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "A growing collection of content, campaigns and creative projects.",
+          "value": "A growing collection of content, campaigns and creative projects."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "Selected work",
+          "value": "Selected work"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "The best work is made together.",
+          "value": "The best work is made together."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "This space is for the projects, campaigns and ideas we bring to life …",
+          "value": "This space is for the projects, campaigns and ideas we bring to life with the people we work alongside. We'll share approved work here as it is ready — with the thinking, collaboration and craft behind it."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Content projects",
+          "value": "Content projects"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "Stories shaped with the people and brands behind them.",
+          "value": "Stories shaped with the people and brands behind them."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Creative projects",
+          "value": "Creative projects"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "Ideas made stronger through shared thinking.",
+          "value": "Ideas made stronger through shared thinking."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Digital campaigns",
+          "value": "Digital campaigns"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "p",
+          "label": "Campaigns built around real people and meaningful connections.",
+          "value": "Campaigns built around real people and meaningful connections."
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Search projects",
+          "value": "Search projects"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "SEO foundations and organic visibility.",
+          "value": "SEO foundations and organic visibility."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_026": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_027": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_028": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_029": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "contact.html": {
+      "label": "Contact",
+      "title": "Let's talk | The Broguys",
+      "description": "Have a project in mind? Tell us what matters to you. We",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "Start a conversation",
+          "value": "Start a conversation"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Let's talk .",
+          "value": "Let's talk ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "Have a project in mind? Tell us what you're thinking and let's start …",
+          "value": "Have a project in mind? Tell us what you're thinking and let's start there."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "Start a conversation",
+          "value": "Start a conversation"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Tell us what you're thinking.",
+          "value": "Tell us what you're thinking."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "Whether you have a clear brief or just the beginning of an idea, we'd…",
+          "value": "Whether you have a clear brief or just the beginning of an idea, we'd love to hear from you. No hard sell — just a good conversation about what we could make happen together."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Project enquiries",
+          "value": "Project enquiries"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "p",
+          "label": "Use the contact details you want published here once confirmed.",
+          "value": "Use the contact details you want published here once confirmed."
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "h3",
+          "label": "Social",
+          "value": "Social"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "p",
+          "label": "Our social links will be added once the official profiles are confirmed.",
+          "value": "Our social links will be added once the official profiles are confirmed."
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    },
+    "services/index.html": {
+      "label": "Services",
+      "title": "Creative, Digital & AI Services in Bengaluru | The Broguys",
+      "description": "Explore The Broguys services in Bengaluru: content production, digital marketing, website development, SEO optimisation and AI chatbots, customer-facing assistants, internal agents and workflow automation for businesses.",
+      "elements": {
+        "text_001": {
+          "type": "text",
+          "tag": "a",
+          "label": "Home",
+          "value": "Home"
+        },
+        "text_002": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_003": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_004": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_005": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's talk ↗",
+          "value": "Let's talk ↗"
+        },
+        "text_006": {
+          "type": "text",
+          "tag": "button",
+          "label": "Menu",
+          "value": "Menu"
+        },
+        "text_007": {
+          "type": "text",
+          "tag": "p",
+          "label": "What we do",
+          "value": "What we do"
+        },
+        "text_008": {
+          "type": "text",
+          "tag": "h1",
+          "label": "Services .",
+          "value": "Services ."
+        },
+        "text_009": {
+          "type": "text",
+          "tag": "p",
+          "label": "We're a creative and technology studio in Bengaluru, helping business…",
+          "value": "We're a creative and technology studio in Bengaluru, helping businesses connect with people and work smarter through content, digital marketing, websites and custom AI solutions."
+        },
+        "text_010": {
+          "type": "text",
+          "tag": "p",
+          "label": "What we do",
+          "value": "What we do"
+        },
+        "text_011": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Creative thinking. Digital craft. Intelligent technology.",
+          "value": "Creative thinking. Digital craft. Intelligent technology."
+        },
+        "text_012": {
+          "type": "text",
+          "tag": "p",
+          "label": "From content production and digital marketing to website development …",
+          "value": "From content production and digital marketing to website development and AI agents, we bring the right mix of creative thinking and technology to your business. Work with us on one service or bring us a bigger challenge to solve together."
+        },
+        "text_013": {
+          "type": "text",
+          "tag": "a",
+          "label": "01 / Production Content Shooting & Editing We plan, shoot and edit vi…",
+          "value": "01 / Production Content Shooting & Editing We plan, shoot and edit videos with you, creating thoughtful content that feels right for your brand and the people watching. ↗"
+        },
+        "text_014": {
+          "type": "text",
+          "tag": "a",
+          "label": "02 / Marketing Digital Marketing We bring your message to the channel…",
+          "value": "02 / Marketing Digital Marketing We bring your message to the channels that matter, building consistent campaigns around your audience, your goals and the conversations you want to start. ↗"
+        },
+        "text_015": {
+          "type": "text",
+          "tag": "a",
+          "label": "03 / Websites & Search Website Development & SEO Optimisation We buil…",
+          "value": "03 / Websites & Search Website Development & SEO Optimisation We build clear, useful websites and strengthen their search foundations, making it easier for the right people to find you and understand what you do. ↗"
+        },
+        "text_016": {
+          "type": "text",
+          "tag": "a",
+          "label": "04 / AI Solutions AI Solutions & Automation We build customer-facing …",
+          "value": "04 / AI Solutions AI Solutions & Automation We build customer-facing chatbots and website assistants, enquiry-handling and support agents, plus internal AI assistants and workflow automations shaped around your business. ↗"
+        },
+        "text_017": {
+          "type": "text",
+          "tag": "h2",
+          "label": "Have something good in mind?",
+          "value": "Have something good in mind?"
+        },
+        "text_018": {
+          "type": "text",
+          "tag": "a",
+          "label": "Let's make it happen ↗",
+          "value": "Let's make it happen ↗"
+        },
+        "text_019": {
+          "type": "text",
+          "tag": "a",
+          "label": "THE BRO GUYS",
+          "value": "THE BRO GUYS"
+        },
+        "text_020": {
+          "type": "text",
+          "tag": "p",
+          "label": "Good people. Shared purpose. Work we're proud of.",
+          "value": "Good people. Shared purpose. Work we're proud of."
+        },
+        "text_021": {
+          "type": "text",
+          "tag": "a",
+          "label": "About",
+          "value": "About"
+        },
+        "text_022": {
+          "type": "text",
+          "tag": "a",
+          "label": "Services",
+          "value": "Services"
+        },
+        "text_023": {
+          "type": "text",
+          "tag": "a",
+          "label": "Our Work",
+          "value": "Our Work"
+        },
+        "text_024": {
+          "type": "text",
+          "tag": "a",
+          "label": "Contact",
+          "value": "Contact"
+        },
+        "text_025": {
+          "type": "text",
+          "tag": "p",
+          "label": "© 2026 The Broguys",
+          "value": "© 2026 The Broguys"
+        }
+      }
+    }
+  }
 }
