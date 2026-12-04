@@ -3,6 +3,16 @@
   const page = document.body && document.body.dataset.cmsPage;
   if (!page) return;
   function applyText(el, value) {
+    // Split-word animation wraps text in spans. Updating its original text nodes
+    // after that split leaves a second copy of the sentence overlapping the words.
+    // For CMS-managed copy, use plain text and disable only that text-splitting
+    // animation so the paragraph always lays out correctly.
+    if (el.hasAttribute("data-8b-split")) {
+      el.textContent = String(value == null ? "" : value);
+      el.removeAttribute("data-8b-split");
+      el.removeAttribute("data-8b-motion");
+      return;
+    }
     // Preserve inline emphasis, spans and nested links instead of flattening the markup.
     const childText = Array.from(el.children).map(child => child.textContent || "");
     let remaining = String(value == null ? "" : value);
