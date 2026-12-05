@@ -1,4 +1,5 @@
-const { requireAdmin, isSameOrigin } = require("../_lib/admin");\nconst { getDb } = require("../_lib/db");
+const { requireAdmin, isSameOrigin } = require("../_lib/admin");
+const { getDb } = require("../_lib/db");
 const OWNER="karthiknetha3124",REPO="thebroguys-website",API="https://api.github.com";
 async function github(path,options={}){const token=process.env.GITHUB_CONTENT_TOKEN;if(!token)throw new Error("GitHub content access is not configured.");const r=await fetch(`${API}/repos/${OWNER}/${REPO}/contents/${path}`,{...options,headers:{Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`,"X-GitHub-Api-Version":"2022-11-28",...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.message||"GitHub request failed.");return d}
 function enc(s){return Buffer.from(s,"utf8").toString("base64")}
