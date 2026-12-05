@@ -1,4 +1,6 @@
-const { requireAdmin } = require("../_lib/admin");
+const { requireAdmin, isSameOrigin } = require("../_lib/admin");
+const { getDb } = require("../_lib/db");
+const crypto = require("crypto");
 
 const OWNER = "karthiknetha3124";
 const REPO = "thebroguys-website";
@@ -24,6 +26,7 @@ async function github(path, options = {}) {
 module.exports = async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed." });
+  if (!isSameOrigin(req)) return res.status(403).json({ error: "Request origin not allowed." });
 
   try {
     if (!process.env.GITHUB_CONTENT_TOKEN) {
@@ -35,8 +38,10 @@ module.exports = async function handler(req, res) {
     }
 
     // Verify the target exists and is an image before uploading anything.
-    const contentFile = await github(CONTENT_PATH);
-    const content = JSON.parse(Buffer.from(contentFile.content, "base64").toString("utf8"));
+    const sql = getDb();
+    const rows = await sql`SELECT content FROM public.site_content WHERE id = 1`;
+    if (!rows.length) return res.status(503).json({ error: "Website content is not available." });
+    const content = rows[0].content;
     const target = content.pages && content.pages[page] && content.pages[page].elements && content.pages[page].elements[key];
     if (!target || target.type !== "image") return res.status(404).json({ error: "That website image could not be found. Reload the image manager." });
 
@@ -59,20 +64,14 @@ module.exports = async function handler(req, res) {
 
     // Point the selected website element at the newly uploaded image.
     target.src = `/${path}`;
-    const saved = await github(CONTENT_PATH, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: `Update ${target.label || key} image on ${content.pages[page].label || page}`,
-        sha: contentFile.sha,
-        content: Buffer.from(JSON.stringify(content, null, 2), "utf8").toString("base64")
-      })
-    });
+    await sql`UPDATE public.site_content SET content = ${JSON.stringify(content)}::jsonb, updated_at = NOW() WHERE id = 1`;
+    await sql`INSERT INTO public.media_assets (id,storage_key,public_url,original_name,content_type,size_bytes) VALUES (${crypto.randomUUID()}::uuid,${path},${"/"+path},${name.slice(0,255)},${match[1]},${bytes.length}) ON CONFLICT(storage_key) DO NOTHING`;
+    const saved = { commit: uploaded.commit };
 
     return res.status(200).json({
       ok: true,
       url: `/${path}`,
-      commit: saved.commit && saved.commit.html_url,
+      commit: uploaded.commit && uploaded.commit.html_url,
       imageCommit: uploaded.commit && uploaded.commit.html_url
     });
   } catch (error) {
