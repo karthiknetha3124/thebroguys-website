@@ -31,7 +31,7 @@
       directText.slice(1).forEach(node => { node.nodeValue = ""; });
     }
   }
-  fetch("/data/site-content.json", { cache: "no-store" })
+  fetch("/api/content", { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error("CMS content unavailable");
       return response.json();
