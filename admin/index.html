@@ -117,6 +117,7 @@ async function loadOverview(){
   $("dashRecentEnquiries").innerHTML='<div class="empty">Could not load enquiries. Open the Enquiries section to retry.</div>';
  }
 }
+document.addEventListener("click",e=>{const link=e.target.closest("a[data-action]");if(!link)return;e.preventDefault();const action=link.dataset.action;if(action==="new-quote"){show("quotes");setTimeout(()=>$("newQuote").click(),0)}else show(action)});
 document.querySelectorAll("[data-action]").forEach(el=>el.addEventListener("click",e=>{
  const action=el.dataset.action;if(action==="new-quote"){show("quotes");setTimeout(()=>$("newQuote").click(),0)}else{show(action)}
 }));
