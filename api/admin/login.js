@@ -1,6 +1,10 @@
-const { makeSession, cookieHeader, isSameOrigin } = require("../_lib/admin");
+const { makeSession, cookieHeader, isSameOrigin, requireAdmin } = require("../_lib/admin");
 
 module.exports = async function handler(req, res) {
+  if (req.method === "GET") {
+    if (!requireAdmin(req, res)) return;
+    return res.status(200).json({ ok: true });
+  }
   if (req.method === "DELETE") {
     res.setHeader("Set-Cookie", cookieHeader("", 0));
     return res.status(200).json({ ok: true });
