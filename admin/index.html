@@ -36,7 +36,7 @@
 </div></div>
 <div class="panel dash-recent"><div class="dash-panel-head"><div><p class="eyebrow">The conversation starts here</p><h2>Latest enquiries</h2><p class="hint">Every good partnership starts with listening.</p></div><button class="btn ghost small" data-action="enquiries">View all enquiries ↗</button></div><div id="dashRecentEnquiries" class="recent-list"><div class="empty">Loading the latest enquiries…</div></div></div>
 <div class="dash-bottom"><div class="panel"><p class="eyebrow">Your workbench</p><h2>Keep the studio looking sharp.</h2><div class="quick"><button data-go="images"><b>Switch up the visuals</b><span>Replace mapped website images without touching code.</span></button><button data-go="employees"><b>Look after the team</b><span>Keep employee and contact details up to date.</span></button></div></div>
-<div class="panel"><p class="eyebrow">Behind the scenes</p><h2>From save to live.</h2><p class="hint">Website copy and image changes are committed to GitHub. Vercel then builds and publishes the update. Quotations and employee records are currently saved in this browser; enquiries are stored in your connected database.</p><p id="overviewStatus" class="status"></p></div></div>
+<div class="panel"><p class="eyebrow">Behind the scenes</p><h2>From save to live.</h2><p class="hint">Website content, enquiries, employee records and quotations are managed through the studio database. Website code and publishing remain connected to GitHub and Vercel.</p><p id="overviewStatus" class="status"></p></div></div>
 </section>
 <section id="enquiriesTab" class="hidden"><div class="panel"><p class="eyebrow">Incoming enquiries</p><h2>Website enquiries</h2><p class="hint">Messages submitted through The Broguys contact form. Open an enquiry to review the full details, update its status and add private follow-up notes.</p><div class="toolbar"><div class="field page-select"><label for="enquiryFilter">Filter enquiries</label><select id="enquiryFilter" class="control"><option value="All">All enquiries</option><option value="New">New</option><option value="Contacted">Contacted</option><option value="In Discussion">In Discussion</option><option value="Converted">Converted</option><option value="Lost">Lost</option></select></div><button id="refreshEnquiries" class="btn ghost">↻ Refresh</button><span id="enquiryStatus" class="status"></span></div><div id="enquiryStats" class="stats"></div><div id="enquiryList" class="employee-list"></div></div><div id="enquiryDetail" class="panel hidden"><div class="quote-section-head"><div><p class="eyebrow">Enquiry details</p><h2 id="enquiryDetailTitle">Enquiry</h2></div><button id="closeEnquiry" class="btn ghost small">Close</button></div><div id="enquiryDetailBody"></div><div class="fields-grid"><div class="field"><label for="enquiryDetailStatus">Status</label><select id="enquiryDetailStatus" class="control"><option>New</option><option>Contacted</option><option>In Discussion</option><option>Converted</option><option>Lost</option></select></div></div><div class="field"><label for="enquiryNotes">Private follow-up notes</label><textarea id="enquiryNotes" rows="5" placeholder="Add internal notes. These are visible only in the admin."></textarea></div><div class="toolbar"><button id="saveEnquiry" class="btn">Save enquiry</button><span id="enquiryDetailStatusMsg" class="status"></span></div></div></section>
 <section id="pagesTab" class="hidden"><div class="panel"><p class="eyebrow">Website copy</p><h2>Descriptions across the website</h2><p class="hint">Choose a page, then edit its supporting paragraphs and descriptions. Main headings, side headings, navigation, buttons and permanent brand text stay fixed.</p><div class="toolbar"><div class="field page-select"><label for="contentPageSelect">Choose website page</label><select id="contentPageSelect" class="control"></select></div><button id="reload" class="btn ghost">↻ Reload latest content</button></div></div><div id="textFields"></div><div class="toolbar"><button id="savePage" class="btn">Save descriptions</button><span id="pageStatus" class="status"></span></div></section>
@@ -103,19 +103,19 @@ function dashRecent(enquiries){
 function escapeDash(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 async function loadOverview(){
  dashTextDate();
- const quotes=localRecords("broguys_quotes"),employees=localRecords("broguys_employees");
- $("dashQuotes").textContent=quotes.length;
- $("dashTeam").textContent=employees.filter(x=>x.status==="Active").length;
  $("dashNewEnquiries").textContent="—";$("dashOpenEnquiries").textContent="—";
  try{
-  const r=await api("/api/admin/enquiries");const enquiries=r.enquiries||[];
+  const [er,qr,tr]=await Promise.all([api("/api/admin/enquiries"),api("/api/admin/quotations"),api("/api/admin/employees")]);
+  const enquiries=er.enquiries||[],quotes=qr.quotations||[],employees=tr.employees||[];
+  $("dashQuotes").textContent=quotes.length;
+  $("dashTeam").textContent=employees.filter(x=>x.status==="Active").length;
   $("dashNewEnquiries").textContent=enquiries.filter(x=>(x.status||"New")==="New").length;
   $("dashOpenEnquiries").textContent=enquiries.filter(x=>["Contacted","In Discussion"].includes(x.status)).length;
   dashAttention(enquiries,quotes,employees);dashRecent(enquiries);
  }catch(e){
   $("dashNewEnquiries").textContent="—";$("dashOpenEnquiries").textContent="—";
-  $("dashAttention").innerHTML='<div class="attention-row"><span class="attention-dot"></span><span>Enquiry inbox is not available right now: '+escapeDash(e.message)+'. Check the Supabase connection or open Enquiries to retry.</span></div>';
-  $("dashRecentEnquiries").innerHTML='<div class="empty">Could not load enquiries. Open the Enquiries section to retry.</div>';
+  $("dashAttention").innerHTML='<div class="attention-row"><span class="attention-dot"></span><span>Studio records are not available right now: '+escapeDash(e.message)+'. Please refresh and try again.</span></div>';
+  $("dashRecentEnquiries").innerHTML='<div class="empty">Could not load studio records.</div>';
  }
 }
 document.addEventListener("click",e=>{const link=e.target.closest("a[data-action]");if(!link)return;e.preventDefault();const action=link.dataset.action;if(action==="new-quote"){show("quotes");setTimeout(()=>$("newQuote").click(),0)}else show(action)});
