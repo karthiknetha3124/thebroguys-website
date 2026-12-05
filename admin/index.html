@@ -123,5 +123,5 @@ document.querySelectorAll("[data-action]").forEach(el=>el.addEventListener("clic
  const action=el.dataset.action;if(action==="new-quote"){show("quotes");setTimeout(()=>$("newQuote").click(),0)}else{show(action)}
 }));
 
-async async function check(){try{await api("/api/admin/content");setAuthView(true);await load();loadOverview()}catch(e){setAuthView(false)}}check();
+async function check(){try{await api("/api/admin/content");setAuthView(true);await load();loadOverview()}catch(e){setAuthView(false)}}check();
 </script></body></html>
