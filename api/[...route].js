@@ -13,11 +13,12 @@ const routes = {
 
 module.exports = async function handler(req, res) {
   const route = req.query && req.query.route;
-  let key = (Array.isArray(route) ? route : [route]).filter(Boolean).join("/");
-  if (!key) {
-    const pathname = String(req.url || "").split("?")[0].replace(/\/+$/, "");
-    key = pathname.replace(/^\/api\//, "").replace(/^\/+|\/+$/g, "");
-  }
+  const parts = Array.isArray(route) ? route : (route ? [route] : []);
+  let key = parts.filter(Boolean).join("/");
+  if (!key) key = String(req.url || "").split("?")[0];
+  key = key.replace(/^\\/+|\\/+$/g, "");
+  key = key.replace(/^api\\//, "");
+  key = key.replace(/^api\\//, "");
   const target = routes[key];
   if (!target) return res.status(404).json({ error: "API route not found.", route: key || null });
   return target(req, res);
