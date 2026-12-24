@@ -1,42 +1,15 @@
 {
   "redirects": [
-    {
-      "source": "/careers.html",
-      "destination": "/careers",
-      "permanent": true
-    },
-    {
-      "source": "/work.html",
-      "destination": "/work",
-      "permanent": true
-    },
-    {
-      "source": "/about.html",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/contact.html",
-      "destination": "/contact",
-      "permanent": true
-    }
+    { "source": "/careers.html", "destination": "/careers", "permanent": true },
+    { "source": "/work.html", "destination": "/work", "permanent": true },
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true }
   ],
   "rewrites": [
-    {
-      "source": "/careers",
-      "destination": "/careers.html"
-    },
-    {
-      "source": "/work",
-      "destination": "/work.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    }
+    { "source": "/api/:path*", "destination": "/api?route=:path*" },
+    { "source": "/careers", "destination": "/careers.html" },
+    { "source": "/work", "destination": "/work.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" }
   ]
 }
