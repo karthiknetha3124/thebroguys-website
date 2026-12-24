@@ -1,4 +1,4 @@
-const { makeSession, cookieHeader, isSameOrigin, requireAdmin } = require("../_lib/admin");
+const { makeSession, cookieHeader, isSameOrigin, requireAdmin } = require("../../lib/admin");
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {

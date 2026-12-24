@@ -1,5 +1,5 @@
-const { isSameOrigin } = require("./_lib/admin");
-const { getDb } = require("./_lib/db");
+const { isSameOrigin } = require("../lib/admin");
+const { getDb } = require("../lib/db");
 const LIMITS = new Map();
 function text(value, max) { return typeof value === "string" ? value.trim().slice(0, max) : ""; }
 module.exports = async function handler(req, res) {

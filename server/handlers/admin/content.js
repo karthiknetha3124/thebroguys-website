@@ -1,5 +1,5 @@
-const { requireAdmin, isSameOrigin } = require("../_lib/admin");
-const { getDb } = require("../_lib/db");
+const { requireAdmin, isSameOrigin } = require("../../lib/admin");
+const { getDb } = require("../../lib/db");
 
 module.exports = async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
