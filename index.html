@@ -733,6 +733,51 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   clip-path: none !important;
 }
 </style>
+
+<style id="broguys-energy">
+/* The Broguys: a little more character, without slowing the studio down */
+#hero{background:radial-gradient(ellipse at 72% 46%,rgba(191,8,17,.24),transparent 35%),#0d0c11}
+#hero:after{content:"CREATIVE THINKING × DIGITAL CRAFT × GOOD PEOPLE";position:absolute;right:var(--space-1);top:50%;writing-mode:vertical-rl;letter-spacing:.22em;font:600 10px var(--font-2);color:rgba(255,255,255,.42);pointer-events:none}
+#hero .hero__stage{filter:drop-shadow(0 24px 70px rgba(191,8,17,.18))}
+#statement{position:relative}
+#statement:after{content:"✳";position:absolute;right:7%;top:12%;font-size:clamp(48px,8vw,110px);color:#bf0811;opacity:.85;animation:bro-spin 24s linear infinite;pointer-events:none}
+@keyframes bro-spin{to{transform:rotate(360deg)}}
+.case{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s}
+@media(hover:hover){.case:hover{transform:translateY(-12px) rotate(-1deg);filter:drop-shadow(0 22px 24px rgba(13,12,17,.16))}}
+#contact{position:relative;isolation:isolate}
+#contact:before{content:"";position:absolute;z-index:-1;inset:8% -10% 0;background:radial-gradient(ellipse at 10% 30%,rgba(191,8,17,.08),transparent 45%);pointer-events:none}
+.bro-popup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+.bro-popup.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.bro-popup__backdrop{position:absolute;inset:0;background:rgba(7,7,10,.76);backdrop-filter:blur(12px)}
+.bro-popup__panel{position:relative;width:min(760px,100%);max-height:min(92svh,900px);overflow:auto;padding:clamp(24px,5vw,48px);border-radius:28px;background:#f2f0eb;color:#111015;box-shadow:0 30px 100px rgba(0,0,0,.4);transform:translateY(24px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bro-popup.is-open .bro-popup__panel{transform:none}
+.bro-popup__close{position:absolute;right:18px;top:14px;width:42px;height:42px;border:1px solid #c8c4be;border-radius:50%;background:transparent;font-size:28px;cursor:pointer}
+.bro-popup__eyebrow,.bro-popup__kicker,.bro-popup__chips,.bro-popup__form{font-family:var(--font-2)}
+.bro-popup__eyebrow{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:700;letter-spacing:.17em;color:#68636a}
+.bro-popup__pulse{width:8px;height:8px;border-radius:50%;background:#bf0811;box-shadow:0 0 0 5px rgba(191,8,17,.12);animation:bro-pulse 1.8s infinite}
+@keyframes bro-pulse{50%{box-shadow:0 0 0 10px rgba(191,8,17,0)}}
+.bro-popup__kicker{margin-top:26px;font-size:14px;font-weight:700;color:#bf0811}
+.bro-popup__panel h2{margin-top:8px;font:800 clamp(42px,7vw,76px)/.91 var(--font-1);letter-spacing:-.06em}
+.bro-popup__panel h2 em{color:#bf0811;font-style:normal}
+.bro-popup__intro{max-width:510px;margin-top:15px;color:#625e65;font:400 15px/1.55 var(--font-2)}
+.bro-popup__chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.bro-popup__chips span{padding:8px 12px;border:1px solid #d8d3cd;border-radius:99px;font-size:11px}
+.bro-popup__form{position:relative;z-index:1;display:grid;gap:16px}
+.bro-popup__row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bro-popup__form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#4e4a51}
+.bro-popup__form input,.bro-popup__form select,.bro-popup__form textarea{width:100%;min-width:0;padding:11px 0;border:0;border-bottom:1px solid #bcb6b0;border-radius:0;background:transparent;color:#111015;font:400 14px var(--font-2);outline:none}
+.bro-popup__form input:focus,.bro-popup__form select:focus,.bro-popup__form textarea:focus{border-color:#bf0811;box-shadow:0 2px #bf0811}
+.bro-popup__form textarea{resize:vertical}
+.bro-popup__honeypot{position:absolute!important;left:-9999px!important}
+.bro-popup__bottom{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bro-popup__bottom button{display:inline-flex;align-items:center;gap:22px;padding:14px 18px;border:0;border-radius:99px;background:#bf0811;color:#fff;font:600 13px var(--font-2);cursor:pointer;transition:transform .2s,background .2s}
+.bro-popup__bottom button:hover{transform:translateY(-3px);background:#93060d}
+.bro-popup__bottom button b{font-size:18px}
+.bro-popup__bottom p{font-size:11px;color:#77717a}
+.bro-popup__scribble{position:absolute;right:32px;top:42%;z-index:0;transform:rotate(9deg);font:800 26px/.85 var(--font-1);letter-spacing:-.06em;color:rgba(191,8,17,.07);pointer-events:none}
+@media(max-width:600px){.bro-popup{padding:10px}.bro-popup__panel{padding:25px 20px;border-radius:22px}.bro-popup__row{grid-template-columns:1fr;gap:12px}.bro-popup__scribble{display:none}.bro-popup__chips{margin:15px 0}.bro-popup__bottom{align-items:flex-start;flex-direction:column;gap:10px}.bro-popup__bottom button{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){#statement:after,.bro-popup__pulse{animation:none!important}.bro-popup,.bro-popup__panel{transition:none!important}}
+</style>
 </head>
 <body class="m-text" data-cms-page="index.html">
 <a class="skip" href="#main" data-cms-key="text_001">Skip to content</a>
@@ -1014,7 +1059,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-5 contact__lead" data-cms-key="text_092">Have a project in mind, a question or just an early idea? Tell us about it. Every good collaboration starts somewhere.</p>
       <a class="contact__mail" href="/contact.html" data-cms-key="text_093"><span>Start a conversation</span></a>
       <dl class="contact__places">
-        <div><dt class="m-text-7">Our studio</dt><dd class="m-text">Bengaluru, India</dd><dd class="m-text"><a href="tel:+919951290788" data-cms-key="text_094">+91 99512 90788</a></dd></div>
+        <div><dt class="m-text-7">Our studio</dt><dd class="m-text">Bengaluru, India</dd><dd class="m-text"><a href="tel:+917780243124" data-cms-key="text_094">+91 77802 43124</a></dd></div>
       </dl>
     </div>
     <form class="contact__form m-surface" novalidate="">
@@ -1038,6 +1083,33 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </main>
 
 <!-- footer: closing greeting "Bye" with the round photo full stop, link columns, newsletter, copyright and the Design: 8B credit (animation: scene:footer) -->
+
+<div class="bro-popup" id="bro-popup" aria-hidden="true">
+  <div class="bro-popup__backdrop" data-popup-close></div>
+  <section class="bro-popup__panel" role="dialog" aria-modal="true" aria-labelledby="bro-popup-title">
+    <button class="bro-popup__close" type="button" aria-label="Close" data-popup-close>×</button>
+    <div class="bro-popup__eyebrow"><span class="bro-popup__pulse"></span> THE BROGUYS · OPEN TAB</div>
+    <p class="bro-popup__kicker">A little plot twist?</p>
+    <h2 id="bro-popup-title">Your next big idea<br><em>starts right here.</em></h2>
+    <p class="bro-popup__intro">No stiff pitches. No awkward sales chat. Just tell us what you're dreaming up — we'll bring the good questions.</p>
+    <div class="bro-popup__chips"><span>✳ Content</span><span>↗ Digital</span><span>⌘ Websites</span><span>✦ AI & automation</span></div>
+    <form class="bro-popup__form" id="bro-popup-form" novalidate>
+      <div class="bro-popup__row">
+        <label>Your name<input name="name" autocomplete="name" placeholder="What should we call you?" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" placeholder="Where can we find you?" required></label>
+      </div>
+      <div class="bro-popup__row">
+        <label>Brand / company<input name="company" autocomplete="organization" placeholder="The name on the door"></label>
+        <label>What are we making?<select name="service" required><option value="">Pick your adventure</option><option>Content shooting & editing</option><option>Digital marketing</option><option>Website development & SEO</option><option>AI solutions & automation</option><option>Something else entirely</option></select></label>
+      </div>
+      <label class="bro-popup__wide">Give us the 10-second version<textarea name="message" rows="2" placeholder="A launch, a refresh, a wild idea… we're listening." required></textarea></label>
+      <label class="bro-popup__honeypot" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="bro-popup__bottom"><button type="submit"><span>Let's make something good</span><b>↗</b></button><p id="bro-popup-status" role="status" aria-live="polite">Usually reply within two working days.</p></div>
+    </form>
+    <div class="bro-popup__scribble" aria-hidden="true">GOOD<br>THINGS<br>HAPPEN.</div>
+  </section>
+</div>
+
 <footer id="footer" data-8b-section="footer">
   <p class="m-text-2 footer__bye" style="--len:3" data-cms-key="text_101"><span class="footer__word">Bye</span><span class="footer__period" aria-hidden="true"><span class="footer__aperture"><img class="footer__img" src="https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;h=470&amp;q=60" width="1200" height="1200" alt="" data-cms-key="image_023"><span class="footer__tint"></span></span></span></p>
   <div class="footer__grid">
@@ -1054,7 +1126,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-6 footer__label" data-cms-key="text_108">Talk</p>
       <a class="m-link-2" href="/contact.html" data-cms-key="text_109">Start a conversation</a>
       <a class="m-link-2" href="/contact.html" data-cms-key="text_110">Work with us</a>
-      <a class="m-link-2" href="tel:+919951290788" data-cms-key="text_111">+91 99512 90788</a>
+      <a class="m-link-2" href="tel:+917780243124" data-cms-key="text_111">+91 77802 43124</a>
     </div>
     <div class="footer__col">
       <p class="m-text-6 footer__label" data-cms-key="text_112">Follow</p>
@@ -1456,5 +1528,27 @@ motionKit.scene('footer', () => {
 </script>
 
 
+
+<script id="broguys-popup-script">
+(() => {
+ const root=document.getElementById('bro-popup'),form=document.getElementById('bro-popup-form');
+ if(!root||!form)return;
+ const close=()=>{root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+ const open=()=>{if(sessionStorage.getItem('broPopupDismissed'))return;root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>form.querySelector('input[name="name"]')?.focus(),250);};
+ root.querySelectorAll('[data-popup-close]').forEach(el=>el.addEventListener('click',()=>{sessionStorage.setItem('broPopupDismissed','1');close();}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open')){sessionStorage.setItem('broPopupDismissed','1');close();}});
+ let timer=setTimeout(open,10000);
+ document.querySelectorAll('a[href="#contact"],a[href="/contact"],a[href="/contact.html"]').forEach(a=>a.addEventListener('click',()=>{clearTimeout(timer);close();}));
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const status=document.getElementById('bro-popup-status'),button=form.querySelector('button[type="submit"]');
+  if(!form.checkValidity()){form.reportValidity();return;}
+  const f=new FormData(form),payload={name:f.get('name'),email:f.get('email'),company:f.get('company'),service:f.get('service'),project_description:f.get('message'),website:f.get('website')};
+  button.disabled=true;status.textContent='Sending your idea our way…';
+  try{const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Could not send that just yet. Please try again.');status.textContent=data.message||'You’re in. We’ll be in touch within two working days.';form.reset();sessionStorage.setItem('broPopupDismissed','1');setTimeout(close,2200);}
+  catch(err){status.textContent=err.message||'Something went wrong. Please try again.';}
+  finally{button.disabled=false;}
+ });
+})();
+</script>
 <script src="/assets/cms.js" defer></script>
 </body></html>
