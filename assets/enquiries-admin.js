@@ -49,6 +49,12 @@
   window.loadEnquiries=load;
   document.addEventListener("DOMContentLoaded",()=>{
     $("refreshEnquiries").addEventListener("click",load);
+    $("dedupeEnquiries").addEventListener("click",async()=>{
+      if(!confirm("Remove only exact duplicate enquiries? The newest copy will be kept. Different enquiries from the same person will remain."))return;
+      const btn=$("dedupeEnquiries");btn.disabled=true;message("Checking and removing exact duplicates…");
+      try{const result=await api("/api/admin/enquiries?action=deduplicate",{method:"POST",body:JSON.stringify({})});await load();message(result.removed+" duplicate entr"+(result.removed===1?"y":"ies")+" removed. Newest copies kept.",true);}
+      catch(e){message(e.message)}finally{btn.disabled=false}
+    });
     $("enquiryFilter").addEventListener("change",render);
     $("closeEnquiry").addEventListener("click",()=>$("enquiryDetail").classList.add("hidden"));
     $("saveEnquiry").addEventListener("click",save);
