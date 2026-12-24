@@ -9,7 +9,12 @@ const routes = {
   "admin/employees": require("../server/handlers/admin/employees"),
   "admin/quotations": require("../server/handlers/admin/quotations"),
   "admin/upload": require("../server/handlers/admin/upload"),
-  "admin/login": require("../server/handlers/admin/login")
+  "admin/login": require("../server/handlers/admin/login"),
+  "admin/instagram/connect": require("../server/handlers/admin/instagram"),
+  "admin/instagram/callback": require("../server/handlers/admin/instagram"),
+  "admin/instagram/status": require("../server/handlers/admin/instagram"),
+  "admin/instagram/media": require("../server/handlers/admin/instagram"),
+  "admin/instagram/disconnect": require("../server/handlers/admin/instagram")
 };
 
 module.exports = async function handler(req, res) {
