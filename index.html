@@ -1609,54 +1609,137 @@ motionKit.scene('footer', () => {
 
 <script id="broguys-popup-script">
 (() => {
- const root=document.getElementById('bro-popup'),form=document.getElementById('bro-popup-form');
- if(!root||!form)return;
- const storageKey='broPopupV2Dismissed';
- const steps=[...form.querySelectorAll('.bro-step')];
- const progress=[...form.querySelectorAll('.bro-popup__progress span')];
- const status=document.getElementById('bro-popup-status');
- let current=0,timer;
- const close=(remember=true)=>{root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';if(remember)sessionStorage.setItem(storageKey,'1');};
- const showStep=index=>{
-  current=index;
-  steps.forEach((step,i)=>{step.hidden=i!==index;step.classList.toggle('is-active',i===index);});
-  progress.forEach((dot,i)=>dot.classList.toggle('is-active',i<=index));
-  const focus=steps[index].querySelector('select,input:not([type=hidden]),textarea');
-  setTimeout(()=>focus?.focus({preventScroll:true}),80);
- };
- const open=()=>{
-  if(sessionStorage.getItem(storageKey))return;
-  sessionStorage.setItem(storageKey,'1');
-  root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  showStep(0);
- };
- const validateStep=()=>{
-  const fields=[...steps[current].querySelectorAll('input,select,textarea')].filter(el=>el.name!=='website');
-  for(const field of fields){if(!field.checkValidity()){field.reportValidity();field.focus();return false;}}
-  return true;
- };
- form.querySelectorAll('.bro-step-next').forEach(button=>button.addEventListener('click',()=>{if(validateStep())showStep(Math.min(current+1,steps.length-1));}));
- form.querySelectorAll('.bro-step-back').forEach(button=>button.addEventListener('click',()=>showStep(Math.max(0,current-1))));
- root.querySelectorAll('[data-popup-close]').forEach(el=>el.addEventListener('click',()=>close()));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open'))close();});
- document.querySelectorAll('a[href="#contact"],a[href="/contact"],a[href="/contact.html"]').forEach(a=>a.addEventListener('click',()=>{clearTimeout(timer);close();}));
- timer=setTimeout(open,10000);
- form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(current!==steps.length-1){if(validateStep())showStep(current+1);return;}
-  if(!validateStep())return;
-  const button=form.querySelector('button[type="submit"]'),f=new FormData(form);
-  const payload={name:f.get('name'),email:f.get('email'),company:f.get('company'),service:f.get('service'),project_description:f.get('message'),website:f.get('website')};
-  button.disabled=true;status.textContent='Sending your idea our way…';
-  try{
-   const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-   const data=await res.json().catch(()=>({}));
-   if(!res.ok)throw new Error(data.error||'Could not send that just yet. Please try again.');
-   status.textContent=data.message||'You’re in. We’ll be in touch within two working days.';
-   form.reset();sessionStorage.setItem(storageKey,'1');setTimeout(()=>close(false),2200);
-  }catch(err){status.textContent=err.message||'Something went wrong. Please try again.';}
-  finally{button.disabled=false;}
- });
+  const init = () => {
+    const root = document.getElementById('bro-popup');
+    const form = document.getElementById('bro-popup-form');
+    if (!root || !form || root.dataset.initialised === 'true') return;
+    root.dataset.initialised = 'true';
+
+    // New version key clears stale dismissals left by earlier popup scripts.
+    const storageKey = 'broPopupV3Dismissed';
+    const wasDismissed = () => {
+      try { return sessionStorage.getItem(storageKey) === '1'; }
+      catch (_) { return false; }
+    };
+    const rememberDismissal = () => {
+      try { sessionStorage.setItem(storageKey, '1'); } catch (_) {}
+    };
+
+    const steps = [...form.querySelectorAll('.bro-step')];
+    const progress = [...form.querySelectorAll('.bro-popup__progress span')];
+    const status = document.getElementById('bro-popup-status');
+    let current = 0;
+    let timer = null;
+
+    const close = (remember = true) => {
+      root.classList.remove('is-open');
+      root.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (remember) rememberDismissal();
+    };
+
+    const showStep = index => {
+      current = index;
+      steps.forEach((step, i) => {
+        step.hidden = i !== index;
+        step.classList.toggle('is-active', i === index);
+      });
+      progress.forEach((dot, i) => dot.classList.toggle('is-active', i <= index));
+      const focusTarget = steps[index]?.querySelector('select,input:not([type=hidden]),textarea');
+      if (focusTarget) setTimeout(() => focusTarget.focus({ preventScroll: true }), 80);
+    };
+
+    const open = () => {
+      if (wasDismissed()) return;
+      root.classList.add('is-open');
+      root.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      showStep(0);
+    };
+
+    const validateStep = () => {
+      const fields = [...steps[current].querySelectorAll('input,select,textarea')]
+        .filter(field => field.name !== 'website');
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          field.focus();
+          return false;
+        }
+      }
+      return true;
+    };
+
+    form.querySelectorAll('.bro-step-next').forEach(button =>
+      button.addEventListener('click', () => {
+        if (validateStep()) showStep(Math.min(current + 1, steps.length - 1));
+      })
+    );
+    form.querySelectorAll('.bro-step-back').forEach(button =>
+      button.addEventListener('click', () => showStep(Math.max(0, current - 1)))
+    );
+    root.querySelectorAll('[data-popup-close]').forEach(element =>
+      element.addEventListener('click', () => close(true))
+    );
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && root.classList.contains('is-open')) close(true);
+    });
+    document.querySelectorAll('a[href="#contact"],a[href="/contact"],a[href="/contact.html"]').forEach(link =>
+      link.addEventListener('click', () => {
+        clearTimeout(timer);
+        close(false);
+      })
+    );
+
+    // Start the 10-second timer only after the page has loaded.
+    timer = setTimeout(open, 10000);
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (current !== steps.length - 1) {
+        if (validateStep()) showStep(current + 1);
+        return;
+      }
+      if (!validateStep()) return;
+
+      const button = form.querySelector('button[type="submit"]');
+      const values = new FormData(form);
+      const payload = {
+        name: values.get('name'),
+        email: values.get('email'),
+        company: values.get('company'),
+        service: values.get('service'),
+        project_description: values.get('message'),
+        website: values.get('website')
+      };
+
+      button.disabled = true;
+      if (status) status.textContent = 'Sending your idea our way…';
+      try {
+        const response = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Could not send that just yet. Please try again.');
+        if (status) status.textContent = data.message || 'You’re in. We’ll be in touch within two working days.';
+        form.reset();
+        rememberDismissal();
+        setTimeout(() => close(false), 2200);
+      } catch (error) {
+        if (status) status.textContent = error.message || 'Something went wrong. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
 })();
 </script>
 <script src="/assets/cms.js" defer></script>
