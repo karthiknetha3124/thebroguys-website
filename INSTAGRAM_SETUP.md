@@ -20,7 +20,7 @@ For this single-account internal integration, Standard Access is the intended st
 
 ## 2. Add Vercel environment variables
 
-In Vercel > thebroguys-website > Settings > Environment Variables, add the following to Production (and Preview if testing there):
+In Vercel > thebroguys-website > Settings > Environment Variables, add the following to Production only for the first connection. The registered callback is the production domain; do not connect from a Preview URL unless you also register that Preview callback separately in Meta:
 
 - `INSTAGRAM_APP_ID` — the Instagram App ID shown in the Instagram Login setup (not necessarily the general Meta App ID).
 - `INSTAGRAM_APP_SECRET` — the Instagram App Secret. Keep it server-side only.
