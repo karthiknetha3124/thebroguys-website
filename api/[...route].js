@@ -16,9 +16,8 @@ module.exports = async function handler(req, res) {
   const parts = Array.isArray(route) ? route : (route ? [route] : []);
   let key = parts.filter(Boolean).join("/");
   if (!key) key = String(req.url || "").split("?")[0];
-  key = key.replace(/^\\/+|\\/+$/g, "");
-  key = key.replace(/^api\\//, "");
-  key = key.replace(/^api\\//, "");
+  key = key.replace(/^\/+|\/+$/g, "");
+  key = key.replace(/^api\//, "");
   const target = routes[key];
   if (!target) return res.status(404).json({ error: "API route not found.", route: key || null });
   return target(req, res);
