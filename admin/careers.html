@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Careers Applications | The Broguys</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#e9e5df;--panel:#f8f6f2;--line:#cfc7bd;--ink:#171416;--muted:#5e585d;--red:#bf0811;--green:#146b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}.top{background:#f8f6f2;border-bottom:1px solid var(--line);padding:18px clamp(16px,4vw,42px);display:flex;justify-content:space-between;align-items:center}.brand{font:700 21px 'Space Grotesk';text-decoration:none;color:var(--ink)}.brand span{color:var(--red)}main{max-width:1180px;margin:auto;padding:34px 18px 70px}h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:34px;margin:5px 0}h2{font-size:20px;margin:0 0 8px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}.hint{color:var(--muted);line-height:1.6}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.btn{border:0;border-radius:8px;background:var(--red);color:white;padding:10px 15px;font-weight:700;text-decoration:none;cursor:pointer}.btn.ghost{background:#fff;color:#222;border:1px solid var(--line)}.list{display:grid;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.card p{margin:7px 0;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}.card a{color:var(--red);font-weight:700}.badge{display:inline-block;border-radius:30px;background:#f8e6e5;color:var(--red);padding:5px 10px;font-size:11px;font-weight:700}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:16px 0}.details div{min-width:0}.details b{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.details span{overflow-wrap:anywhere}.field{display:block;margin:12px 0}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;font:inherit}.field textarea{min-height:75px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.status{font-size:12px;color:var(--muted)}.error{color:var(--red)}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}@media(max-width:650px){.details{grid-template-columns:1fr}.card-head{flex-direction:column}h1{font-size:28px}}
+</style></head><body><header class="top"><a class="brand" href="/admin/">THE BRO<span>GUYS</span></a><a class="btn ghost" href="/admin/">Back to admin ↗</a></header>
+<main><p class="eyebrow">Studio control room</p><h1>Careers applications</h1><p class="hint">Review candidate details, open Instagram profiles, download resumes and keep private recruitment notes.</p>
+<div class="toolbar"><button class="btn" id="refresh">↻ Refresh applications</button><span class="status" id="status"></span></div><div id="applicationList" class="list"><div class="empty">Checking admin access…</div></div></main>
+<script>
+const host=document.getElementById("applicationList"),statusEl=document.getElementById("status");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(url,options={}){const r=await fetch(url,{credentials:"same-origin",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Request failed");return d}
+function card(a){
+ const el=document.createElement("article");el.className="card";
+ el.innerHTML='<div class="card-head"><div><p class="eyebrow">'+esc(new Date(a.created_at).toLocaleString("en-IN"))+'</p><h2>'+esc(a.full_name)+'</h2><p>'+esc(a.email)+' · '+esc(a.phone)+'</p></div><span class="badge">'+esc(a.status)+'</span></div>'+
+ '<div class="details"><div><b>LOCATION</b><span>'+esc(a.location||"Not provided")+'</span></div><div><b>INSTAGRAM</b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.instagram_url)+'</a></div><div><b>EXPERIENCE</b><span>'+esc(a.experience||"Not provided")+'</span></div><div><b>RESUME</b><a href="/api/admin/career-resume?id='+encodeURIComponent(a.id)+'">Download '+esc(a.resume_filename)+' ↗</a></div><div style="grid-column:1/-1"><b>ADDITIONAL DETAILS</b><span>'+esc(a.message||"Not provided")+'</span></div></div>'+
+ '<div class="field"><label>Status</label><select data-status><option>New</option><option>Reviewing</option><option>Shortlisted</option><option>Contacted</option><option>Rejected</option><option>Hired</option></select></div>'+
+ '<div class="field"><label>Private recruitment notes</label><textarea data-notes placeholder="Add notes visible only in admin…">'+esc(a.internal_notes||"")+'</textarea></div>'+
+ '<div class="actions"><button class="btn" data-save>Save changes</button><span class="status" data-message></span></div>';
+ el.querySelector("[data-status]").value=a.status;
+ el.querySelector("[data-save]").addEventListener("click",async()=>{
+  const btn=el.querySelector("[data-save]"),msg=el.querySelector("[data-message]");btn.disabled=true;msg.textContent="Saving…";
+  try{await api("/api/admin/career-application-update",{method:"PATCH",body:JSON.stringify({id:a.id,status:el.querySelector("[data-status]").value,internal_notes:el.querySelector("[data-notes]").value})});msg.textContent="Saved.";el.querySelector(".badge").textContent=el.querySelector("[data-status]").value}
+  catch(e){msg.textContent=e.message;msg.className="status error"}finally{btn.disabled=false}
+ });
+ return el;
+}
+async function load(){host.innerHTML='<div class="empty">Loading applications…</div>';statusEl.textContent="";
+ try{await api("/api/admin/login");const r=await api("/api/admin/career-applications");host.innerHTML="";if(!r.applications.length){host.innerHTML='<div class="empty">No applications yet. New submissions will appear here.</div>';return}r.applications.forEach(a=>host.append(card(a)));statusEl.textContent=r.applications.length+" application(s)";}
+ catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'<br><br><a href="/admin/">Sign in to the main admin dashboard ↗</a></div>'}
+}
+document.getElementById("refresh").addEventListener("click",load);load();
+</script></body></html>
