@@ -705,7 +705,24 @@ body{font-family:var(--font-2,Arial,sans-serif)}
 @media(max-width:760px){.site-nav{display:none}.mobile-menu{display:block}.service-grid,.detail-grid{grid-template-columns:1fr}.cta-band{align-items:flex-start;flex-direction:column}.page-title{font-size:clamp(56px,16vw,100px)}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/the-broguys-logo.svg">
-</head>
+<style>
+.application-wrap{padding:clamp(55px,8vw,100px) clamp(22px,7vw,110px);background:#f1eff1}
+.application-wrap .application-inner{max-width:980px;margin:auto}
+.application-wrap .application-card{background:#fff;border-radius:24px;padding:clamp(22px,4vw,46px);margin-top:32px}
+.application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.application-card label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700;color:#514d56}
+.application-card input,.application-card textarea{width:100%;border:0;border-bottom:1px solid #aaa6af;background:transparent;padding:12px 0;font:16px var(--font-2,Arial);color:#0d0c11}
+.application-card input:focus,.application-card textarea:focus{outline:none;border-color:#BF0811}
+.application-card input[type=file]{border:1px dashed #aaa6af;border-radius:12px;padding:16px;background:#faf9fa}
+.application-card textarea{min-height:100px;resize:vertical}
+.application-card .full{grid-column:1/-1}
+.application-submit{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+.application-submit button{border:0;border-radius:999px;background:#BF0811;color:white;padding:15px 24px;font-weight:700;cursor:pointer}
+.application-submit button:disabled{opacity:.6;cursor:wait}
+.application-submit p{font-size:14px;color:#514d56}
+.application-note{font-size:13px;color:#716c75;line-height:1.6;margin-top:10px}
+@media(max-width:650px){.application-grid{grid-template-columns:1fr}.application-card .full{grid-column:auto}}
+</style></head>
 <body>
 <header class="site-header">
 <nav class="site-nav" aria-label="Main navigation">
@@ -735,7 +752,18 @@ body{font-family:var(--font-2,Arial,sans-serif)}
 <h2 class="content-heading">Your earnings grow with the clients you bring in.</h2>
 <p class="content-copy">This is a commission-based opportunity, with payment linked to successful client conversions rather than the number of calls or enquiries alone. We’ll explain the process and commission terms clearly before you begin.</p>
 </section>
-</main>
+<section class="application-wrap" id="apply"><div class="application-inner"><p class="section-kicker">Your next step</p><h2 class="content-heading">Let's get to know you.</h2><p class="content-copy">Share a few details, your Instagram profile and your resume. Our team will review your application and get in touch if there's a good fit.</p>
+<form id="careerApplicationForm" class="application-card"><div class="application-grid">
+<label>Full name *<input name="full_name" required maxlength="120" autocomplete="name" placeholder="Your full name"></label>
+<label>Email address *<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+<label>Phone number *<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+91"></label>
+<label>City / Location<input name="location" maxlength="120" placeholder="Your city"></label>
+<label class="full">Instagram profile link *<input name="instagram_url" type="url" required maxlength="300" placeholder="https://www.instagram.com/yourprofile/"></label>
+<label>Relevant experience<input name="experience" maxlength="120" placeholder="e.g. Fresher / 1 year in sales"></label>
+<label>Resume (PDF, DOC or DOCX) *<input name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label>
+<label class="full">Anything else you'd like us to know? <textarea name="message" maxlength="2000" placeholder="Tell us briefly about your communication or sales experience…"></textarea></label>
+</div><p class="application-note">Resume size limit: 2 MB. Your details and resume will be used only to review your application.</p>
+<div class="application-submit"><button type="submit" id="careerSubmit">Submit application ↗</button><p id="careerFeedback" role="status" aria-live="polite"></p></div></form></div></section></main>
 <section class="cta-band">
 <h2>Interested? Let’s have a conversation.</h2>
 <a href="/contact.html?subject=Careers%20%E2%80%94%20Business%20Development%20Caller">Apply now ↗</a>
@@ -746,4 +774,27 @@ body{font-family:var(--font-2,Arial,sans-serif)}
 <p>© 2026 The Broguys</p>
 </footer>
 <script src="/assets/cms.js" defer></script>
-</body></html>
+<script>
+(function(){
+ const form=document.getElementById("careerApplicationForm");if(!form)return;
+ const button=document.getElementById("careerSubmit"),feedback=document.getElementById("careerFeedback");
+ form.addEventListener("submit",async function(e){
+  e.preventDefault();if(!form.reportValidity())return;
+  const file=form.elements.resume.files[0];if(!file)return;
+  if(file.size>2*1024*1024){feedback.textContent="Please keep your resume under 2 MB.";return;}
+  const allowed=["application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+  if(!allowed.includes(file.type)){feedback.textContent="Please upload a PDF, DOC or DOCX resume.";return;}
+  button.disabled=true;button.textContent="Submitting…";feedback.textContent="Uploading your application securely…";
+  try{
+   const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read the resume."));reader.readAsDataURL(file)});
+   const values=Object.fromEntries(new FormData(form).entries());
+   const payload={full_name:values.full_name,email:values.email,phone:values.phone,location:values.location,instagram_url:values.instagram_url,experience:values.experience,message:values.message,resume_filename:file.name,resume_content_type:file.type,resume_base64:base64};
+   const response=await fetch("/api/career-applications",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||"We couldn't submit your application.");
+   form.reset();feedback.textContent="Thank you — your application has been received. We'll be in touch if there's a match.";
+  }catch(error){feedback.textContent=error.message||"Something went wrong. Please try again."}
+  finally{button.disabled=false;button.textContent="Submit application ↗"}
+ });
+})();
+</script></body></html>
