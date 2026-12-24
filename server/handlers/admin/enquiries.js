@@ -33,6 +33,23 @@ module.exports = async function handler(req, res) {
         if(!rows.length) return res.status(404).json({error:"Application not found."});
         return res.status(200).json({application:rows[0]});
       }
+      if(req.method==="POST" && req.query?.action==="deduplicate"){
+        if(!isSameOrigin(req)) return res.status(403).json({error:"Request origin not allowed."});
+        const removed=await sql`WITH ranked AS (
+          SELECT id, ROW_NUMBER() OVER (
+            PARTITION BY lower(trim(full_name)), lower(trim(email)), regexp_replace(coalesce(phone,''),'\\D','','g'),
+              lower(trim(coalesce(location,''))), lower(trim(coalesce(instagram_url,''))),
+              lower(trim(coalesce(experience,''))), lower(trim(coalesce(message,''))),
+              coalesce(resume_filename,''), coalesce(resume_base64,'')
+            ORDER BY created_at DESC, id DESC
+          ) AS rn
+          FROM public.career_applications
+        ), deleted AS (
+          DELETE FROM public.career_applications WHERE id IN (SELECT id FROM ranked WHERE rn > 1)
+          RETURNING id
+        ) SELECT id FROM deleted`;
+        return res.status(200).json({removed:removed.length,resource:"careers"});
+      }
       return res.status(405).json({error:"Method not allowed."});
     }
       if(req.method==="POST" && req.query?.action==="deduplicate"){
