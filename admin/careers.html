@@ -17,8 +17,14 @@ function card(a){
  '<div class="details"><div><b>LOCATION</b><span>'+esc(a.location||"Not provided")+'</span></div><div><b>INSTAGRAM</b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.instagram_url)+'</a></div><div><b>EXPERIENCE</b><span>'+esc(a.experience||"Not provided")+'</span></div><div><b>RESUME</b><a href="/api/admin/enquiries?resource=careers&action=resume&id='+encodeURIComponent(a.id)+'">Download '+esc(a.resume_filename)+' ↗</a></div><div style="grid-column:1/-1"><b>ADDITIONAL DETAILS</b><span>'+esc(a.message||"Not provided")+'</span></div></div>'+
  '<div class="field"><label>Status</label><select data-status><option>New</option><option>Reviewing</option><option>Shortlisted</option><option>Contacted</option><option>Rejected</option><option>Hired</option></select></div>'+
  '<div class="field"><label>Private recruitment notes</label><textarea data-notes placeholder="Add notes visible only in admin…">'+esc(a.internal_notes||"")+'</textarea></div>'+
- '<div class="actions"><button class="btn" data-save>Save changes</button><span class="status" data-message></span></div>';
+ '<div class="actions"><button class="btn" data-save>Save changes</button><button class="btn ghost" data-delete>Delete application</button><span class="status" data-message></span></div>';
  el.querySelector("[data-status]").value=a.status;
+ el.querySelector("[data-delete]").addEventListener("click",async()=>{
+  if(!confirm("Permanently delete this application from "+a.full_name+"? Its stored resume will be deleted too. This cannot be undone."))return;
+  const btn=el.querySelector("[data-delete]");btn.disabled=true;
+  try{const result=await api("/api/admin/enquiries?resource=careers",{method:"DELETE",body:JSON.stringify({ids:[a.id]})});el.remove();statusEl.textContent="Application deleted.";}
+  catch(e){statusEl.textContent=e.message;btn.disabled=false;}
+ });
  el.querySelector("[data-save]").addEventListener("click",async()=>{
   const btn=el.querySelector("[data-save]"),msg=el.querySelector("[data-message]");btn.disabled=true;msg.textContent="Saving…";
   try{await api("/api/admin/enquiries?resource=careers",{method:"PATCH",body:JSON.stringify({id:a.id,status:el.querySelector("[data-status]").value,internal_notes:el.querySelector("[data-notes]").value})});msg.textContent="Saved.";el.querySelector(".badge").textContent=el.querySelector("[data-status]").value}
