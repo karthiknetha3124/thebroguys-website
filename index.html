@@ -778,6 +778,64 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 @media(max-width:600px){.bro-popup{padding:10px}.bro-popup__panel{padding:25px 20px;border-radius:22px}.bro-popup__row{grid-template-columns:1fr;gap:12px}.bro-popup__scribble{display:none}.bro-popup__chips{margin:15px 0}.bro-popup__bottom{align-items:flex-start;flex-direction:column;gap:10px}.bro-popup__bottom button{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){#statement:after,.bro-popup__pulse{animation:none!important}.bro-popup,.bro-popup__panel{transition:none!important}}
 </style>
+<style id="broguys-experience-v2">
+/* BROGUYS UNFILTERED — signature motion and tactile details */
+.bro-ticker{position:relative;z-index:4;overflow:hidden;background:#bf0811;color:#fff;padding:17px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(13,12,17,.12)}
+.bro-ticker__track{display:flex;align-items:center;gap:clamp(24px,4vw,58px);width:max-content;white-space:nowrap;animation:bro-ticker-run 32s linear infinite;font:800 clamp(17px,2vw,26px)/1 var(--font-1);letter-spacing:-.025em}
+.bro-ticker__track i{font-style:normal;font-size:1.25em;opacity:.75}
+@keyframes bro-ticker-run{to{transform:translateX(-50%)}}
+@media(hover:hover){.bro-ticker:hover .bro-ticker__track{animation-play-state:paused}}
+#hero{isolation:isolate}
+#hero .hero__intro{position:relative}
+#hero .hero__intro:before{content:"INDEPENDENT MINDS. UNCOMMON IDEAS.";display:inline-flex;align-items:center;gap:9px;margin-bottom:3px;padding:8px 12px;border:1px solid rgba(255,255,255,.24);border-radius:99px;color:#f4d9da;font:700 10px/1 var(--font-2);letter-spacing:.13em}
+#hero .hero__intro:after{content:"";position:absolute;left:-18px;top:4px;width:5px;height:5px;border-radius:50%;background:#ed454b;box-shadow:0 0 0 7px rgba(191,8,17,.18);animation:bro-pulse 2s infinite}
+#hero .hero__title{filter:drop-shadow(0 10px 24px rgba(0,0,0,.18))}
+#statement .statement__title{max-width:12ch}
+#statement .statement__lead{position:relative}
+#statement .statement__lead:before{content:"THE SHORT VERSION";display:block;margin-bottom:13px;color:#bf0811;font:800 10px/1 var(--font-2);letter-spacing:.18em}
+#services .service,#services .service-card,.case,#work .case,#journal .story,#studio .shot{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,border-radius .55s}
+@media(hover:hover){#services .service:hover,#services .service-card:hover,.case:hover,#work .case:hover,#journal .story:hover{transform:translateY(-8px);filter:drop-shadow(0 18px 24px rgba(13,12,17,.12))}#studio .shot:hover{transform:translateY(-8px) rotate(0deg) scale(1.025);z-index:4}}
+#contact .contact__title{letter-spacing:-.07em}
+#contact .contact__form{box-shadow:0 25px 70px rgba(30,0,0,.14)}
+#contact .contact__form .m-btn{transition:transform .25s,box-shadow .25s}
+#contact .contact__form .m-btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(13,12,17,.18)}
+/* Contact popup: editorial invitation, not a sales interruption */
+.bro-popup{padding:clamp(10px,3vw,28px)}
+.bro-popup__backdrop{background:rgba(8,7,10,.82);backdrop-filter:blur(16px) saturate(1.2)}
+.bro-popup__panel{width:min(820px,100%);max-height:min(92svh,940px);padding:clamp(24px,5vw,54px);border:1px solid rgba(255,255,255,.25);border-radius:30px;background:radial-gradient(circle at 100% 0%,rgba(191,8,17,.11),transparent 34%),#f4f1eb;overscroll-behavior:contain}
+.bro-popup__panel:after{content:"B.";position:absolute;right:clamp(20px,4vw,44px);top:clamp(22px,4vw,40px);z-index:0;color:rgba(191,8,17,.07);font:900 clamp(100px,19vw,210px)/.75 var(--font-1);letter-spacing:-.12em;pointer-events:none}
+.bro-popup__panel>*{position:relative;z-index:1}
+.bro-popup__close{z-index:3;display:grid;place-items:center;line-height:1;font-size:25px;transition:transform .25s,background .25s}
+.bro-popup__close:hover{transform:rotate(90deg);background:#e7e1da}
+.bro-popup__eyebrow{letter-spacing:.19em}
+.bro-popup__kicker{margin-top:clamp(22px,4vw,34px)}
+.bro-popup__panel h2{max-width:680px;font-size:clamp(43px,7.6vw,82px);line-height:.9}
+.bro-popup__intro{max-width:480px}
+.bro-popup__chips{gap:7px}
+.bro-popup__chips span{background:rgba(255,255,255,.5);transition:transform .25s,border-color .25s}
+.bro-popup__chips span:hover{transform:translateY(-3px);border-color:#bf0811}
+.bro-popup__form{gap:15px}
+.bro-step{animation:bro-step-in .42s cubic-bezier(.2,.8,.2,1) both}
+.bro-step[hidden]{display:none}
+@keyframes bro-step-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.bro-step__number{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:#bf0811;font:800 12px/1 var(--font-2);letter-spacing:.1em}
+.bro-step__number span{color:#77717a;font-size:9px;letter-spacing:.16em}
+.bro-popup__question{font:800 clamp(21px,3vw,30px)/1.1 var(--font-1)!important;color:#17141a!important}
+.bro-popup__question select,.bro-popup__question textarea{margin-top:4px;font:400 15px/1.5 var(--font-2)!important}
+.bro-popup__step-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}
+.bro-popup__step-actions button{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:46px;padding:12px 18px;border:0;border-radius:99px;background:#bf0811;color:white;font:700 13px var(--font-2);cursor:pointer;transition:transform .2s,background .2s}
+.bro-popup__step-actions button:hover{transform:translateY(-2px);background:#97070e}
+.bro-popup__step-actions .bro-step-back{padding-inline:4px;background:transparent;color:#68616a}
+.bro-popup__step-actions .bro-step-back:hover{background:transparent;color:#bf0811}
+.bro-popup__progress{display:flex;gap:7px;margin-top:21px}
+.bro-popup__progress span{height:4px;flex:1;border-radius:9px;background:#ddd7d0;transition:background .3s,transform .3s}
+.bro-popup__progress span.is-active{background:#bf0811;transform:scaleY(1.4)}
+.bro-popup__status{min-height:18px;margin-top:9px;color:#77717a;font:400 11px/1.4 var(--font-2)}
+.bro-popup__honeypot{position:absolute!important;left:-9999px!important}
+.bro-popup__step-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.bro-popup__panel{padding:27px 21px;border-radius:22px}.bro-popup__panel:after{font-size:112px;right:20px;top:23px}.bro-popup__row{grid-template-columns:1fr;gap:12px}.bro-popup__step-actions{gap:8px}.bro-popup__step-actions button{padding:12px 15px}.bro-popup__chips{margin:14px 0 18px}}
+@media(prefers-reduced-motion:reduce){.bro-ticker__track{animation:none}.bro-popup__panel,.bro-step,.bro-popup__chips span{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body class="m-text" data-cms-page="index.html">
 <a class="skip" href="#main" data-cms-key="text_001">Skip to content</a>
@@ -813,6 +871,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <h1 class="m-text-2 hero__title" id="hero-title" style="--len:5" data-cms-key="text_018"><span class="hero__word"><span class="hero__mask"><span class="hero__glyphs">Hello</span></span></span><span class="hero__period" aria-hidden="true"><span class="hero__stage"><span class="hero__orbit"><span class="hero__moon"></span></span><span class="hero__aperture"><img class="hero__img" src="https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;h=470&amp;q=60" width="1200" height="1200" alt="" fetchpriority="high" data-cms-key="image_002"><span class="hero__tint"></span></span></span></span></h1>
 </section>
+
+<div class="bro-ticker" aria-label="The Broguys: ideas, content, digital craft and technology">
+  <div class="bro-ticker__track" aria-hidden="true">
+    <span>GOOD IDEAS DON'T SIT STILL</span><i>✳</i><span>MAKE IT MEAN SOMETHING</span><i>↗</i><span>LESS ORDINARY. MORE BROGUYS.</span><i>✳</i>
+    <span>GOOD IDEAS DON'T SIT STILL</span><i>↗</i><span>MAKE IT MEAN SOMETHING</span><i>✳</i><span>LESS ORDINARY. MORE BROGUYS.</span><i>↗</i>
+  </div>
+</div>
 
 <!-- statement: two-line statement of what the studio does, a lead paragraph and an index of links into the page (animation: scene:statement) -->
 <section id="statement" data-8b-section="statement" aria-labelledby="statement-title">
@@ -1094,17 +1159,39 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="bro-popup__intro">No stiff pitches. No awkward sales chat. Just tell us what you're dreaming up — we'll bring the good questions.</p>
     <div class="bro-popup__chips"><span>✳ Content</span><span>↗ Digital</span><span>⌘ Websites</span><span>✦ AI & automation</span></div>
     <form class="bro-popup__form" id="bro-popup-form" novalidate>
-      <div class="bro-popup__row">
-        <label>Your name<input name="name" autocomplete="name" placeholder="What should we call you?" required></label>
-        <label>Your email<input name="email" type="email" autocomplete="email" placeholder="Where can we find you?" required></label>
+      <div class="bro-step is-active" data-step="1">
+        <p class="bro-step__number">01 <span>FIRST THINGS FIRST</span></p>
+        <label class="bro-popup__question">What's cooking?
+          <select name="service" required>
+            <option value="">Pick your adventure</option>
+            <option>Content shooting & editing</option>
+            <option>Digital marketing</option>
+            <option>Website development & SEO</option>
+            <option>AI solutions & automation</option>
+            <option>Something else entirely</option>
+          </select>
+        </label>
+        <div class="bro-popup__step-actions"><button class="bro-step-next" type="button">Next up <b>↗</b></button></div>
       </div>
-      <div class="bro-popup__row">
+      <div class="bro-step" data-step="2" hidden>
+        <p class="bro-step__number">02 <span>GIVE US THE GOOD STUFF</span></p>
+        <label class="bro-popup__question">What's the idea?
+          <textarea name="message" rows="3" placeholder="A launch, a refresh, a wild idea… we're listening." required></textarea>
+        </label>
+        <div class="bro-popup__step-actions"><button class="bro-step-back" type="button">← Back</button><button class="bro-step-next" type="button">Nearly there <b>↗</b></button></div>
+      </div>
+      <div class="bro-step" data-step="3" hidden>
+        <p class="bro-step__number">03 <span>WHO'S BEHIND THE IDEA?</span></p>
+        <div class="bro-popup__row">
+          <label>Your name<input name="name" autocomplete="name" placeholder="What should we call you?" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" placeholder="Where can we find you?" required></label>
+        </div>
         <label>Brand / company<input name="company" autocomplete="organization" placeholder="The name on the door"></label>
-        <label>What are we making?<select name="service" required><option value="">Pick your adventure</option><option>Content shooting & editing</option><option>Digital marketing</option><option>Website development & SEO</option><option>AI solutions & automation</option><option>Something else entirely</option></select></label>
+        <label class="bro-popup__honeypot" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="bro-popup__step-actions"><button class="bro-step-back" type="button">← Back</button><button type="submit"><span>Let's make something good</span><b>↗</b></button></div>
       </div>
-      <label class="bro-popup__wide">Give us the 10-second version<textarea name="message" rows="2" placeholder="A launch, a refresh, a wild idea… we're listening." required></textarea></label>
-      <label class="bro-popup__honeypot" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
-      <div class="bro-popup__bottom"><button type="submit"><span>Let's make something good</span><b>↗</b></button><p id="bro-popup-status" role="status" aria-live="polite">Usually reply within two working days.</p></div>
+      <div class="bro-popup__progress" aria-label="Form progress"><span class="is-active"></span><span></span><span></span></div>
+      <p class="bro-popup__status" id="bro-popup-status" role="status" aria-live="polite">No pressure. Your idea stays between us.</p>
     </form>
     <div class="bro-popup__scribble" aria-hidden="true">GOOD<br>THINGS<br>HAPPEN.</div>
   </section>
@@ -1533,19 +1620,50 @@ motionKit.scene('footer', () => {
 (() => {
  const root=document.getElementById('bro-popup'),form=document.getElementById('bro-popup-form');
  if(!root||!form)return;
- const close=()=>{root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';};
- const open=()=>{if(sessionStorage.getItem('broPopupDismissed'))return;root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>form.querySelector('input[name="name"]')?.focus(),250);};
- root.querySelectorAll('[data-popup-close]').forEach(el=>el.addEventListener('click',()=>{sessionStorage.setItem('broPopupDismissed','1');close();}));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open')){sessionStorage.setItem('broPopupDismissed','1');close();}});
- let timer=setTimeout(open,10000);
+ const storageKey='broPopupV2Dismissed';
+ const steps=[...form.querySelectorAll('.bro-step')];
+ const progress=[...form.querySelectorAll('.bro-popup__progress span')];
+ const status=document.getElementById('bro-popup-status');
+ let current=0,timer;
+ const close=(remember=true)=>{root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';if(remember)sessionStorage.setItem(storageKey,'1');};
+ const showStep=index=>{
+  current=index;
+  steps.forEach((step,i)=>{step.hidden=i!==index;step.classList.toggle('is-active',i===index);});
+  progress.forEach((dot,i)=>dot.classList.toggle('is-active',i<=index));
+  const focus=steps[index].querySelector('select,input:not([type=hidden]),textarea');
+  setTimeout(()=>focus?.focus({preventScroll:true}),80);
+ };
+ const open=()=>{
+  if(sessionStorage.getItem(storageKey))return;
+  sessionStorage.setItem(storageKey,'1');
+  root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  showStep(0);
+ };
+ const validateStep=()=>{
+  const fields=[...steps[current].querySelectorAll('input,select,textarea')].filter(el=>el.name!=='website');
+  for(const field of fields){if(!field.checkValidity()){field.reportValidity();field.focus();return false;}}
+  return true;
+ };
+ form.querySelectorAll('.bro-step-next').forEach(button=>button.addEventListener('click',()=>{if(validateStep())showStep(Math.min(current+1,steps.length-1));}));
+ form.querySelectorAll('.bro-step-back').forEach(button=>button.addEventListener('click',()=>showStep(Math.max(0,current-1))));
+ root.querySelectorAll('[data-popup-close]').forEach(el=>el.addEventListener('click',()=>close()));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open'))close();});
  document.querySelectorAll('a[href="#contact"],a[href="/contact"],a[href="/contact.html"]').forEach(a=>a.addEventListener('click',()=>{clearTimeout(timer);close();}));
+ timer=setTimeout(open,10000);
  form.addEventListener('submit',async e=>{
-  e.preventDefault();const status=document.getElementById('bro-popup-status'),button=form.querySelector('button[type="submit"]');
-  if(!form.checkValidity()){form.reportValidity();return;}
-  const f=new FormData(form),payload={name:f.get('name'),email:f.get('email'),company:f.get('company'),service:f.get('service'),project_description:f.get('message'),website:f.get('website')};
+  e.preventDefault();
+  if(current!==steps.length-1){if(validateStep())showStep(current+1);return;}
+  if(!validateStep())return;
+  const button=form.querySelector('button[type="submit"]'),f=new FormData(form);
+  const payload={name:f.get('name'),email:f.get('email'),company:f.get('company'),service:f.get('service'),project_description:f.get('message'),website:f.get('website')};
   button.disabled=true;status.textContent='Sending your idea our way…';
-  try{const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Could not send that just yet. Please try again.');status.textContent=data.message||'You’re in. We’ll be in touch within two working days.';form.reset();sessionStorage.setItem('broPopupDismissed','1');setTimeout(close,2200);}
-  catch(err){status.textContent=err.message||'Something went wrong. Please try again.';}
+  try{
+   const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const data=await res.json().catch(()=>({}));
+   if(!res.ok)throw new Error(data.error||'Could not send that just yet. Please try again.');
+   status.textContent=data.message||'You’re in. We’ll be in touch within two working days.';
+   form.reset();sessionStorage.setItem(storageKey,'1');setTimeout(()=>close(false),2200);
+  }catch(err){status.textContent=err.message||'Something went wrong. Please try again.';}
   finally{button.disabled=false;}
  });
 })();
