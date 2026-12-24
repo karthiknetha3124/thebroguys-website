@@ -21,8 +21,10 @@ async function api(path,token,params={}){const u=new URL(BASE+"/"+VERSION+"/"+pa
 async function connection(sql){const rows=await sql`SELECT * FROM public.instagram_connections WHERE id='thebroguys' LIMIT 1`;return rows[0]||null}
 async function refreshToken(sql,row){let token=unseal(row);const expiry=new Date(row.token_expires_at||0).getTime();if(expiry&&expiry-Date.now()<10*86400000){const u=new URL(BASE+"/refresh_access_token");u.searchParams.set("grant_type","ig_refresh_token");u.searchParams.set("access_token",token);const r=await fetch(u);const d=await r.json().catch(()=>({}));if(r.ok&&d.access_token){token=d.access_token;const e=seal(token),until=new Date(Date.now()+Number(d.expires_in||5184000)*1000);await sql`UPDATE public.instagram_connections SET token_ciphertext=${e.ciphertext},token_iv=${e.iv},token_tag=${e.tag},token_expires_at=${until.toISOString()},updated_at=NOW() WHERE id='thebroguys'`}else if(expiry<Date.now())throw Error("Instagram connection expired. Please reconnect.")}return token}
 module.exports=async function(req,res){
- if(!requireAdmin(req,res))return;
  const route=clean(req.query?.route,100),action=route.split("/").pop();
+ // The OAuth callback is a cross-site top-level redirect; the admin cookie is SameSite=Strict.
+ // The short-lived signed state cookie authenticates this callback instead.
+ if(action!=="callback"&&!requireAdmin(req,res))return;
  try{
   const sql=getDb();await tables(sql);
   if(action==="connect"&&req.method==="GET"){
