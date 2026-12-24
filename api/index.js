@@ -5,6 +5,7 @@ const routes = {
   "admin/content": require("../server/handlers/admin/content"),
   "admin/blogs": require("../server/handlers/admin/blogs"),
   "admin/enquiries": require("../server/handlers/admin/enquiries"),
+  "admin/crm": require("../server/handlers/admin/crm"),
   "admin/employees": require("../server/handlers/admin/employees"),
   "admin/quotations": require("../server/handlers/admin/quotations"),
   "admin/upload": require("../server/handlers/admin/upload"),
