@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Instagram Reels | The Broguys</title>
+<style>
+:root{--bg:#e9e5df;--panel:#f8f6f2;--line:#cfc7bd;--ink:#171416;--muted:#655f63;--red:#bf0811;--green:#146b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}a{color:var(--red)}button{font:inherit;cursor:pointer}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--panel);border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--red)}.top small{font-size:10px;letter-spacing:.15em;color:#777}.wrap{max-width:1240px;margin:auto;padding:34px 22px 70px}.eyebrow{color:var(--red);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{font-size:34px;letter-spacing:-1px;margin:8px 0}h2{font-size:20px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.6}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:8px;background:var(--red);color:#fff;padding:11px 16px;font-weight:700}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:wait}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;margin:14px 0}.status{font-size:12px;min-height:18px;color:var(--muted)}.status.good{color:var(--green)}.status.bad{color:var(--red)}.setup{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:15px}.setup ol{padding-left:20px;line-height:1.7}.code{font:12px ui-monospace,monospace;overflow-wrap:anywhere;background:#f0ece7;padding:10px;border-radius:7px;display:block;margin:9px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:18px}.reel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.media{width:100%;aspect-ratio:9/16;max-height:440px;background:#171416;display:block;object-fit:contain}.reel-body{padding:14px}.caption{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:96px;overflow:auto}.meta{font-size:11px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.reel-links{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}.empty{text-align:center;padding:38px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;margin-top:18px}.hidden{display:none!important}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:24px 13px}.hero{align-items:flex-start;flex-direction:column}h1{font-size:28px}.grid{grid-template-columns:1fr}.media{max-height:560px}.top{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="brand">THE BRO<span>GUYS</span></div><small>STUDIO CONTROL ROOM · INSTAGRAM</small></header>
+<main class="wrap">
+<div class="hero"><div><p class="eyebrow">Content library</p><h1>Instagram Reels</h1><p class="muted">Your published Reels, pulled directly from Instagram. Watch them, open the original post, and review the content in one place.</p></div><div class="actions"><a class="btn ghost" href="/admin/">← Back to admin</a><button class="btn ghost" id="refresh" disabled>↻ Refresh Reels</button><button class="btn" id="connect">Connect Instagram ↗</button></div></div>
+<section class="panel" id="connection"><p class="eyebrow">Account connection</p><h2 id="connectionTitle">Checking connection…</h2><p class="muted" id="connectionText">Checking the secure Instagram connection.</p><div id="connectionStatus" class="status"></div><div id="setup" class="setup hidden">
+<h2>One-time Meta setup</h2><ol>
+<li>Open <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers</a> and create a Business app.</li>
+<li>Add <b>Instagram API with Instagram Login</b>, then open its Business Login settings.</li>
+<li>Add this exact OAuth redirect URI:</li>
+</ol><code class="code" id="redirectUri">https://www.thebroguys.in/api/admin/instagram/callback</code>
+<button class="btn ghost" id="copyRedirect">Copy redirect URI</button>
+<ol start="4"><li>Request only <code>instagram_business_basic</code> and <code>instagram_business_manage_insights</code>. Add your own Instagram account as an app role/tester while the app is in Development mode.</li><li>Add these server-side environment variables in Vercel. Never put the app secret or encryption key in website HTML.</li></ol>
+<code class="code">INSTAGRAM_APP_ID</code><code class="code">INSTAGRAM_APP_SECRET</code><code class="code">INSTAGRAM_REDIRECT_URI=https://www.thebroguys.in/api/admin/instagram/callback</code><code class="code">INSTAGRAM_TOKEN_ENCRYPTION_KEY</code>
+<p class="muted">Generate the encryption key locally with <code>openssl rand -hex 32</code>. Paste its output directly into the Vercel environment variable — not into this chat. Set the same variables for Production and Preview if you want to test on both.</p>
+<p class="muted">Instagram must be a Business or Creator account. This Instagram Login route does not require a linked Facebook Page. <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/" target="_blank" rel="noopener">Meta's Instagram Login documentation</a>.</p>
+</div></section>
+<section id="library" class="hidden"><div class="hero"><div><p class="eyebrow">Published content</p><h2 id="libraryTitle">Your Reels</h2><p class="muted" id="librarySub">Loading your published videos…</p></div><button class="btn ghost" id="disconnect">Disconnect account</button></div><div id="reels" class="grid"></div><div id="empty" class="empty hidden"></div><div style="text-align:center;margin-top:18px"><button class="btn ghost hidden" id="loadMore">Load more Reels</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let cursor=null,account=null,loading=false;
+async function api(url,options={}){const r=await fetch(url,{credentials:"same-origin",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({error:"Unexpected response"}));if(!r.ok)throw Error(d.error||"Request failed");return d}
+function status(message,kind=""){const el=$("connectionStatus");el.textContent=message;el.className="status "+kind}
+function text(el,value){el.textContent=value||""}
+function date(value){if(!value)return "Date unavailable";const d=new Date(value);return Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function makeReel(item){
+ const card=document.createElement("article");card.className="reel";
+ const video=document.createElement("video");video.className="media";video.controls=true;video.playsInline=true;video.preload="metadata";video.src=item.media_url||"";
+ if(!item.media_url){video.poster=item.thumbnail_url||"";video.controls=false}
+ card.appendChild(video);
+ const body=document.createElement("div");body.className="reel-body";
+ const caption=document.createElement("div");caption.className="caption";caption.textContent=item.caption||"No caption";body.appendChild(caption);
+ const meta=document.createElement("div");meta.className="meta";
+ const published=document.createElement("span");published.textContent=date(item.timestamp);meta.appendChild(published);
+ const likes=document.createElement("span");likes.textContent="♥ "+(item.like_count??"—");meta.appendChild(likes);
+ const comments=document.createElement("span");comments.textContent="Comments "+(item.comments_count??"—");meta.appendChild(comments);
+ body.appendChild(meta);
+ const links=document.createElement("div");links.className="reel-links";
+ const open=document.createElement("a");open.href=item.permalink||"#";open.target="_blank";open.rel="noopener";open.textContent="Open on Instagram ↗";links.appendChild(open);
+ if(item.media_url){const download=document.createElement("a");download.href=item.media_url;download.target="_blank";download.rel="noopener";download.textContent="Open video file ↗";links.appendChild(download)}
+ body.appendChild(links);card.appendChild(body);return card
+}
+async function loadReels(after=null){
+ if(loading)return;loading=true;$("refresh").disabled=true;$("loadMore").disabled=true;
+ try{
+  const suffix=after?"?after="+encodeURIComponent(after):"";
+  const d=await api("/api/admin/instagram/media"+suffix);account=d.account||account;const host=$("reels");
+  (d.reels||[]).forEach(item=>host.appendChild(makeReel(item)));
+  cursor=d.paging?.after||null;$("loadMore").classList.toggle("hidden",!cursor);
+  const count=host.children.length;text($("librarySub"),count+" Reel"+(count===1?"":"s")+" loaded · @"+(account?.username||"thebroguys"));
+  if(!count){$("empty").classList.remove("hidden");text($("empty"),"No Reels were returned by Instagram for this page. Try refreshing, or check that the account has published Reels.");}
+  else $("empty").classList.add("hidden");
+ }catch(e){status(e.message,"bad");if(!$("reels").children.length){$("empty").classList.remove("hidden");text($("empty"),e.message)}}
+ finally{loading=false;$("refresh").disabled=false;$("loadMore").disabled=false}
+}
+async function init(){
+ try{await api("/api/admin/login")}catch(e){text($("connectionTitle"),"Sign in required");text($("connectionText"),"Please sign in to the Broguys admin panel first, then open this page again.");$("connect").disabled=true;return}
+ try{
+  const s=await api("/api/admin/instagram/status");
+  if(!s.configured){text($("connectionTitle"),"Instagram integration needs setup");text($("connectionText"),"The secure server-side Meta app settings have not been added yet.");$("setup").classList.remove("hidden");$("connect").disabled=true;return}
+  if(!s.connected){text($("connectionTitle"),"Instagram is not connected");text($("connectionText"),"Connect @thebroguys using Instagram's official authorisation screen.");status("Ready to connect.");$("connect").textContent="Connect Instagram ↗";return}
+  account={username:s.username};text($("connectionTitle"),"Connected · @"+(s.username||"thebroguys"));text($("connectionText"),"Account type: "+(s.account_type||"Professional")+" · Token expiry: "+date(s.token_expires_at));$("connect").classList.add("hidden");$("library").classList.remove("hidden");$("refresh").disabled=false;status("Secure connection active.","good");await loadReels();
+ }catch(e){text($("connectionTitle"),"Connection check failed");status(e.message,"bad")}
+}
+$("connect").addEventListener("click",()=>{window.location.href="/api/admin/instagram/connect"});
+$("refresh").addEventListener("click",()=>{$("reels").innerHTML="";$("empty").classList.add("hidden");loadReels()});
+$("loadMore").addEventListener("click",()=>loadReels(cursor));
+$("copyRedirect").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("redirectUri").textContent);status("Redirect URI copied.","good")}catch(e){status("Copy failed — select the URI and copy it manually.","bad")}});
+$("disconnect").addEventListener("click",async()=>{if(!confirm("Disconnect Instagram and delete the saved connection and Reel cache?"))return;try{await api("/api/admin/instagram/disconnect",{method:"POST",body:"{}"});window.location.reload()}catch(e){status(e.message,"bad")}});
+const params=new URLSearchParams(location.search);if(params.get("connected"))status("Instagram connected successfully.","good");if(params.get("error"))status("Instagram connection was cancelled or could not be verified. Please try again.","bad");
+init();
+</script></body></html>
