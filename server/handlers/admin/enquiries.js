@@ -22,6 +22,13 @@ module.exports = async function handler(req, res) {
         const applications=await sql`SELECT id,full_name,email,phone,location,instagram_url,experience,message,resume_filename,resume_content_type,status,internal_notes,created_at,updated_at FROM public.career_applications ORDER BY created_at DESC LIMIT 250`;
         return res.status(200).json({applications});
       }
+      if(req.method==="DELETE"){
+        if(!isSameOrigin(req)) return res.status(403).json({error:"Request origin not allowed."});
+        const ids=Array.isArray(req.body?.ids)?req.body.ids:[];
+        if(!ids.length||ids.length>250||ids.some(id=>typeof id!=="string"||!/^[0-9a-f-]{36}$/i.test(id))) return res.status(400).json({error:"Select between 1 and 250 valid applications."});
+        const removed=await sql`DELETE FROM public.career_applications WHERE id=ANY(${ids}::uuid[]) RETURNING id`;
+        return res.status(200).json({deleted:removed.length});
+      }
       if(req.method==="PATCH"){
         if(!isSameOrigin(req)) return res.status(403).json({error:"Request origin not allowed."});
         const {id,status,internal_notes}=req.body||{};
@@ -87,6 +94,13 @@ module.exports = async function handler(req, res) {
     if (req.method === "GET") {
       const enquiries = await sql`SELECT * FROM public.enquiries ORDER BY created_at DESC LIMIT 250`;
       return res.status(200).json({ enquiries });
+    }
+    if (req.method === "DELETE") {
+      if (!isSameOrigin(req)) return res.status(403).json({ error: "Request origin not allowed." });
+      const ids=Array.isArray(req.body?.ids)?req.body.ids:[];
+      if(!ids.length||ids.length>250||ids.some(id=>typeof id!=="string"||!/^[0-9a-f-]{36}$/i.test(id))) return res.status(400).json({error:"Select between 1 and 250 valid enquiries."});
+      const removed=await sql`DELETE FROM public.enquiries WHERE id=ANY(${ids}::uuid[]) RETURNING id`;
+      return res.status(200).json({deleted:removed.length});
     }
     if (req.method === "PATCH") {
       if (!isSameOrigin(req)) return res.status(403).json({ error: "Request origin not allowed." });
