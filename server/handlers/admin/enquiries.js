@@ -35,6 +35,38 @@ module.exports = async function handler(req, res) {
       }
       return res.status(405).json({error:"Method not allowed."});
     }
+      if(req.method==="POST" && req.query?.action==="deduplicate"){
+        if(!isSameOrigin(req)) return res.status(403).json({error:"Request origin not allowed."});
+        if(req.query?.resource==="careers"){
+          const removed=await sql`WITH ranked AS (
+            SELECT id, ROW_NUMBER() OVER (
+              PARTITION BY lower(trim(full_name)), lower(trim(email)), regexp_replace(coalesce(phone,''),'\\D','','g'),
+                lower(trim(coalesce(location,''))), lower(trim(coalesce(instagram_url,''))),
+                lower(trim(coalesce(experience,''))), lower(trim(coalesce(message,''))),
+                coalesce(resume_filename,''), coalesce(resume_base64,'')
+              ORDER BY created_at DESC, id DESC
+            ) AS rn
+            FROM public.career_applications
+          ), deleted AS (
+            DELETE FROM public.career_applications WHERE id IN (SELECT id FROM ranked WHERE rn > 1)
+            RETURNING id
+          ) SELECT id FROM deleted`;
+          return res.status(200).json({removed:removed.length,resource:"careers"});
+        }
+        const removed=await sql`WITH ranked AS (
+          SELECT id, ROW_NUMBER() OVER (
+            PARTITION BY lower(trim(coalesce(name,''))), lower(trim(coalesce(email,''))),
+              lower(trim(coalesce(company,''))), lower(trim(coalesce(service,''))),
+              lower(trim(coalesce(project_description,'')))
+            ORDER BY created_at DESC, id DESC
+          ) AS rn
+          FROM public.enquiries
+        ), deleted AS (
+          DELETE FROM public.enquiries WHERE id IN (SELECT id FROM ranked WHERE rn > 1)
+          RETURNING id
+        ) SELECT id FROM deleted`;
+        return res.status(200).json({removed:removed.length,resource:"enquiries"});
+      }
     if (req.method === "GET") {
       const enquiries = await sql`SELECT * FROM public.enquiries ORDER BY created_at DESC LIMIT 250`;
       return res.status(200).json({ enquiries });
