@@ -14,20 +14,20 @@ async function api(url,options={}){const r=await fetch(url,{credentials:"same-or
 function card(a){
  const el=document.createElement("article");el.className="card";
  el.innerHTML='<div class="card-head"><div><p class="eyebrow">'+esc(new Date(a.created_at).toLocaleString("en-IN"))+'</p><h2>'+esc(a.full_name)+'</h2><p>'+esc(a.email)+' · '+esc(a.phone)+'</p></div><span class="badge">'+esc(a.status)+'</span></div>'+
- '<div class="details"><div><b>LOCATION</b><span>'+esc(a.location||"Not provided")+'</span></div><div><b>INSTAGRAM</b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.instagram_url)+'</a></div><div><b>EXPERIENCE</b><span>'+esc(a.experience||"Not provided")+'</span></div><div><b>RESUME</b><a href="/api/admin/career-resume?id='+encodeURIComponent(a.id)+'">Download '+esc(a.resume_filename)+' ↗</a></div><div style="grid-column:1/-1"><b>ADDITIONAL DETAILS</b><span>'+esc(a.message||"Not provided")+'</span></div></div>'+
+ '<div class="details"><div><b>LOCATION</b><span>'+esc(a.location||"Not provided")+'</span></div><div><b>INSTAGRAM</b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.instagram_url)+'</a></div><div><b>EXPERIENCE</b><span>'+esc(a.experience||"Not provided")+'</span></div><div><b>RESUME</b><a href="/api/admin/enquiries?resource=careers&action=resume&id='+encodeURIComponent(a.id)+'">Download '+esc(a.resume_filename)+' ↗</a></div><div style="grid-column:1/-1"><b>ADDITIONAL DETAILS</b><span>'+esc(a.message||"Not provided")+'</span></div></div>'+
  '<div class="field"><label>Status</label><select data-status><option>New</option><option>Reviewing</option><option>Shortlisted</option><option>Contacted</option><option>Rejected</option><option>Hired</option></select></div>'+
  '<div class="field"><label>Private recruitment notes</label><textarea data-notes placeholder="Add notes visible only in admin…">'+esc(a.internal_notes||"")+'</textarea></div>'+
  '<div class="actions"><button class="btn" data-save>Save changes</button><span class="status" data-message></span></div>';
  el.querySelector("[data-status]").value=a.status;
  el.querySelector("[data-save]").addEventListener("click",async()=>{
   const btn=el.querySelector("[data-save]"),msg=el.querySelector("[data-message]");btn.disabled=true;msg.textContent="Saving…";
-  try{await api("/api/admin/career-application-update",{method:"PATCH",body:JSON.stringify({id:a.id,status:el.querySelector("[data-status]").value,internal_notes:el.querySelector("[data-notes]").value})});msg.textContent="Saved.";el.querySelector(".badge").textContent=el.querySelector("[data-status]").value}
+  try{await api("/api/admin/enquiries?resource=careers",{method:"PATCH",body:JSON.stringify({id:a.id,status:el.querySelector("[data-status]").value,internal_notes:el.querySelector("[data-notes]").value})});msg.textContent="Saved.";el.querySelector(".badge").textContent=el.querySelector("[data-status]").value}
   catch(e){msg.textContent=e.message;msg.className="status error"}finally{btn.disabled=false}
  });
  return el;
 }
 async function load(){host.innerHTML='<div class="empty">Loading applications…</div>';statusEl.textContent="";
- try{await api("/api/admin/login");const r=await api("/api/admin/career-applications");host.innerHTML="";if(!r.applications.length){host.innerHTML='<div class="empty">No applications yet. New submissions will appear here.</div>';return}r.applications.forEach(a=>host.append(card(a)));statusEl.textContent=r.applications.length+" application(s)";}
+ try{await api("/api/admin/login");const r=await api("/api/admin/enquiries?resource=careers");host.innerHTML="";if(!r.applications.length){host.innerHTML='<div class="empty">No applications yet. New submissions will appear here.</div>';return}r.applications.forEach(a=>host.append(card(a)));statusEl.textContent=r.applications.length+" application(s)";}
  catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'<br><br><a href="/admin/">Sign in to the main admin dashboard ↗</a></div>'}
 }
 document.getElementById("refresh").addEventListener("click",load);load();
