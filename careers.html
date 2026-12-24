@@ -788,8 +788,8 @@ body{font-family:var(--font-2,Arial,sans-serif)}
   try{
    const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read the resume."));reader.readAsDataURL(file)});
    const values=Object.fromEntries(new FormData(form).entries());
-   const payload={full_name:values.full_name,email:values.email,phone:values.phone,location:values.location,instagram_url:values.instagram_url,experience:values.experience,message:values.message,resume_filename:file.name,resume_content_type:file.type,resume_base64:base64};
-   const response=await fetch("/api/career-applications",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const payload={type:"career_application",full_name:values.full_name,email:values.email,phone:values.phone,location:values.location,instagram_url:values.instagram_url,experience:values.experience,message:values.message,resume_filename:file.name,resume_content_type:file.type,resume_base64:base64};
+   const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
    const result=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(result.error||"We couldn't submit your application.");
    form.reset();feedback.textContent="Thank you — your application has been received. We'll be in touch if there's a match.";
