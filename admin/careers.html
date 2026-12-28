@@ -4,9 +4,38 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--bg:#e9e5df;--panel:#f8f6f2;--line:#cfc7bd;--ink:#171416;--muted:#5e585d;--red:#bf0811;--green:#146b43}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}.top{background:#f8f6f2;border-bottom:1px solid var(--line);padding:18px clamp(16px,4vw,42px);display:flex;justify-content:space-between;align-items:center}.brand{font:700 21px 'Space Grotesk';text-decoration:none;color:var(--ink)}.brand span{color:var(--red)}main{max-width:1180px;margin:auto;padding:34px 18px 70px}h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:34px;margin:5px 0}h2{font-size:20px;margin:0 0 8px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}.hint{color:var(--muted);line-height:1.6}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.btn{border:0;border-radius:8px;background:var(--red);color:white;padding:10px 15px;font-weight:700;text-decoration:none;cursor:pointer}.btn.ghost{background:#fff;color:#222;border:1px solid var(--line)}.list{display:grid;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.card p{margin:7px 0;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}.card a{color:var(--red);font-weight:700}.badge{display:inline-block;border-radius:30px;background:#f8e6e5;color:var(--red);padding:5px 10px;font-size:11px;font-weight:700}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:16px 0}.details div{min-width:0}.details b{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.details span{overflow-wrap:anywhere}.field{display:block;margin:12px 0}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;font:inherit}.field textarea{min-height:75px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.status{font-size:12px;color:var(--muted)}.error{color:var(--red)}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}@media(max-width:650px){.details{grid-template-columns:1fr}.card-head{flex-direction:column}h1{font-size:28px}}
+
+.offer-workspace{margin:24px 0}.offer-workspace>.card-head{align-items:center}.offer-editor{margin-top:22px;padding:20px;background:#f0ece6;border:1px solid var(--line);border-radius:11px}.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.offer-grid .field{margin:8px 0}.offer-grid input,.offer-grid select,.offer-grid textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--ink)}.offer-grid textarea{resize:vertical}.offer-grid .full{grid-column:1/-1}.employee-number{display:flex;gap:7px}.employee-number input{min-width:0;flex:1}.employee-number .btn{padding:9px 11px}.offer-note{padding:11px 13px;background:#fff;border-left:3px solid var(--red);font-size:12px}.offer-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:25px}.offer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.offer-item{padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}.offer-item h3{font-size:16px;margin:0 0 5px}.offer-item p{font-size:12px;color:var(--muted);margin:4px 0}.offer-item .actions{margin-top:10px}.offer-status{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}.offer-status.Accepted{color:var(--green)}.offer-status.Declined,.offer-status.Withdrawn{color:#777}.offer-item select{padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff}.offer-item button{font-size:11px;padding:8px 11px}@media(max-width:650px){.offer-grid,.offer-list{grid-template-columns:1fr}.offer-workspace>.card-head,.offer-list-head{align-items:flex-start;flex-direction:column}.offer-editor{padding:13px}}
 </style></head><body><header class="top"><a class="brand" href="/admin/">THE BRO<span>GUYS</span></a><a class="btn ghost" href="/admin/">Back to admin ↗</a></header>
 <main><p class="eyebrow">Studio control room</p><h1>Careers applications</h1><p class="hint">Review candidate details, open Instagram profiles, download resumes and keep private recruitment notes.</p>
-<div class="toolbar"><button class="btn" id="refresh">↻ Refresh applications</button><button class="btn ghost" id="dedupe">Remove exact duplicates</button><span class="status" id="status"></span></div><div id="applicationList" class="list"><div class="empty">Checking admin access…</div></div></main>
+<div class="toolbar"><button class="btn" id="refresh">↻ Refresh applications</button><button class="btn ghost" id="dedupe">Remove exact duplicates</button><span class="status" id="status"></span></div><div id="applicationList" class="list"><div class="empty">Checking admin access…</div></div><section class="card offer-workspace">
+ <div class="card-head"><div><p class="eyebrow">PEOPLE & CULTURE · RECRUITMENT</p><h2>Offer letter studio</h2><p class="hint">Create a formal, branded offer letter for any role. Start from a candidate application or create one from scratch.</p></div><button class="btn" id="newOffer">＋ Create offer letter</button></div>
+ <div id="offerEditor" class="offer-editor" hidden>
+  <div class="card-head"><div><p class="eyebrow">NEW EMPLOYMENT OFFER</p><h2 id="offerEditorTitle">Prepare an offer letter</h2></div><button type="button" class="btn ghost" id="closeOffer">Close</button></div>
+  <form id="offerForm"><input type="hidden" id="offerApplicationId"><div class="offer-grid">
+   <label class="field">Candidate full name *<input id="offerName" required maxlength="120"></label>
+   <label class="field">Employee number *<div class="employee-number"><input id="offerEmployeeNo" required maxlength="40"><button type="button" class="btn ghost" id="regenEmployeeNo">Generate</button></div></label>
+   <label class="field">Email address *<input id="offerEmail" type="email" required maxlength="254"></label>
+   <label class="field">Phone number<input id="offerPhone" maxlength="40"></label>
+   <label class="field full">Candidate address / location<input id="offerAddress" maxlength="500" placeholder="Optional"></label>
+   <label class="field">Job position / designation *<input id="offerJobTitle" required maxlength="140" placeholder="e.g. Social Media Executive"></label>
+   <label class="field">Department<input id="offerDepartment" maxlength="120"></label>
+   <label class="field">Employment type<select id="offerEmploymentType"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Freelance</option></select></label>
+   <label class="field">Work location<input id="offerWorkLocation" value="Bengaluru" maxlength="160"></label>
+   <label class="field">Reporting to<input id="offerReportingTo" maxlength="120"></label>
+   <label class="field">Joining date<input id="offerStartDate" type="date"></label>
+   <label class="field">Offer date<input id="offerDate" type="date" required></label>
+   <label class="field">Salary / stipend amount (₹)<input id="offerSalary" type="number" min="0" step="1" placeholder="Optional"></label>
+   <label class="field">Salary frequency<select id="offerSalaryPeriod"><option>Monthly</option><option>Annual</option><option>Weekly</option><option>Daily</option><option>One-time</option></select></label>
+   <label class="field">Probation period<input id="offerProbation" value="3 months" maxlength="80"></label>
+   <label class="field">Respond by<input id="offerDeadline" type="date"></label>
+   <label class="field full">Additional terms / notes<textarea id="offerTerms" rows="4" maxlength="5000" placeholder="Optional role-specific conditions, benefits, working hours or other agreed terms…"></textarea></label>
+  </div><p class="hint offer-note">The template is neutral and reusable for every role. Check the details and any employment terms before issuing. The letter will not invent salary, benefits or company policies.</p>
+  <div class="actions"><button class="btn" type="submit" id="saveOffer">Save draft</button><button class="btn ghost" type="button" id="saveIssueOffer">Save & issue offer</button><span id="offerFormStatus" class="status"></span></div></form>
+ </div>
+ <div class="offer-list-head"><h2>Saved offer letters</h2><span class="hint">Drafts and issued offers</span></div>
+ <div id="offerList" class="offer-list"><div class="empty">Loading offer letters…</div></div>
+</section></main>
 <script>
 const host=document.getElementById("applicationList"),statusEl=document.getElementById("status");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -15,10 +44,12 @@ function card(a){
  const el=document.createElement("article");el.className="card";
  el.innerHTML='<div class="card-head"><div><p class="eyebrow">'+esc(new Date(a.created_at).toLocaleString("en-IN"))+'</p><h2>'+esc(a.full_name)+'</h2><p>'+esc(a.email)+' · '+esc(a.phone)+'</p></div><span class="badge">'+esc(a.status)+'</span></div>'+
  '<div class="details"><div><b>LOCATION</b><span>'+esc(a.location||"Not provided")+'</span></div><div><b>INSTAGRAM</b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.instagram_url)+'</a></div><div><b>EXPERIENCE</b><span>'+esc(a.experience||"Not provided")+'</span></div><div><b>RESUME</b><a href="/api/admin/enquiries?resource=careers&action=resume&id='+encodeURIComponent(a.id)+'">Download '+esc(a.resume_filename)+' ↗</a></div><div style="grid-column:1/-1"><b>ADDITIONAL DETAILS</b><span>'+esc(a.message||"Not provided")+'</span></div></div>'+
+ '<div class="actions"><button class="btn" data-create-offer type="button">Create offer letter ↗</button></div>'+
  '<div class="field"><label>Status</label><select data-status><option>New</option><option>Reviewing</option><option>Shortlisted</option><option>Contacted</option><option>Rejected</option><option>Hired</option></select></div>'+
  '<div class="field"><label>Private recruitment notes</label><textarea data-notes placeholder="Add notes visible only in admin…">'+esc(a.internal_notes||"")+'</textarea></div>'+
  '<div class="actions"><button class="btn" data-save>Save changes</button><button class="btn ghost" data-delete>Delete application</button><span class="status" data-message></span></div>';
  el.querySelector("[data-status]").value=a.status;
+ el.querySelector("[data-create-offer]").addEventListener("click",()=>openOffer(a));
  el.querySelector("[data-delete]").addEventListener("click",async()=>{
   if(!confirm("Permanently delete this application from "+a.full_name+"? Its stored resume will be deleted too. This cannot be undone."))return;
   const btn=el.querySelector("[data-delete]");btn.disabled=true;
@@ -38,5 +69,73 @@ async function load(){host.innerHTML='<div class="empty">Loading applications…
 }
 document.getElementById("refresh").addEventListener("click",load);
 document.getElementById("dedupe").addEventListener("click",async()=>{if(!confirm("Remove only exact duplicate applications? The newest copy will be kept. Different applications from the same person will remain."))return;const btn=document.getElementById("dedupe");btn.disabled=true;statusEl.textContent="Checking and removing exact duplicates…";try{const r=await api("/api/admin/enquiries?resource=careers&action=deduplicate",{method:"POST",body:JSON.stringify({})});await load();statusEl.textContent=r.removed+" duplicate application(s) removed. Newest copies kept.";}catch(e){statusEl.textContent=e.message;}finally{btn.disabled=false;}});
+
+const offerList=document.getElementById("offerList"),offerEditor=document.getElementById("offerEditor");
+let savedOffers=[];
+function employeeNumber(){return "BG-EMP-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000)}
+function dateInput(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function offerValue(id){return document.getElementById(id).value.trim()}
+function openOffer(candidate=null){
+ document.getElementById("offerForm").reset();
+ document.getElementById("offerApplicationId").value=candidate?.id||"";
+ document.getElementById("offerName").value=candidate?.full_name||"";
+ document.getElementById("offerEmail").value=candidate?.email||"";
+ document.getElementById("offerPhone").value=candidate?.phone||"";
+ document.getElementById("offerAddress").value=candidate?.location||"";
+ document.getElementById("offerEmployeeNo").value=employeeNumber();
+ document.getElementById("offerDate").value=dateInput();
+ document.getElementById("offerWorkLocation").value="Bengaluru";
+ document.getElementById("offerProbation").value="3 months";
+ document.getElementById("offerEditorTitle").textContent=candidate?"Offer for "+candidate.full_name:"Prepare an offer letter";
+ document.getElementById("offerFormStatus").textContent="";
+ offerEditor.hidden=false;offerEditor.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function offerPayload(){
+ return {application_id:offerValue("offerApplicationId"),employee_number:offerValue("offerEmployeeNo"),candidate_name:offerValue("offerName"),candidate_email:offerValue("offerEmail"),candidate_phone:offerValue("offerPhone"),candidate_address:offerValue("offerAddress"),job_title:offerValue("offerJobTitle"),department:offerValue("offerDepartment"),employment_type:offerValue("offerEmploymentType"),work_location:offerValue("offerWorkLocation"),reporting_to:offerValue("offerReportingTo"),start_date:offerValue("offerStartDate"),offer_date:offerValue("offerDate"),salary_amount:offerValue("offerSalary"),salary_period:offerValue("offerSalaryPeriod"),probation_period:offerValue("offerProbation"),response_deadline:offerValue("offerDeadline"),additional_terms:offerValue("offerTerms")};
+}
+function offerLetter(o){
+ const e=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const lines=v=>e(v).replace(/\n/g,"<br>");
+ const date=v=>v?new Date(v+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}):"To be mutually agreed";
+ const salary=o.salary_amount!==null&&o.salary_amount!==""&&o.salary_amount!==undefined?"₹"+Number(o.salary_amount).toLocaleString("en-IN")+" "+e(o.salary_period||"Monthly"):"To be discussed and confirmed separately";
+ const details=[["Position",o.job_title],["Department",o.department],["Employment type",o.employment_type],["Work location",o.work_location],["Reporting to",o.reporting_to],["Proposed joining date",date(o.start_date)],["Compensation",salary],["Probation period",o.probation_period],["Employee number",o.employee_number]].filter(x=>x[1]);
+ const rows=details.map(x=>"<tr><th>"+e(x[0])+"</th><td>"+e(x[1])+"</td></tr>").join("");
+ return '<!doctype html><html><head><meta charset="utf-8"><title>Offer Letter - '+e(o.candidate_name)+'</title><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#171416;font:12px/1.65 Arial,sans-serif}.sheet{max-width:850px;margin:auto;padding:46px 56px}.bar{height:7px;background:#bf0811;margin:-46px -56px 30px}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #171416;padding-bottom:20px}.brand{font-size:25px;font-weight:900;letter-spacing:-1.3px}.brand span{color:#bf0811}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#71696b;margin-top:4px}.doc{text-align:right}.doc b{font-size:25px;letter-spacing:-.8px;display:block}.doc span{font-size:9px;color:#bf0811;font-weight:bold;letter-spacing:2px}.meta{display:flex;justify-content:space-between;margin:23px 0 26px;color:#625b5e;font-size:11px}.recipient{margin:0 0 20px}.recipient b{display:block;font-size:17px}.subject{font-size:14px;font-weight:bold;margin:22px 0 12px}.body{font-size:12px;line-height:1.75}.details{width:100%;border-collapse:collapse;margin:18px 0 20px}.details th,.details td{padding:9px 12px;border:1px solid #e0dad4;text-align:left;vertical-align:top}.details th{width:34%;background:#f3efea;font-size:11px}.details td{font-weight:600}.terms{white-space:pre-wrap;margin:12px 0}.accept{margin-top:22px;padding:15px;background:#f5f1ec;border-left:3px solid #bf0811}.sign{margin-top:35px}.line{width:230px;border-top:1px solid #272326;margin-top:48px;padding-top:8px}.footer{margin-top:40px;border-top:3px solid #bf0811;padding-top:12px;color:#6e6669;font-size:10px;display:flex;justify-content:space-between;gap:10px}.footer b{color:#171416}@page{size:A4;margin:0}@media print{.sheet{width:210mm;min-height:297mm;padding:13mm 16mm}.bar{margin:-13mm -16mm 9mm}}@media(max-width:600px){.sheet{padding:24px 20px}.bar{margin:-24px -20px 20px}.head{align-items:flex-start;gap:10px}.doc b{font-size:18px}.meta{gap:12px;flex-direction:column}}</style></head><body><main class="sheet"><div class="bar"></div><header class="head"><div class="brand">THE BRO<span>GUYS</span><small>CREATIVE · DIGITAL · TECHNOLOGY</small></div><div class="doc"><span>PEOPLE & CULTURE</span><b>OFFER LETTER</b></div></header><div class="meta"><span>Reference: '+e(o.employee_number)+'</span><span>Date: '+date(o.offer_date)+'</span></div><section class="recipient"><b>'+e(o.candidate_name)+'</b><span>'+e(o.candidate_address)+'</span><br><span>'+e(o.candidate_email)+'</span><br><span>'+e(o.candidate_phone)+'</span></section><p class="subject">Subject: Offer of Employment – '+e(o.job_title)+'</p><div class="body"><p>Dear '+e(o.candidate_name)+',</p><p>We are pleased to offer you the position of <b>'+e(o.job_title)+'</b> at <b>The Broguys</b>. We appreciate your interest in joining our team and look forward to the possibility of working together.</p><p>The key details of this offer are set out below:</p><table class="details">'+rows+'</table><p>'+(o.start_date?"Your proposed joining date is "+date(o.start_date)+".":"Your joining date will be mutually agreed and confirmed in writing.")+'</p><p>'+(o.response_deadline?"Please confirm your acceptance of this offer on or before "+date(o.response_deadline)+".":"Please reply in writing to confirm your acceptance of this offer.")+'</p>'+(o.additional_terms?'<p><b>Additional terms and notes</b></p><div class="terms">'+lines(o.additional_terms)+'</div>':"")+'<p>This offer is based on the details recorded above. Any changes to the agreed role or employment terms should be confirmed in writing by both parties. Please retain a copy of this letter for your records.</p><p>We look forward to welcoming you to The Broguys.</p><p>Warm regards,</p><div class="sign"><b>People &amp; Culture</b><br>The Broguys<div class="line">Authorised signatory</div></div><div class="accept"><b>Candidate acceptance</b><p>I, '+e(o.candidate_name)+', accept the position and the terms stated in this offer letter.</p><p>Signature: __________________________ &nbsp;&nbsp; Date: ______________</p></div></div><footer class="footer"><b>THE BROGUYS</b><span>Good people. Shared purpose. Work we are proud of.</span><span>'+e(o.employee_number)+'</span></footer></main></body></html>';
+}
+function printOffer(o){
+ const w=window.open("","_blank");if(!w){statusEl.textContent="Please allow pop-ups to print or save the offer letter as PDF.";return}
+ w.document.open();w.document.write(offerLetter(o));w.document.close();w.onload=()=>setTimeout(()=>w.print(),350);
+}
+async function loadOffers(){
+ try{const r=await api("/api/admin/career-offers");savedOffers=r.offers||[];renderOffers()}
+ catch(e){offerList.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+}
+function renderOffers(){
+ if(!savedOffers.length){offerList.innerHTML='<div class="empty">No offer letters created yet. Select a candidate above or create a new offer.</div>';return}
+ offerList.innerHTML=savedOffers.map(o=>'<article class="offer-item"><div class="card-head"><div><p class="eyebrow">'+esc(o.employee_number)+'</p><h3>'+esc(o.candidate_name)+'</h3><p>'+esc(o.job_title)+' · '+esc(o.candidate_email)+'</p></div><span class="offer-status '+esc(o.status)+'">'+esc(o.status)+'</span></div><p>Offer date: '+esc(new Date(o.offer_date+"T00:00:00").toLocaleDateString("en-IN"))+'</p><div class="actions"><button type="button" class="btn" data-print-offer="'+esc(o.id)+'">Print / Save PDF</button><select aria-label="Offer status" data-offer-status="'+esc(o.id)+'"><option '+(o.status==="Draft"?"selected":"")+'>Draft</option><option '+(o.status==="Issued"?"selected":"")+'>Issued</option><option '+(o.status==="Accepted"?"selected":"")+'>Accepted</option><option '+(o.status==="Declined"?"selected":"")+'>Declined</option><option '+(o.status==="Withdrawn"?"selected":"")+'>Withdrawn</option></select></div></article>').join("");
+ offerList.querySelectorAll("[data-print-offer]").forEach(b=>b.addEventListener("click",()=>{const o=savedOffers.find(x=>x.id===b.dataset.printOffer);if(o)printOffer(o)}));
+ offerList.querySelectorAll("[data-offer-status]").forEach(el=>el.addEventListener("change",async()=>{try{await api("/api/admin/career-offers",{method:"PATCH",body:JSON.stringify({id:el.dataset.offerStatus,status:el.value})});await loadOffers()}catch(e){statusEl.textContent=e.message;await loadOffers()}}));
+}
+async function saveOffer(issue=false){
+ const form=document.getElementById("offerForm");if(!form.reportValidity())return;
+ const button=issue?document.getElementById("saveIssueOffer"):document.getElementById("saveOffer");button.disabled=true;
+ try{
+  let payload=offerPayload();let result;
+  try{result=await api("/api/admin/career-offers",{method:"POST",body:JSON.stringify(payload)})}
+  catch(e){if(e.message.includes("employee number already exists")){document.getElementById("offerEmployeeNo").value=employeeNumber();payload=offerPayload();result=await api("/api/admin/career-offers",{method:"POST",body:JSON.stringify(payload)})}else throw e}
+  let offer=result.offer;
+  if(issue){const changed=await api("/api/admin/career-offers",{method:"PATCH",body:JSON.stringify({id:offer.id,status:"Issued"})});offer=changed.offer}
+  await loadOffers();document.getElementById("offerFormStatus").textContent=issue?"Offer saved and marked as issued.":"Offer letter saved as a draft.";
+  if(issue)printOffer(offer);
+ }catch(e){document.getElementById("offerFormStatus").textContent=e.message;document.getElementById("offerFormStatus").className="status error"}
+ finally{button.disabled=false}
+}
+document.getElementById("newOffer").addEventListener("click",()=>openOffer());
+document.getElementById("closeOffer").addEventListener("click",()=>offerEditor.hidden=true);
+document.getElementById("regenEmployeeNo").addEventListener("click",()=>document.getElementById("offerEmployeeNo").value=employeeNumber());
+document.getElementById("offerForm").addEventListener("submit",e=>{e.preventDefault();saveOffer(false)});
+document.getElementById("saveIssueOffer").addEventListener("click",()=>saveOffer(true));
+
+loadOffers();
 load();
 </script></body></html>
