@@ -7,6 +7,32 @@ module.exports = async function handler(req,res) {
  if(!requireAdmin(req,res)) return;
  try {
   const sql=getDb();
+  if(req.method==="GET" && req.query?.action==="next-number") {
+   const year=Number(req.query?.year);
+   if(!Number.isInteger(year)||year<2000||year>2100) return res.status(400).json({error:"A valid employee-number year is required."});
+   await sql`CREATE TABLE IF NOT EXISTS public.career_offer_sequences (
+    year integer PRIMARY KEY,
+    last_number integer NOT NULL DEFAULT 0,
+    updated_at timestamptz NOT NULL DEFAULT NOW()
+   )`;
+   const prefix="BG-"+year+"-",legacyPrefix="BG-EMP-"+year+"-";
+   const existing=await sql`SELECT employee_number FROM public.career_offers
+    WHERE employee_number LIKE ${prefix+"%"} OR employee_number LIKE ${legacyPrefix+"%"}`;
+   let maxNumber=0;
+   for(const row of existing){
+    const match=String(row.employee_number||"").match(new RegExp("^BG-(?:EMP-)?"+year+"-(\\d{1,3})$"));
+    if(match) maxNumber=Math.max(maxNumber,Number(match[1]));
+   }
+   const nextNumber=maxNumber+1;
+   const allocated=await sql`INSERT INTO public.career_offer_sequences(year,last_number,updated_at)
+    VALUES(${year},${nextNumber},NOW())
+    ON CONFLICT(year) DO UPDATE SET
+     last_number=GREATEST(public.career_offer_sequences.last_number+1,EXCLUDED.last_number),
+     updated_at=NOW()
+    RETURNING last_number`;
+   const number=Number(allocated[0]?.last_number||nextNumber);
+   return res.status(200).json({employee_number:"BG-"+year+"-"+String(number).padStart(3,"0")});
+  }
   if(req.method==="GET") { const rows=await sql`SELECT * FROM public.career_offers ORDER BY created_at DESC LIMIT 300`; return res.status(200).json({offers:rows}); }
   if(req.method==="POST") {
    if(!isSameOrigin(req)) return res.status(403).json({error:"Request origin not allowed."});
