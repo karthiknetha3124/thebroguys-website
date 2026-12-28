@@ -26,12 +26,12 @@ module.exports = async function handler(req,res) {
    if(applicationId&&!/^[0-9a-f-]{36}$/i.test(applicationId)) return res.status(400).json({error:"Invalid candidate application reference."});
    const rows=await sql`INSERT INTO public.career_offers(
     application_id,employee_number,candidate_name,candidate_email,candidate_phone,candidate_address,job_title,department,
-    employment_type,work_location,reporting_to,start_date,offer_date,salary_amount,salary_period,probation_period,response_deadline,additional_terms,status
+    ${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},'')::date,${clean(b.additional_terms,5000)},'Draft'
    ) VALUES (
     ${applicationId||null}::uuid,${employeeNumber},${name},${email},${clean(b.candidate_phone,40)},${clean(b.candidate_address,500)},${title},${clean(b.department,120)},
     ${clean(b.employment_type,50)||"Full-time"},${clean(b.work_location,160)||"Bengaluru"},${clean(b.reporting_to,120)},
     NULLIF(${startDate},'')::date,COALESCE(NULLIF(${offerDate},'')::date,CURRENT_DATE),${salary},${clean(b.salary_period,30)||"Monthly"},
-    ${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},"")::date,${clean(b.additional_terms,5000)},'Draft'
+    ${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},'')::date,${clean(b.additional_terms,5000)},'Draft'
    ) RETURNING *`;
    return res.status(201).json({offer:rows[0]});
   }
