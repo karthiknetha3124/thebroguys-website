@@ -3,36 +3,27 @@ const { getDb } = require("../../lib/db");
 const STATUSES = ["Draft", "Issued", "Accepted", "Declined", "Withdrawn"];
 const clean = (v, n=500) => typeof v === "string" ? v.trim().slice(0,n) : "";
 const validDate = v => !v || /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v);
-
 module.exports = async function handler(req,res) {
  if(!requireAdmin(req,res)) return;
  try {
   const sql=getDb();
-  if(req.method==="GET") {
-   const rows=await sql`SELECT * FROM public.career_offers ORDER BY created_at DESC LIMIT 300`;
-   return res.status(200).json({offers:rows});
-  }
+  if(req.method==="GET") { const rows=await sql`SELECT * FROM public.career_offers ORDER BY created_at DESC LIMIT 300`; return res.status(200).json({offers:rows}); }
   if(req.method==="POST") {
    if(!isSameOrigin(req)) return res.status(403).json({error:"Request origin not allowed."});
-   const b=req.body||{};
-   const employeeNumber=clean(b.employee_number,40), name=clean(b.candidate_name,120), email=clean(b.candidate_email,254).toLowerCase(), title=clean(b.job_title,140);
+   const b=req.body||{}, employeeNumber=clean(b.employee_number,40), name=clean(b.candidate_name,120), email=clean(b.candidate_email,254).toLowerCase(), title=clean(b.job_title,140);
    if(!employeeNumber||!name||!email||!title) return res.status(400).json({error:"Employee number, candidate name, email and job position are required."});
-   if(email.split('@').length!==2||!email.split('@')[1].includes('.')||email.includes(' ')) return res.status(400).json({error:'Enter a valid candidate email.'});
-   const salary=b.salary_amount===""||b.salary_amount===null||b.salary_amount===undefined?null:Number(b.salary_amount);
+   if(email.split('@').length!==2||!email.split('@')[1].includes('.')||email.includes(' ')) return res.status(400).json({error:"Enter a valid candidate email."});
+   const compensationType=["Salary","Commission","Unpaid","Other"].includes(clean(b.compensation_type,20))?clean(b.compensation_type,20):"Salary";
+   const salary=compensationType==="Salary"&&b.salary_amount!==""&&b.salary_amount!==null&&b.salary_amount!==undefined?Number(b.salary_amount):null;
+   const commission=compensationType==="Commission"&&b.commission_percentage!==""&&b.commission_percentage!==null&&b.commission_percentage!==undefined?Number(b.commission_percentage):null;
    if(salary!==null&&(!Number.isFinite(salary)||salary<0||salary>999999999)) return res.status(400).json({error:"Enter a valid salary amount."});
+   if(compensationType==="Commission"&&(commission===null||!Number.isFinite(commission)||commission<0||commission>100)) return res.status(400).json({error:"Enter a commission percentage between 0 and 100."});
    const offerDate=clean(b.offer_date,10), startDate=clean(b.start_date,10), deadline=clean(b.response_deadline,10);
    if(!validDate(offerDate)||!validDate(startDate)||!validDate(deadline)) return res.status(400).json({error:"Enter valid offer, joining and response dates."});
    const applicationId=clean(b.application_id,40);
    if(applicationId&&!/^[0-9a-f-]{36}$/i.test(applicationId)) return res.status(400).json({error:"Invalid candidate application reference."});
-   const rows=await sql`INSERT INTO public.career_offers(
-    application_id,employee_number,candidate_name,candidate_email,candidate_phone,candidate_address,job_title,department,
-    ${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},'')::date,${clean(b.additional_terms,5000)},'Draft'
-   ) VALUES (
-    ${applicationId||null}::uuid,${employeeNumber},${name},${email},${clean(b.candidate_phone,40)},${clean(b.candidate_address,500)},${title},${clean(b.department,120)},
-    ${clean(b.employment_type,50)||"Full-time"},${clean(b.work_location,160)||"Bengaluru"},${clean(b.reporting_to,120)},
-    NULLIF(${startDate},'')::date,COALESCE(NULLIF(${offerDate},'')::date,CURRENT_DATE),${salary},${clean(b.salary_period,30)||"Monthly"},
-    ${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},'')::date,${clean(b.additional_terms,5000)},'Draft'
-   ) RETURNING *`;
+   const rows=await sql`INSERT INTO public.career_offers(application_id,employee_number,candidate_name,candidate_email,candidate_phone,candidate_address,job_title,department,employment_type,work_location,reporting_to,start_date,offer_date,salary_amount,salary_period,probation_period,response_deadline,additional_terms,status,compensation_type,commission_percentage)
+   VALUES (${applicationId||null}::uuid,${employeeNumber},${name},${email},${clean(b.candidate_phone,40)},${clean(b.candidate_address,500)},${title},${clean(b.department,120)},${clean(b.employment_type,50)||"Full-time"},${clean(b.work_location,160)||"Bengaluru"},${clean(b.reporting_to,120)},NULLIF(${startDate},'')::date,COALESCE(NULLIF(${offerDate},'')::date,CURRENT_DATE),${salary},${clean(b.salary_period,30)||"Monthly"},${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},'')::date,${clean(b.additional_terms,5000)},'Draft',${compensationType},${commission}) RETURNING *`;
    return res.status(201).json({offer:rows[0]});
   }
   if(req.method==="PATCH") {
