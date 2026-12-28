@@ -23,14 +23,14 @@
    <label class="field">Employment type<select id="offerEmploymentType"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Freelance</option></select></label>
    <label class="field">Work location<input id="offerWorkLocation" value="Bengaluru" maxlength="160"></label>
    <label class="field">Reporting to<input id="offerReportingTo" maxlength="120"></label>
-   <label class="field">Joining date<input id="offerStartDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"></label>
-   <label class="field">Offer date<input id="offerDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off" required></label>
+   <label class="field">Joining date<input id="offerStartDate" type="date"></label>
+   <label class="field">Offer date<input id="offerDate" type="date" required></label>
    <label class="field">Compensation structure<select id="offerCompensationType"><option value="Salary">Fixed salary / stipend</option><option value="Commission">Commission-based</option><option value="Unpaid">Unpaid / voluntary</option><option value="Other">Other / specify in terms</option></select></label>
    <label class="field" id="offerSalaryAmountField">Salary / stipend amount (₹)<input id="offerSalary" type="number" min="0" step="1" placeholder="Optional"></label>
    <label class="field" id="offerSalaryPeriodField">Salary frequency<select id="offerSalaryPeriod"><option>Monthly</option><option>Annual</option><option>Weekly</option><option>Daily</option><option>One-time</option></select></label>
    <label class="field" id="offerCommissionField" hidden>Commission percentage (%)<input id="offerCommission" type="number" min="0" max="100" step="0.01" placeholder="e.g. 8"></label>
    <label class="field">Probation period<input id="offerProbation" value="3 months" maxlength="80"></label>
-   <label class="field">Respond by<input id="offerDeadline" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"></label>
+   <label class="field">Respond by<input id="offerDeadline" type="date"></label>
    <label class="field full">Additional terms / notes<textarea id="offerTerms" rows="4" maxlength="5000" placeholder="Optional role-specific conditions, benefits, working hours or other agreed terms…"></textarea></label>
   </div><p class="hint offer-note">The template is neutral and reusable for every role. Check the details and any employment terms before issuing. The letter will not invent salary, benefits or company policies.</p>
   <div class="actions"><button class="btn" type="submit" id="saveOffer">Save draft</button><button class="btn ghost" type="button" id="saveIssueOffer">Save & issue offer</button><span id="offerFormStatus" class="status"></span></div></form>
@@ -75,8 +75,8 @@ document.getElementById("dedupe").addEventListener("click",async()=>{if(!confirm
 const offerList=document.getElementById("offerList"),offerEditor=document.getElementById("offerEditor");
 let savedOffers=[];
 async function employeeNumber(){const year=new Date().getFullYear();const result=await api("/api/admin/career-offers?action=next-number&year="+year);return result.employee_number}
-function dateInput(d=new Date()){return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear()}
-function dateToIso(value){const v=String(value||"").trim();if(!v)return "";let m=v.match(/^(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})$/);if(m){const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]),d=new Date(year,month-1,day);if(d.getFullYear()!==year||d.getMonth()!==month-1||d.getDate()!==day)throw new Error("Enter dates in DD/MM/YYYY format.");return year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0")}m=v.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(m)return v;throw new Error("Enter dates in DD/MM/YYYY format.")}
+function dateInput(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function dateToIso(value){return String(value||"").trim()}
 function offerValue(id){return document.getElementById(id).value.trim()}
 async function openOffer(candidate=null){
  document.getElementById("offerForm").reset();
