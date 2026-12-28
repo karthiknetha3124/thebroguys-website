@@ -74,24 +74,24 @@ document.getElementById("dedupe").addEventListener("click",async()=>{if(!confirm
 
 const offerList=document.getElementById("offerList"),offerEditor=document.getElementById("offerEditor");
 let savedOffers=[];
-function employeeNumber(){return "BG-EMP-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000)}
+async function employeeNumber(){const year=new Date().getFullYear();const result=await api("/api/admin/career-offers?action=next-number&year="+year);return result.employee_number}
 function dateInput(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function offerValue(id){return document.getElementById(id).value.trim()}
-function openOffer(candidate=null){
+async function openOffer(candidate=null){
  document.getElementById("offerForm").reset();
  document.getElementById("offerApplicationId").value=candidate?.id||"";
  document.getElementById("offerName").value=candidate?.full_name||"";
  document.getElementById("offerEmail").value=candidate?.email||"";
  document.getElementById("offerPhone").value=candidate?.phone||"";
  document.getElementById("offerAddress").value=candidate?.location||"";
- document.getElementById("offerEmployeeNo").value=employeeNumber();
+ document.getElementById("offerEmployeeNo").value="Generating…";
  document.getElementById("offerDate").value=dateInput();
  document.getElementById("offerWorkLocation").value="Bengaluru";
  document.getElementById("offerProbation").value="3 months";
  document.getElementById("offerCompensationType").value="Salary";toggleCompensationFields();
  document.getElementById("offerEditorTitle").textContent=candidate?"Offer for "+candidate.full_name:"Prepare an offer letter";
  document.getElementById("offerFormStatus").textContent="";
- offerEditor.hidden=false;offerEditor.scrollIntoView({behavior:"smooth",block:"start"});
+ offerEditor.hidden=false;offerEditor.scrollIntoView({behavior:"smooth",block:"start"});try{document.getElementById("offerEmployeeNo").value=await employeeNumber()}catch(e){document.getElementById("offerEmployeeNo").value="";document.getElementById("offerFormStatus").textContent="Could not generate employee number: "+e.message}
 }
 function toggleCompensationFields(){
  const commission=offerValue("offerCompensationType")==="Commission";
@@ -133,7 +133,7 @@ async function saveOffer(issue=false){
  try{
   let payload=offerPayload();let result;
   try{result=await api("/api/admin/career-offers",{method:"POST",body:JSON.stringify(payload)})}
-  catch(e){if(e.message.includes("employee number already exists")){document.getElementById("offerEmployeeNo").value=employeeNumber();payload=offerPayload();result=await api("/api/admin/career-offers",{method:"POST",body:JSON.stringify(payload)})}else throw e}
+  catch(e){if(e.message.includes("employee number already exists")){document.getElementById("offerEmployeeNo").value=await employeeNumber();payload=offerPayload();result=await api("/api/admin/career-offers",{method:"POST",body:JSON.stringify(payload)})}else throw e}
   let offer=result.offer;
   if(issue){const changed=await api("/api/admin/career-offers",{method:"PATCH",body:JSON.stringify({id:offer.id,status:"Issued"})});offer=changed.offer}
   await loadOffers();document.getElementById("offerFormStatus").textContent=issue?"Offer saved and marked as issued.":"Offer letter saved as a draft.";
@@ -143,7 +143,7 @@ async function saveOffer(issue=false){
 }
 document.getElementById("newOffer").addEventListener("click",()=>openOffer());
 document.getElementById("closeOffer").addEventListener("click",()=>offerEditor.hidden=true);
-document.getElementById("regenEmployeeNo").addEventListener("click",()=>document.getElementById("offerEmployeeNo").value=employeeNumber());
+document.getElementById("regenEmployeeNo").addEventListener("click",async()=>{const button=document.getElementById("regenEmployeeNo");button.disabled=true;try{document.getElementById("offerEmployeeNo").value=await employeeNumber();document.getElementById("offerFormStatus").textContent=""}catch(e){document.getElementById("offerFormStatus").textContent="Could not generate employee number: "+e.message}finally{button.disabled=false}});
 document.getElementById("offerCompensationType").addEventListener("change",toggleCompensationFields);
 document.getElementById("offerForm").addEventListener("submit",e=>{e.preventDefault();saveOffer(false)});
 document.getElementById("saveIssueOffer").addEventListener("click",()=>saveOffer(true));
