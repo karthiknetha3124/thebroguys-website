@@ -2,7 +2,7 @@ const { requireAdmin, isSameOrigin } = require("../../lib/admin");
 const { getDb } = require("../../lib/db");
 const STATUSES = ["Draft", "Issued", "Accepted", "Declined", "Withdrawn"];
 const clean = (v, n=500) => typeof v === "string" ? v.trim().slice(0,n) : "";
-const validDate = v => !v || /^\\d{4}-\\d{2}-\\d{2}$/.test(v);
+const validDate = v => !v || /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v);
 
 module.exports = async function handler(req,res) {
  if(!requireAdmin(req,res)) return;
@@ -17,7 +17,7 @@ module.exports = async function handler(req,res) {
    const b=req.body||{};
    const employeeNumber=clean(b.employee_number,40), name=clean(b.candidate_name,120), email=clean(b.candidate_email,254).toLowerCase(), title=clean(b.job_title,140);
    if(!employeeNumber||!name||!email||!title) return res.status(400).json({error:"Employee number, candidate name, email and job position are required."});
-   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return res.status(400).json({error:"Enter a valid candidate email."});
+   if(email.split('@').length!==2||!email.split('@')[1].includes('.')||email.includes(' ')) return res.status(400).json({error:'Enter a valid candidate email.'});
    const salary=b.salary_amount===""||b.salary_amount===null||b.salary_amount===undefined?null:Number(b.salary_amount);
    if(salary!==null&&(!Number.isFinite(salary)||salary<0||salary>999999999)) return res.status(400).json({error:"Enter a valid salary amount."});
    const offerDate=clean(b.offer_date,10), startDate=clean(b.start_date,10), deadline=clean(b.response_deadline,10);
@@ -30,7 +30,7 @@ module.exports = async function handler(req,res) {
    ) VALUES (
     ${applicationId||null}::uuid,${employeeNumber},${name},${email},${clean(b.candidate_phone,40)},${clean(b.candidate_address,500)},${title},${clean(b.department,120)},
     ${clean(b.employment_type,50)||"Full-time"},${clean(b.work_location,160)||"Bengaluru"},${clean(b.reporting_to,120)},
-    NULLIF(${startDate},"")::date,COALESCE(NULLIF(${offerDate},"")::date,CURRENT_DATE),${salary},${clean(b.salary_period,30)||"Monthly"},
+    NULLIF(${startDate},'')::date,COALESCE(NULLIF(${offerDate},'')::date,CURRENT_DATE),${salary},${clean(b.salary_period,30)||"Monthly"},
     ${clean(b.probation_period,80)||"3 months"},NULLIF(${deadline},"")::date,${clean(b.additional_terms,5000)},'Draft'
    ) RETURNING *`;
    return res.status(201).json({offer:rows[0]});
